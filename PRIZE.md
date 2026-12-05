@@ -4,7 +4,7 @@ Prize statements: LGL and SC (each is fixed as a Lean statement in `Open/` on th
 
 The prize statement will be fixed as a Lean proposition in Open/ before any claim can be made. Until then no submission for the prize can be checked.
 
-Nature of the prize. The prize is not for deciding a yes-or-no question; it is for completing a correspondence inside the chain. Every definition the statement needs (number fields, automorphic and Galois representations, varieties, cohomology) is built inside the chain in Lean with zero axioms, and a submission must prove the proposition fixed in `Open/` on those definitions. In this it differs from the Millennium Prize Problems, which ask for the resolution of a single question stated in the language of existing mathematics.
+Nature of the two prize statements. SC asks whether each of the four forms (B, C, I, D) holds, so, like the Millennium Prize Problems, it is settled as true or false; the definitions it speaks of (Weil cohomology, algebraic cycles, homological and numerical equivalence) must first be built in the chain. LGL asserts that a correspondence exists, so formally it too is true or false, but a proof has to construct the correspondence, and its range is every number field F and every n, so no single case suffices. The check is the same for both: a submission is a Lean term whose type is the proposition fixed in `Open/`. The automatic checks do not distinguish between deciding and constructing; they check only that the proposition is proved.
 
 | Id | File | Statement | Status |
 |----|------|-----------|--------|
