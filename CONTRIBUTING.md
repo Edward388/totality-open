@@ -14,7 +14,15 @@ This repository accepts only Lean proofs, through pull requests, and keeps no di
    - the theorem's type is exactly the statement in `Open/` (checked by `example : Open.<File>.<Id> := <Id>_proof` and by comparing `Open/` with the base branch);
    - none of `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern` appears;
    - comments, docstrings and names are in English (no Hangul or other non-Latin scripts).
-5. After the checks pass, the author reviews the proof and merges it into the main chain. The section of the main text then names the contributor and links the pull request, and the result is credited to the contributor.
+5. In the description of the pull request, write one line `Name: ...` with the name to be shown: your real name, your GitHub handle (`@handle`), or `anonymous`. Without this line your GitHub handle is used.
+6. After the checks pass, the author reviews the proof and may merge it.
+
+## What happens after your PR is merged
+
+- The merged Lean file is copied into the main chain, next to the entry it proves, with the name you chose added to the `Authors` line of its header (Mathlib style; `Anonymous contributor` if you chose `anonymous`).
+- The section of the main text that holds the entry gets a subsection with your name, a link to the pull request and the full Lean file; it appears both in the PDF and in the web edition (https://yoonsulee.org).
+- `CONTRIBUTORS.md` of the main chain gets a row: entry, contributor, pull request, date.
+- Whether and when a merged proof is brought into the main chain is decided by the author.
 
 Errors in a definition or statement: open a pull request that corrects them. Such a pull request changes only files in `Open/` (and `OPEN.md`), and nothing in `Contrib/`. It is checked automatically: `lake build` succeeds, none of the forbidden words above appears in `Open/`, and comments and names are in English. A pull request that changes `Open/` together with `Contrib/`, or any other path, is closed.
 
