@@ -17,8 +17,7 @@ https://yoonsulee.org (page names follow the current build of the text).
 
 The objects these problems speak about (algebraic cycles, Navier--Stokes solutions, modular forms) are
 being defined inside the chain (Lean 4 core, no axioms). Each entry gets a fixed statement file in `Open/`
-on the concrete definitions of the chain; until then pull requests for it cannot be checked, but issues
-with ideas are welcome.
+on the concrete definitions of the chain; until then pull requests for it cannot be checked.
 
 | Id | Status | Area | One line | Main text |
 |----|--------|------|----------|-----------|

@@ -1,6 +1,8 @@
 # totality-open
 
-Open collaboration. This work is a single dependency chain, and it is too large for one author. Open problems in the chain are listed as Lean statements at https://github.com/Edward388/totality-open. Anyone may submit a Lean proof; proofs that compile with zero axioms are merged into this work with full credit to the contributor. Only Lean files are accepted. Questions, reports of errors in a definition or statement, and proof ideas are welcome as issues; open-ended discussion goes to Discussions.
+Open collaboration. This work is a single dependency chain, and it is too large for one author. Open problems in the chain are listed as Lean statements at https://github.com/Edward388/totality-open. Anyone may submit a Lean proof; proofs that compile with zero axioms are merged into this work with full credit to the contributor. Only Lean files are accepted. Only pull requests are accepted; there is no discussion space, and acceptance is decided by the automatic checks alone. An error found in a definition or statement is reported by a pull request that corrects it.
+
+This repository accepts only Lean proofs, through pull requests, and keeps no discussion space; acceptance is decided by the automatic checks alone.
 
 - Open problems: [OPEN.md](OPEN.md)
 - Rules and checks: [CONTRIBUTING.md](CONTRIBUTING.md)
