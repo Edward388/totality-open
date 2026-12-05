@@ -3,7 +3,7 @@ defaultTargets = ["Chain", "Open"]
 
 [[lean_lib]]
 name = "Chain"
-globs = ["FTAChain", "lib.+", "found.+"]
+globs = ["FTAChain", "lib.+", "found.+", "W2.+"]
 
 [[lean_lib]]
 name = "Open"
