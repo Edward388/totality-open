@@ -1,11 +1,13 @@
 # Prize
 
-Prize statements: LGL and SC (each is fixed as a Lean statement in `Open/` on the definitions of the chain; until then its status is "in progress"):
+Prize statements: LGL and SC (each is fixed as a Lean statement in `Open/` on the definitions of the chain; until then its status is "statement in progress — pull requests cannot be checked yet"):
+
+The prize statement will be fixed as a Lean proposition in Open/ before any claim can be made. Until then no submission for the prize can be checked.
 
 | Id | File | Statement | Status |
 |----|------|-----------|--------|
-| LGL | `Open/Langlands.lean` | general Langlands reciprocity for GL_n over every number field | in progress |
-| SC | `Open/StandardConj.lean` | Grothendieck's standard conjectures B, C, I, D | in progress |
+| LGL | `Open/Langlands.lean` | general Langlands reciprocity for GL_n over every number field | statement in progress — pull requests cannot be checked yet |
+| SC | `Open/StandardConj.lean` | Grothendieck's standard conjectures B, C, I, D | statement in progress — pull requests cannot be checked yet |
 
 ## Rights
 
