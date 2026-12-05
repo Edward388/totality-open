@@ -15,7 +15,7 @@ https://yoonsulee.org (page names follow the current build of the text).
 
 ## Entries whose Lean statement is in progress
 
-The objects these problems speak about (algebraic cycles, Navier--Stokes solutions, modular forms) are
+The objects these problems speak about (algebraic cycles, Navier--Stokes solutions, modular forms, continuum Yang--Mills measures, L-functions of elliptic curves) are
 being defined inside the chain (Lean 4 core, no axioms). Each entry gets a fixed statement file in `Open/`
 on the concrete definitions of the chain; until then pull requests for it cannot be checked.
 
@@ -23,7 +23,9 @@ on the concrete definitions of the chain; until then pull requests for it cannot
 |----|--------|------|----------|-----------|
 | LGL | in progress (prize) | Langlands | General reciprocity: for every number field F and every n, regular algebraic cuspidal automorphic representations of GL_n over F correspond to irreducible geometric l-adic Galois representations of F, with matching Frobenius and Satake polynomials at almost all places. The definitions (number fields, adeles, automorphic forms, absolute Galois groups, l-adic representations) are being built in the chain. | [Langlands](https://yoonsulee.org) |
 | SC | in progress (prize) | Motives | Grothendieck's standard conjectures for every field, every smooth projective variety and every Weil cohomology: Lefschetz type (B), Kuenneth type (C), Hodge type (I), and homological = numerical equivalence (D); the statement names the four forms it contains. | [Langlands](https://yoonsulee.org) |
-| MOT | in progress (prize) | Motives | The category of pure motives: for every field, a semisimple abelian rigid tensor category of motives with morphisms the numerical correspondences, through which every Weil cohomology factors by an exact faithful tensor realization. | [Langlands](https://yoonsulee.org) |
+| MOT | in progress | Motives | The category of pure motives: for every field, a semisimple abelian rigid tensor category of motives with morphisms the numerical correspondences, through which every Weil cohomology factors by an exact faithful tensor realization; once the standard conjectures (SC) are proved, this follows inside the chain. | [Langlands](https://yoonsulee.org) |
+| T45 | in progress | Yang--Mills | Four-dimensional SU(2) Yang--Mills: the continuum limit of the lattice Wilson theory exists as a four-dimensional theory satisfying the Osterwalder--Schrader axioms, and that theory has a mass gap Delta > 0. | [Section 90, Yang--Mills](https://yoonsulee.org/v2se2.html) |
+| T39 | in progress | BSD | For every elliptic curve E over Q, ord_{s=1} L(E,s) = rank E(Q), with the leading-coefficient formula; open parts: for analytic rank r >= 2, rank E(Q) >= r and the finiteness of Sha (R2-gap, R2-gap'), and the p-part of the leading-coefficient formula at every prime p for analytic rank <= 1 (R1-gap). | [Section 80, Birch--Swinnerton-Dyer](https://yoonsulee.org/v1se80.html) |
 | G758 | in progress | Hodge | Algebraicity of the length-5 Hodge character seed [2,10,50,54,64] at m = 72 (= 2 * [1,5,25,27,32] at m = 36); the seed is irreducible (`AvgIndec.seed72`) and has no affine family of degree D <= 24. It waits on G758a, the algebraicity of Hodge characters of length <= 6 proved inside the chain. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 | G479c | in progress | Hodge | Families (decompositions) for the remaining sporadic Hodge character orbits of Fermat varieties: 5 orbits at m = 140 and 47 orbits at m = 144 (each orbit is irreducible; affine families of small degree were searched without success). | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 | G510b | in progress | Hodge | The remaining irreducible length-5 seeds at m = 48 and m = 72 (the m = 72 seed is [2,10,50,54,64]): no relation of size <= 6, no twisted family; a new family is needed. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
