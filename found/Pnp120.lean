@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 120. found/Pnp120 -- approximators for a whole monotone real circuit and the two
   error invariants (proof complexity ladder, step 2: Wigderson's argument).
 

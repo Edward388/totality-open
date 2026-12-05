@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 215. found/Pnp215 -- one step of Subbotovskaya's shrinkage (O1 route).
 
     * sumV, cntL: sums over a list V of variables; sum_cnt: if every variable of F occurs

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 127. found/Owf127 -- the clocked stage CKP I (T332L, the clock tool, 2).
 
   CKP I = UNENC 13 C followed at offset 7 by the instrumented copy of I (Owf126), with the

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 275. found/Owf275 -- take, drop and tail as computed maps (T332L, P5e computability).
 
   On any set P of inputs, when h1 z = 1^(k z) and h2 is computed, z |-> tk (k z) (h2 z) and

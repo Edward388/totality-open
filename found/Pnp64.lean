@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 64. found/Pnp64 -- the Prover--Delayer lower bound for tree resolution
   (Pudlak--Impagliazzo 2000), in general form.
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 35. found/Owf35 -- the leftover hash lemma for flat sources (extractor form).
 
     * coll_flat: a source S without repetitions has collision count C = |S|;

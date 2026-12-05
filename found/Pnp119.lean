@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 119. found/Pnp119 -- one real gate: the threshold approximators and one step of
   the error invariants (Wigderson's argument in Jukna, Boolean Function Complexity, Section
   9.6, with strict thresholds; proof complexity ladder, step 2).

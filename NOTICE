@@ -1,15 +1,13 @@
 totality-open
 Copyright 2026 Yoonsu Lee and contributors
 
-This repository contains the open problems of the dependency chain of the work A=A
-(https://yoonsulee.org) as Lean statements (Open/), together with read-only copies of the
-Lean files of that chain (found/, lib/, FTAChain.lean), on which the statements depend.
+This repository holds the open entries of The Totality Theorem (https://yoonsulee.org,
+Zenodo DOI 10.5281/zenodo.18439957): the open problems of its dependency chain as Lean
+statements (Open/), with read-only copies of the Lean files of the chain on which the
+statements depend (found/, lib/, FTAChain.lean). The source of record is the main chain of
+The Totality Theorem; the copies are unchanged except for comments translated into English
+and the license header.
 
-Source: the statements in Open/ and the files in found/, lib/ and FTAChain.lean are taken
-from the main chain of A=A, https://yoonsulee.org. The source of record is the main chain;
-these copies are kept unchanged except for comments translated into English.
-
-All files of this repository, including Open/, found/, lib/ and FTAChain.lean, are licensed
-under the Apache License, Version 2.0 (see LICENSE). Contributions in Contrib/ remain the
-work of their authors and are licensed under the Apache License, Version 2.0 by submission
-(see the Rights section of CONTRIBUTING.md).
+All files of this repository are licensed under the Apache License, Version 2.0 (see LICENSE).
+Contributions in Contrib/ remain the work of their authors and are licensed under the Apache
+License, Version 2.0 by submission (see the Rights section of CONTRIBUTING.md).

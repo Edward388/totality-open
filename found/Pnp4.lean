@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 4. found/Pnp4 -- NP-hardness over the machine model with output.
 
   Tool results (they relativize; PNP_MAP.md):

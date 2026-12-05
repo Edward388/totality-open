@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 232. found/Pnp232 -- Nechiporuk's bound for element distinctness (O1 route; the
   best known lower bound n^2 / log n for formulas over the full binary basis).
 

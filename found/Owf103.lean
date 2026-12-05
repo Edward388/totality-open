@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 103. found/Owf103 -- the mass outside the two windows.  A string w that is not
   Chebyshev-bad (piece 90) has its block sum within D / 2^K of the mean t A1 / 2^K on both sides,
   so with the window bounds placed beyond the mean

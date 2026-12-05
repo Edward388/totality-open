@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 382. found/Owf382 -- one guess of the hard-core part as one hybrid step
   (T332, Liu--Pass forward for general one-way functions, C2e (b3) 3).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 6. found/Pnp6 -- the tableau step of Cook-Levin for a local machine.
 
   A one-bit cellular automaton on the cells 0, 1, 2, ... (the cell left of 0 reads false)

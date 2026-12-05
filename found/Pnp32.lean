@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 32. found/Pnp32 -- the input pin clauses (CL3b, 13).
 
   A branching loop: pop the counter register c; empty -> exit, bit 0 -> body 0, bit 1 ->

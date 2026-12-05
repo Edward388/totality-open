@@ -1,5 +1,8 @@
--- SPDX-License-Identifier: Apache-2.0
--- Copyright 2026 Yoonsu Lee and contributors
+/-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
 /-
   Open statements of the P vs NP part of the chain (main text: section "P versus NP").
   Machine model: the register machines of found/Pnp20 with the polynomial step bounds of found/Owf4

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 78. found/Owf78 -- two tools for the known-layer construction:
 
     * layer_invT: the layer inversion bound (piece 70) with r unused trailing seed bits:

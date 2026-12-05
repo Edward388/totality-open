@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 313. found/Owf313 -- the decider's test, computed (T332L, Liu--Pass backward, 22).
 
   The decider reads z0 = enc x (enc (1^m) adv) (x the string, m the candidate's input length,

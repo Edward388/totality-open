@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 179. found/Pnp179 -- lifting a proof from a restricted CNF back to the CNF
   (Ben-Sasson--Wigderson): a proof of C from F under v := b gives a proof from F of a clause
   inside C plus the literal (!b, v), with width at most max(width + 1, w(F)).

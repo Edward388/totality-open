@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 120. found/Owf120 -- one good candidate for the guessed-index block.  The candidate
   index m2 (length of the second hash) is fixed by the real mean alone (Good: the quotient q of
   t a by R P0 decides m2 = 0 when q < c' + 2 ee and c' + 2 ee + m2 = q otherwise), so it does not

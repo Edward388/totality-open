@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 49. found/Pnp49 -- a push that returns the head (CL3c, 7).
 
   The register of Pnp47 starts at cell pos + 1, so the head can come back to cell pos after

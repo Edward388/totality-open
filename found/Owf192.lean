@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 192. found/Owf192 -- the split stage of FG (T332L, computing FG, 8).
 
   SP (64 instructions) reads enc (1^n) (enc w []) and writes enc x (enc (1^n) (enc s [])) with

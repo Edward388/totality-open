@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 334. found/Owf334 -- average-case hardness of the description threshold gives a
   strongly one-way function in RMN (T332L, weak to strong, 17; the Liu--Pass backward direction
   with Yao's amplification).

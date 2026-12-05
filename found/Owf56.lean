@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 56. found/Owf56 -- the regular-OWF reduction with k' = k + 1 hash bits:
       R^2 * 2^(k+1) <= 3 * U * (2^n * 2^((k+1) n)),
   i.e. (Pr[inverting F])^2 <= 3 * Pr[inverting f with a uniform hash value], where

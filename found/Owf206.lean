@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 206. found/Owf206 -- the generator inequality from HcLoc (T332L, plugging the laws, 6).
 
   Owf150.gen_boundU with (HardOn, PredLaw) replaced by Owf203.HcLoc.

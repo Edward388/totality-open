@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 92. found/Owf92 -- isolation by the hash: for x with pc(x) preimages and an m-bit
   linear hash h_s, the number of preimages x' of f x with h_s(x') = h_s(x) (x itself included) is
   1 for at least half of the seeds once 2 pc(x) <= 2^m.  (On the isolated inputs the hard-core

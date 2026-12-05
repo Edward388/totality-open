@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 29. found/Pnp29 -- one time round of the tableau writer (CL3b, 10).
 
   Round code for time t (registers as in Pnp26; register 9 holds W ones, register 10 holds

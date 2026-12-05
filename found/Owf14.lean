@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 14. found/Owf14 -- the counting core of Yao's direct product: a set S of m-tuples
   (strings of length n m) is covered by the tuples whose blocks are all good plus few others.
 

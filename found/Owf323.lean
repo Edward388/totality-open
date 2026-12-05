@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 323. found/Owf323 -- the search behind Yao's law as a plain function
   (T332L, weak to strong, 6; YaoLawB in RMN, Y1).
 

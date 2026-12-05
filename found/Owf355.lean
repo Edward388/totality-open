@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 355. found/Owf355 -- a one-way permutation makes the description threshold hard
   on average (T332, the forward direction of Liu--Pass in average form, 15).
 

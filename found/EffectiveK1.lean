@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T96b. found/EffectiveK1 — realizability over Kleene's first algebra
   (codes = μ-recursive programs MR of T207 with their relational semantics
   Ev), the effective-topos point:

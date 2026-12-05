@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 35. found/Pnp35 -- the whole tableau writer (CL3b, 16).
 
   WRITER = TLOOP (window clauses); COPY 3 -> 15 (T); COPY 4 -> 12 (T + 1); CLEAR 3;

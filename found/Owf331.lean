@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 331. found/Owf331 -- inverting the padded direct product (T332L, weak to strong, 14).
 
   For f with |f u| = lf |u|, the direct product of m blocks of length n has length m lf n

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 280. found/Owf280 -- the loop parameters from 1^N (T332L, P5e computability, C4).
 
   On unary inputs 1^N the maps to 1^(tOf N + 1) = 1^(pL N pG N) (a polynomial), 1^(tOf N) (one

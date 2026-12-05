@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 225. found/Pnp225 -- Andreev's function and fixing its table (O1 route).
 
     * rngFrom, blk m j = [j m, j m + m): the blocks; pv m w j k: the parities of k blocks;

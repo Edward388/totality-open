@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 347. found/Owf347 -- from the error bound at seed length N to the bound at the
   security parameter m (T332, Liu--Pass forward in average form, 7).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 109. found/Owf109 -- the block means of the pseudo and the real source agree.  A pseudo
   block u = w ++ r ++ [c] (N + (N + 1) bits) and a real block w ++ r (N + N bits) carry the same
   real count: gS(u) = pcB RBu (w ++ r).  So every weight read through gS sums to twice the real

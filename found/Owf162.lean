@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 162. found/Owf162 -- one clocked relocated stage with a timeout exit (T332L, the
   clock tool with a timeout exit, 2).
 

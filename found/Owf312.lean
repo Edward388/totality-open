@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 312. found/Owf312 -- the decider loop (T332L, Liu--Pass backward, 21).
 
   The decider tries i = 0, 1, ..., N and answers the first i whose test succeeds (N + 1 when

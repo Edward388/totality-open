@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 95. found/Owf95 -- the flattening window: with the rounded surprise
   g(u) = clog(pcB(u)^R) of a block (pcB^R <= 2^g <= 2 pcB^R), the block sum B(w) = g(w_1) + ... +
   g(w_t) controls the product of the block preimage counts:

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 89. found/Owf89 -- the localized hard-core bit fools distinguishers on its part:
   if the inner product bit is unpredictable on the part sigma (HardOn, piece 87), then for every
   advice distinguisher d, summed over the inputs x in sigma and all r,

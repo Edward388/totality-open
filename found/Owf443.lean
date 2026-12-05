@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 443. found/Owf443 -- the Liu--Pass equivalence in RMN (T332).
 
   Owf442.owf_kt (forward: a computed, length-regular, strongly one-way function makes the time-bounded

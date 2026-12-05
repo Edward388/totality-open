@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 48. found/Owf48 -- the index of a seed length: for a length function L with
   n <= L n, nOf L k is the largest j <= k with L j <= k (0 if there is none).
 

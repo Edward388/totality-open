@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 288. found/Owf288 -- a pseudorandom generator with advice is strongly one-way, given
   the inversion distinguisher (T332L, PRG to OWF in the advice setting).
 

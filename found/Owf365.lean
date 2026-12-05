@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 365. found/Owf365 -- the hashed function is hard to invert on a layer (T332,
   Liu--Pass forward for general one-way functions, C2d 4).
 

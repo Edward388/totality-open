@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 216. found/Owf216 -- the iteration stage computes the iterate of any computable
   map that keeps an invariant and a length bound (T332L, the general generator, P5b 2).
 

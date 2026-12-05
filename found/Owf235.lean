@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 235. found/Owf235 -- the iterated generator of a family, Gk (Gf p) j s, is computed
   (T332L, the general generator, P5c 8).
 

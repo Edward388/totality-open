@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 3. found/Owf3 -- a pseudorandom generator is a one-way function (the easy half
   of Hastad--Impagliazzo--Levin--Luby 1999, read off the chain).
 

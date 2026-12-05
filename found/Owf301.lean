@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 301. found/Owf301 -- a clocked decoder for the Liu--Pass candidate, as a staged
   computation (T332L, Liu--Pass backward, 10).
 

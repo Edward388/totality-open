@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 13. found/Owf13 -- block strings for Yao's amplification: an m-tuple of n-bit
   strings is a string of length n m, the direct product applies f block by block.
 

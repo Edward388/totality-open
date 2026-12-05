@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 169. found/Owf169 -- clearing registers (T332L, the Goldreich--Levin law, 2).
 
   A program that calls a subroutine many times must empty the registers the subroutine used

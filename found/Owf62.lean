@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 62. found/Owf62 -- the collision count of the all-length function Freg of a regular f:
   on every length N, coll(Freg(U_N)) * 2 <= 3 * 2^N (at most 1.5 times a one-to-one function).
 

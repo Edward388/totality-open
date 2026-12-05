@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 274. found/Owf274 -- combinators for computed maps (T332L, P5e computability).
 
   On any set P of inputs, computed maps h1, h2 combine to computed maps

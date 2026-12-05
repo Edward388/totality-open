@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 308. found/Owf308 -- binary increment, computed (T332L, Liu--Pass backward, 17).
 
   The decider tries the descriptions lengths i = 0, 1, ... and must hand the inverter the B-bit

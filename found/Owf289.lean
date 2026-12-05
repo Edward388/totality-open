@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 289. found/Owf289 -- the inversion distinguisher with advice in RMN (T332L, PRG to
   OWF in RMN).
 

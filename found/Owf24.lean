@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 24. found/Owf24 -- the second-moment count for the subset sums of a seed
   (Goldreich--Levin): the votes h (rT n t s), t ranging over the nonzero selections of length l,
   are a pairwise independent family.

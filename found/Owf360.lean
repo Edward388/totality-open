@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 360. found/Owf360 -- the regular layer of a function (T332, Liu--Pass forward for
   general one-way functions, C2a'; Liu--Pass 2020 Lemma 5.2).
 

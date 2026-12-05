@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 5. found/Owf5 -- a pseudorandom generator with enough stretch makes the
   time-bounded description threshold hard to decide (the Kabanets--Cai direction, read off
   the chain; the worst-case shadow of the easy half of Liu--Pass 2020).

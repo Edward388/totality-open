@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T207 (L1, Church–Turing line). found/ChurchTuring2 — every primitive
   recursive function (T81's PR syntax and eval) is λ-definable on Church
   numerals (T78/ChurchNum): a compiler PR → λ-terms and, for every f and

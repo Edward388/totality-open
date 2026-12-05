@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 95. found/Pnp95 -- a clause that loses s pigeons and keeps u remaining pigeons
   covers at least s * u (pigeon, free hole) pairs (proof complexity ladder, step 1: general
   resolution; the width step of Beame--Pitassi).

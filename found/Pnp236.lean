@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 236. found/Pnp236 -- the Karchmer--Wigderson game (O1 route; formula depth equals
   the communication depth of finding a differing literal).
 

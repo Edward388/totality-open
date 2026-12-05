@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 110. found/Owf110 -- the isolated right guesses are not rare.  With the guess read
   from lg(n) seed bits placed after the (n+1) n hash bits,
       kfG lg n s = cl (valB (bits (n+1) n .. (n+1) n + lg n of s)) (n + 1),

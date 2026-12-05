@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 388. found/Owf388 -- the hard-core sums of a distinguisher that meets the step
   specification are the two sides G1, G0 of the hybrid bound
   (T332, Liu--Pass forward for general one-way functions, C2e (b3) 9).

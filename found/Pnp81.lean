@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece (T330 file series) 81. found/Pnp81 -- placing fragments inside a loop, and a
   monotone bound for one decider call (toward search-to-decision on the register machine,
   open lemma O5rm).

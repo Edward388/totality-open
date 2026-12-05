@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 177. found/Owf177 -- the decoder loop: the program GP interprets the token stream
   (T332L, the Goldreich--Levin law, 10).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 143. found/Owf143 -- the copy law with unbounded prefix, suffix and advice
   (T332L, the rearrangement laws, 5).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 44. found/Owf44 -- the injective-OWF generator as a function on seed strings.
 
     * blk f n v = f x ++ r ++ [<x, r>] for v = x r (|x| = |r| = n), bls f n j w: the j blocks of a

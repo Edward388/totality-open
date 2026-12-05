@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 297. found/Owf297 -- from an inverter of the Liu--Pass candidate to a decider of the
   shortest description length that is wrong on few strings (T332L, Liu--Pass backward, 6).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 203. found/Owf203 -- the localized hard-core bit with the unbounded prediction law
   (T332L, plugging the laws, 3).
 

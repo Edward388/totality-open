@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 43. found/Pnp43 -- a multi-track Turing machine as a local machine (CL3c, 1).
 
   CL3c simulates the register machine (Pnp20) by a Turing machine. Registers are easiest

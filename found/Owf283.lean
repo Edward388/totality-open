@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 283. found/Owf283 -- selection without branching, and the easy field from a computed
   map (T332L, P5e computability, C5).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 90. found/Owf90 -- Chebyshev over t independent blocks for any Nat-valued g on the
   N-bit strings (the flattening step of the general generator uses g = rounded surprise of a
   block): with A1 = sum_u g u, A2 = sum_u (g u)^2 and B(w) = g(w_1) + ... + g(w_t),

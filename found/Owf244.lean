@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 244. found/Owf244 -- the hybrid law for a family whose parameter satisfies a
   predicate Pp (T332L, P5c (ii)).
 

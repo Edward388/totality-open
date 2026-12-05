@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 291. found/Owf291 -- in RMN a one-way function makes the time-bounded description
   threshold hard (T332L, the forward direction of Liu--Pass, no law premises).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 14. found/Pnp14 -- Cook-Levin for Turing machines.
 
   A one-tape Turing machine (Pnp12) started with its head at cell p0 + 1 in state q0

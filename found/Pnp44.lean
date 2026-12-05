@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 44. found/Pnp44 -- Cook-Levin for multi-track Turing machines (CL3c, 2).
 
   Runs of the multi-track machine of Pnp43 (configurations: tape, head position, state)

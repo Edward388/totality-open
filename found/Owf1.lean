@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 1. found/Owf1 -- one-way functions: the T329 definition is degenerate; a
   definition with the success counted from runs; one-way functions make inversion a hard
   search problem; with search-to-decision, one-way functions give P /= NP.

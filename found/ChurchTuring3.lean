@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T207 (L1, Church–Turing line), part 3. found/ChurchTuring3 — every
   μ-recursive function is λ-definable.
   * MR: zero, succ, proj, comp, prec, mu (nested μ allowed); relational

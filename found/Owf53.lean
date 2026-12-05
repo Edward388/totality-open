@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 53. found/Owf53 -- hashing the input of a regular function makes it almost
   injective on average: for k-regular f on n bits and the linear hash h_s to k' bits,
       sum_s coll(x |-> f x ++ h_s x) * 2^k' <= 2^n (2^(k'n) 2^k' + 2^k 2^(k'n)),

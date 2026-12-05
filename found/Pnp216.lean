@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 216. found/Pnp216 -- Subbotovskaya's shrinkage, iterated (O1 route).
 
     * evG_congr_men, evG_congr: evaluation depends only on the variables that occur;

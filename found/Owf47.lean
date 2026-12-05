@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 47. found/Owf47 -- the injective-OWF generator in the generator form of piece 9, at
   the seed lengths l(n) = lenP Lf n: for every distinguisher D and every polynomial e0, eventually
       #{w : D(G w)} * 2 * (e0(n) + 2) <= #{u : D(u)} * (e0(n) + 2) + 2^(l(n) + 1),

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 20. found/Pnp20 -- a register machine for computing the reduction (CL3b, 1).
 
   To show that the Cook-Levin map x |-> enc (red x) is computed in polynomial time, it is

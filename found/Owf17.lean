@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 17. found/Owf17 -- every polynomial is eventually below 2^n (needed to pick the
   length of Yao's direct product independently of the adversary's polynomial).
 

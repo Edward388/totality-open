@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 227. found/Pnp227 -- Andreev's bound (O1 route; the known n^{2.5 - o(1)} lower
   bound for de Morgan formulas, through averaged Subbotovskaya shrinkage).
 

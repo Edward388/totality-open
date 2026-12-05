@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 57. found/Owf57 -- for a regular strong one-way f, the seeded function
   F(s, x) = (s, f x, h_s x) with kf(n) + 1 hash bits is strong one-way: every inverter A succeeds
   on at most a 1/(e(n) + 2) fraction of the pairs (s, x).

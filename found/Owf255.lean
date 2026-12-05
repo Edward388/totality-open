@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 255. found/Owf255 -- the list of all candidates without subtraction (T332L, P5d).
 
   Candidate i (0 <= i <= K + 1) has m2 = i and m1 = m1Of K i, where m1Of is K + 1 - i written by

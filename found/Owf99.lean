@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 99. found/Owf99 -- the guess field: the layer index is read from l seed bits as a
   binary value clamped to n + 1; every index k <= n + 1 < 2^l is hit by at least one l-bit
   pattern.  And the isolation count only reads the first k n seed bits.

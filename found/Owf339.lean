@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 339. found/Owf339 -- tools for the forward direction of Liu--Pass in average form:
   a staged program as the decoder, and the two sides of the description threshold (T332, 1).
 

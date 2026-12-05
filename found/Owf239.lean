@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 239. found/Owf239 -- the good candidate in seed-count form (T332L, P5c (ii)).
 
   Owf214.fool_cand bounds realS by unifS.  By Owf121 these are the count of accepted seeds of the

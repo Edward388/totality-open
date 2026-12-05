@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 55. found/Owf55 -- the regular-OWF reduction in counting form.
 
   For a k-regular f on n bits, the hash h_s(x) = rT k' x s and any test ok(s, y, v) (an inverter

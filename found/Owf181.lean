@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 181. found/Owf181 -- a polynomial bound on the decoder's step count (T332L, the
   Goldreich--Levin law, 14).
 

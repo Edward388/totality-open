@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   lib/Semi.lean (read-only copy): a normaliser for commutative semirings and the tactic
   `lib_nat`, which closes Nat equations built from +, *, numerals, x^n and Nat.succ by
   comparing normal forms (sorted lists of sorted monomials). Lean 4 core, no axioms.

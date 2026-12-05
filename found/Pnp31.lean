@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 31. found/Pnp31 -- the boundary unit clauses of the tableau (CL3b, 12).
 
   The tableau CNF (Pnp9) ends with the unit clauses [(false, (t, (W, b)))] for t <= T,

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 264. found/Owf264 -- laws with a bounded parameter hold at every larger fuel
   (T332L, P5e padding).
 

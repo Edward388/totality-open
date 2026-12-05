@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 74. found/Pnp74 -- the verifier program V_f on the register machine (toward
   search-to-decision on the register machine, open lemma O5rm).
 

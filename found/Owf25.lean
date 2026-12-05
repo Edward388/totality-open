@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 25. found/Owf25 -- decoding (Goldreich--Levin): with the right guesses, the
   majority vote over the nonzero selections recovers every coordinate on which the seed is good.
 

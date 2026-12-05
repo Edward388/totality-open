@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 361. found/Owf361 -- hashing a layer leaves few collisions inside fibers (T332,
   Liu--Pass forward for general one-way functions, C2c).
 

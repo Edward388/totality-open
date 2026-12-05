@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 238. found/Owf238 -- the XOR law in RMN (T332L, the general generator, P5d 2).
 
   rT m [true, true] (y ++ w) = y xor w when |y| = |w| = m (rT_xor), and the map

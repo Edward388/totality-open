@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 202. found/Owf202 -- the guessed-index block is hard on every part inside the right
   guesses, from StrongOWa (Fvar f) directly (T332L, plugging the laws, 2).
 

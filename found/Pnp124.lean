@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 124. found/Pnp124 -- sequences and forced positions (proof complexity ladder,
   step 2: counting test inputs).
 

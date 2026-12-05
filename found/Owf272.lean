@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 272. found/Owf272 -- the candidate loop as a state map (T332L, P5e computability).
 
   The state xst N t1 m1 m2 C K0 l acc rest is the 9-tuple <1^N, 1^t1, 1^m1, 1^m2, 1^C, 1^K0, 1^l,

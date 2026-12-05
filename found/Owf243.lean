@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 243. found/Owf243 -- making a family length-exact (T332L, P5c (ii)).
 
   Owf236.hyb_law_fam needs |Gf p s| = |s| + 1 for every p and s, while the candidate generator

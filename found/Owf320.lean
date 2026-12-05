@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 320. found/Owf320 -- padding keeps weak one-wayness (T332L, weak to strong, 3).
 
   For f with |f w| <= pe c |w|: an inverter A' for padF c f (Owf318) gives, by the padding law

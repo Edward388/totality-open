@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 117. found/Pnp117 -- the monotone switching lemma in both directions, and cuts of
   a prefix (Jukna, Boolean Function Complexity, Lemma 9.15 and Section 9.6; proof complexity
   ladder, step 2).

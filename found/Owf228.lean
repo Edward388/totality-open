@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 228. found/Owf228 -- laws from computed maps (T332L, the general generator, P5c 1).
 
   Every "law" of the counting model has the form: for each distinguisher D there is D2 with

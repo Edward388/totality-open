@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 49. found/Owf49 -- the injective-OWF generator on every seed length.
 
     * len_blk, len_bls, len_Ginj: on seeds of length l(n) the generator outputs l(n) + 1 bits;

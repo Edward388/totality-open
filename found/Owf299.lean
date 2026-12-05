@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 299. found/Owf299 -- if every inverter's decider of the shortest description length is
   wrong on many strings, the Liu--Pass candidate is weakly one-way (T332L, Liu--Pass backward, 8).
 

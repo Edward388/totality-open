@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 379. found/Owf379 -- the one-bit generator of the general forward direction
   (T332, Liu--Pass forward for general one-way functions, C2e (e) 1).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 88. found/Pnp88 -- the swap step of the Beame--Pitassi argument: a clause that
   flips from false to true when a hole passes from one pigeon to another names that pair
   (proof complexity ladder, step 1: general resolution).

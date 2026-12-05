@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 96. found/Owf96 -- t copies of the pseudo block: the hard-core bit replaced by a
   uniform bit only on a part sigma (where it is unpredictable, HardOn) cannot be told from the
   real blocks.  The one-copy bound

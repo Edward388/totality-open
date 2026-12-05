@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 123. found/Pnp123 -- the variables of the approximation, and the circuit restricted
   to off-diagonal edge variables (proof complexity ladder, step 2).
 

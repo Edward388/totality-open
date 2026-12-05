@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 27. found/Pnp27 -- CLEAR and COPY fragments (CL3b, 8).
 
   CLEAR r: pop r until it is empty (2 |r| + 1 steps).

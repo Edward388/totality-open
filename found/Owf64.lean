@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 64. found/Owf64 -- the collision-form generator (piece 63) with fixed parameters:
   t + 1 = 5n + 5 copies, ee = n, m = (5n+5)(2n) + 1 output bits; the seed has
   l = m Ls + (5n+5)(2n) bits and the output l + 1 bits (one-bit stretch).

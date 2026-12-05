@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 183. found/Owf183 -- the decoder's clock and fuel as polynomials (T332L, the
   Goldreich--Levin law, 16).
 

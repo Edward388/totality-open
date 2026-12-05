@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 92. found/Pnp92 -- the swap keeps maps critical, and a clause that loses pigeon i
   but not pigeon i' covers the pair (i, hole of i') (proof complexity ladder, step 1:
   general resolution).

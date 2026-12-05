@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 36. found/Owf36 -- the image of an injective function is a flat source, so the
   linear hash extracts almost uniform bits from f(x) (the statistical step of the
   injective-OWF generator).

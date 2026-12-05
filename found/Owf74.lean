@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 74. found/Owf74 -- on every layer, the seeded function with clog(c) + 1 hash bits is
   strong one-way: for a strong one-way f (no regularity assumed), every inverter A succeeds on the
   pairs (s, x), x in Lay f n c, on at most a 1/(e(n)+2) fraction of all 2^n 2^((k+1) n) pairs.

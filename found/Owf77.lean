@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 77. found/Owf77 -- the known-layer seeded function: hashing x to clog(pc x) + 1 bits
   (the layer index of x) keeps the averaged collision count within 1.5 times the input count,
   with no regularity assumption on f.

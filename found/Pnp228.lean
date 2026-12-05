@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 228. found/Pnp228 -- Nechiporuk's method, part 1: subfunctions of a formula on a
   block are described by few unary labels (O1 route, formulas over the full binary basis).
 

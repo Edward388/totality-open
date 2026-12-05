@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 28. found/Pnp28 -- the cell loop as one fragment (CL3b, 9).
 
   Sequencing of code (seqI p q = p followed by q with q's jumps moved past p) and the cell

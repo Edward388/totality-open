@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 165. found/Owf165 -- a clocked evaluation stage with a timeout exit (T332L, the
   prediction law, 3).
 

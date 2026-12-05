@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 106. found/Owf106 -- the generator assembly, step B (statistical, first hash): on the
   pseudo source Z = Gt PBu (t blocks of N + (N + 1) bits, output length Lo = t (LF + N + 1)) the
   first hash rT m1 (Z W') s1 can be replaced by a uniform y.  For any test Tq(s1, y), with

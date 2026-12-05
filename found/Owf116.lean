@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 116. found/Owf116 -- the window masses under normalized parameter conditions.  With
   K0 = N + N, P0 = 2^K0, Gm = R K0 (every rounded surprise is at most Gm), the real mean
   a = sum_v clog(pcB RBu (v)^R) and the part count PP = sum_u [P(tk N u)], take the group

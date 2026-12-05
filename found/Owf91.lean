@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 91. found/Owf91 -- the guessed-index block with the guess read from the public seed
   (so that the generator stays computable): FG kf f has the layout of Fvar but hashes with
   kf n s bits, s the seed.  On the part sgS (kv f n x = kf n s) FG equals Fvar and the part is

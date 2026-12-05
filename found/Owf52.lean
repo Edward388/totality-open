@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 52. found/Owf52 -- collision counts of concatenated and regular sources (the first
   step of the regular-OWF generator of Goldreich--Krawczyk--Luby).
 

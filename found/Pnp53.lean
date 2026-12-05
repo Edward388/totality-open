@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 53. found/Pnp53 -- one whole register machine step on the track machine (CL3c, 11).
 
   The head waits at a home cell h between instructions; register i is laid on the tracks

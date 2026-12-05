@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 67. found/Pnp67 -- relocating the registers of a register program (a tool for
   calling one program inside another; toward search-to-decision, open lemma O5).
 

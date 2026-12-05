@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 222. found/Pnp222 -- a good restriction exists (O1 route, towards Andreev's bound).
 
     * avg_exists: averaging on a list -- some x with c x >= 1 has w x * (sum c) <= sum (c w);

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 68. found/Owf68 -- first piece toward general one-way functions: hashing the input of
   f restricted to a layer S of inputs (a set without repetitions) whose preimage counts inside S
   are at most 2^k gives the collision bound of the regular case,

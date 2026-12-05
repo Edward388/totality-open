@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 414. found/Owf414 -- the arithmetic of the hybrid chain (T332, Liu--Pass forward
   for general one-way functions, B6 8).
 

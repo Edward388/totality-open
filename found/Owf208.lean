@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 208. found/Owf208 -- the generator inequality for the guessed-index block with the unbounded laws (T332L, plugging the laws, 8).
 
   Owf152.gen_FGU with InvLaw, RegLaw and PredLaw replaced: the hardness comes from

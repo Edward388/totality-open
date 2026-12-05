@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 230. found/Pnp230 -- Nechiporuk's method, part 3: summing over disjoint blocks.
 
     * Yb b j: the block of variables j b, ..., j b + b - 1; Yb_disj: blocks are disjoint;

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 129. found/Owf129 -- one clocked, relocated stage inside a larger program
   (T332L, the clock tool, 4).
 

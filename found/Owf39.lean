@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 39. found/Owf39 -- the hybrid over t independent copies (counting part).
 
   Real blocks S and ideal blocks I (for the injective-OWF generator: S = (f x, r, <x,r>) and

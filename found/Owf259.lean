@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 259. found/Owf259 -- the total seed length of all candidates (T332L, P5e).
 
   Every candidate i <= K + 1 has seed length at most B = (K+1) C + (K0 + (K+1) K0) (Owf257), so

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 376. found/Owf376 -- the guessed-length block is strongly one-way on the whole
   admissible part of a layer (T332, Liu--Pass forward for general one-way functions, C2e (c) 4).
 

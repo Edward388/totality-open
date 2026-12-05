@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 41. found/Owf41 -- the ideal source of the injective-OWF generator is flat.
 
     * tk_app, dp_app, sumL_img: splitting and sums over images;

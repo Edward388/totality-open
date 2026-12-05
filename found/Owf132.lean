@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 132. found/Owf132 -- a staged program clocked at a polynomial of n, with n given
   in unary (T332L, the clock tool, 7).
 

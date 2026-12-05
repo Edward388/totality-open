@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 16. found/Owf16 -- the advice of Yao's amplification exists: a list of
   T = (a + 1)(n + 1) trials that hits the hit set of every good point.
 

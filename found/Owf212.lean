@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 212. found/Owf212 -- the good candidate in RMN with the polynomial parameters and no
   law assumption (T332L, the general generator, P5a 2).
 

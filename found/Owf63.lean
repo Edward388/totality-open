@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 63. found/Owf63 -- functions with a hard-core bit and small collision count give
   generators (hashing form): the injective generator of piece 43 with the flat source replaced by
   a collision bound coll(F(U_n)) * 2 <= 3 * 2^n (the bound of piece 62 for regular f).

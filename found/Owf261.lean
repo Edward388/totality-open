@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 261. found/Owf261 -- the side conditions of Owf256 as polynomials (T332L, P5e).
 
   With output length l <= pe lP N (lP = sP + 1), slack F = pe e0 N + 2 and t + 1 = pL N * pG N:

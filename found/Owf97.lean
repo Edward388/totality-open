@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 97. found/Owf97 -- the conditional leftover hash lemma (counting form): hashing the
   input w of a map Y extracts the entropy of w given Y(w).  For a part P of the n-bit inputs in
   which every class {w' in P : Y w' = Y w} has at least 2^m 2^(2e) elements, every test T on

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 11. found/Pnp11 -- Cook-Levin for local machines.
 
   The CNF of a width-W, k-bit local machine run for T steps, with some input cells pinned

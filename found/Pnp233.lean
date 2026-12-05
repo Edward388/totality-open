@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 233. found/Pnp233 -- parity has De Morgan formulas with n^2 leaves for n = 2^k, so
   Khrapchenko's bound (Pnp211) is exact (O1 route).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 75. found/Owf75 -- the collision count of the seeded source on a layer: the list of
   all outputs s ++ f x ++ h_s(x), s a seed and x in the layer S = Lay f n c, has collision count
   sum_s coll(x in S |-> f x h_s x), and with k = clog c and k + 1 hash bits

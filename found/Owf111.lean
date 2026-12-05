@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 111. found/Owf111 -- the generator inequality for the guessed-index block: F = FG kfG f
   (piece 91 with the guess of piece 110) and the part sg = sgI (isolated right guesses, piece 93).
   The hypotheses of piece 108 are discharged: the output length of FG depends only on the input

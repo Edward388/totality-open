@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 25. found/Pnp25 -- the window clauses of one time and cell as a block (CL3b, 6).
 
   For time t and cell j, the window clauses of the tableau (Pnp9: for every bit b < k and

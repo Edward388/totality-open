@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 404. found/Owf404 -- the number of seeds with the same generator output (T332,
   Liu--Pass forward for general one-way functions, C2e (b5) 6).
 

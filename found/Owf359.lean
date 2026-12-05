@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 359. found/Owf359 -- a layer holding a 1/(n+1) share (T332, Liu--Pass forward for
   general one-way functions, C2a; Liu--Pass 2020 Lemma 5.2, counting part).
 

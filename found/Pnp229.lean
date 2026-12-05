@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 229. found/Pnp229 -- Nechiporuk's method, part 2: counting subfunctions on a block.
 
     * code: label lists as numbers (two bits per label), code_lt, code_inj;

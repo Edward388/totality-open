@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 107. found/Owf107 -- the generator assembly, step C (computational): the real blocks
   can be replaced by the pseudo blocks under the first hash.  From an advice distinguisher D on
   (s1 ++ h1) ++ q, the copy law (prefix [], suffix q) and the hash law give a distinguisher on

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 27. found/Owf27 -- the Goldreich--Levin theorem (advice version): the inner
   product bit <x, r> is hard-core for every strong one-way function.
 

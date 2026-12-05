@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 178. found/Owf178 -- the decoder as one register-machine program (T332L, the
   Goldreich--Levin law, 11).
 

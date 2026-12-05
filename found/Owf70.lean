@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 70. found/Owf70 -- the regular-OWF inversion bound on a layer: if every x in the
   layer S has exactly c preimages inside S, 2^(k-1) <= c <= 2^k (i.e. 2^k <= 2c), and the hash has
   k + 1 bits, then

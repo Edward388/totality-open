@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 247. found/Owf247 -- the family hybrid law with the seed length apart from the law
   index (T332L, P5c (ii)).
 

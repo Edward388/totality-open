@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 6. found/Owf6 -- the counting core of the Liu--Pass converse (average-case
   hardness of time-bounded description complexity gives a weak one-way function).
 

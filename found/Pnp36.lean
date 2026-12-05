@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 36. found/Pnp36 -- a unary evaluator for polynomials (CL3b, 17).
 
   The time bound T and the width W of the tableau are polynomials of the input length n

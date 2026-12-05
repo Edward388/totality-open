@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 198. found/Owf198 -- the stage computing the padded hash hG (T332L, computing FG, 14).
 
   HT (151 instructions) reads enc (1^k) (enc x (enc (1^n) (enc s []))) with k <= n + 1 and writes

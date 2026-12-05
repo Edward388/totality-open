@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 125. found/Owf125 -- the full-fuel staged register-machine model RMF and the
   advice-ignoring law with a length bound (T332L, steps L1-L2a).
 

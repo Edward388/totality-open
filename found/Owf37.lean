@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 37. found/Owf37 -- padding an injective function with fresh bits keeps it
   injective, so the hash of (f(x), u) for uniform u is close to uniform (the hybrid source of
   the injective-OWF generator, after the hard-core bits are replaced by uniform bits).

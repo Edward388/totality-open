@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 186. found/Pnp186 -- the general (dag) Ben-Sasson--Wigderson size-width relation.
 
     * base: with no wide clause the canonical normalisation (Pnp184.normal_ref) has width d;

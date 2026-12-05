@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 26. found/Pnp26 -- the loop over cells j >= 1 for one time t (CL3b, 7).
 
   Registers (fixed numbers): 0 output, 1 scratch, 2 loop counter, 3 = t ones, 4 = t+1 ones,

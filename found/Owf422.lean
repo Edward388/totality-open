@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 422. found/Owf422 -- the second hash replaced by a uniform string, with the hash
   seed z (T332, Liu--Pass forward for general one-way functions, B6-f 5).
 

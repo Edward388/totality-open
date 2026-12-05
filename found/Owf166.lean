@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 166. found/Owf166 -- the first stage of the predictor (T332L, the prediction law, 4).
 
   PrepS b reads enc w (enc (1^n) (enc [b0] (enc [] adv))) and writes

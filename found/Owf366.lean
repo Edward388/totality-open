@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 366. found/Owf366 -- the regular-OWF reduction on a set whose class sizes lie
   between c and C (T332, Liu--Pass forward for general one-way functions, C2d').
 

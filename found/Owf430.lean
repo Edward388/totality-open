@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 430. found/Owf430 -- shortening the output of a one-way function
   (T332, Liu--Pass forward for general one-way functions, B6-f 13).
 

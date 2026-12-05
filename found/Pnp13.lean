@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 13. found/Pnp13 -- a Turing machine run as a local machine run (many steps).
 
   Configurations (tape, pos, q) and the Turing run. Proved: if the start has a false

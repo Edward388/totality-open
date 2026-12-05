@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 72. found/Owf72 -- the layer decomposition: every sum over the n-bit strings is the
   sum of its restrictions to the layers Lay f n c, c = 0, ..., 2^n.
 

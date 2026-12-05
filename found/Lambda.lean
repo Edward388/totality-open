@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T78. found/Lambda — the untyped λ-calculus and Church–Rosser (scopes indexed by List Unit: Nat-indexed matching pulls in propext).
 
   * Well-scoped de Bruijn terms `T n`, renaming and simultaneous

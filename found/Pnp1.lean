@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 1. found/Pnp1 -- Boolean formulas: the size side of the P vs NP map.
 
   Tool results only (not used for the main conclusion; barrier status in PNP_MAP.md):

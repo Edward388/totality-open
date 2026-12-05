@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 4. found/Owf4 -- one-way functions on the register machine (Pnp20) as a
   concrete model: P, NP, computing a function, inverting, and the bridge.
 

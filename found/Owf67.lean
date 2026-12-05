@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 67. found/Owf67 -- regular one-way functions give generators of any polynomial
   stretch (the GKL / HILL regular case), in the advice model with the laws of pieces 9--66.
 

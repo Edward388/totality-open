@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 249. found/Owf249 -- the padded candidate family is the candidate generator on its
   seeds, and the arithmetic step in the shape of Owf239.fool_gc (T332L, P5c (ii)).
 

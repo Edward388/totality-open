@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 93. found/Pnp93 -- the middle clause of a resolution proof (proof complexity
   ladder, step 1: general resolution; Beame--Pitassi form of Haken's argument).
 

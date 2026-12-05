@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 100. found/Pnp100 -- the size bound for resolution refutations of the
   pigeonhole principle, in parametric form (proof complexity ladder, step 1: general
   resolution; Haken 1985, in the form of Beame--Pitassi 1996).

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 101. found/Pnp101 -- Haken's theorem with numbers: every resolution refutation of
   the pigeonhole principle PHP(6k, 6k - 1) has at least (18/17)^(3k) distinct clauses (proof
   complexity ladder, step 1: general resolution).

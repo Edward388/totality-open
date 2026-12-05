@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 176. found/Owf176 -- the token code and the layout of the decoder program
   (T332L, the Goldreich--Levin law, 9).
 

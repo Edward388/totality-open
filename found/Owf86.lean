@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 86. found/Owf86 -- grouped Chernoff: additive concentration of a hit count with an
   exponentially small failure count. The blocks are arranged in G groups of L blocks; a group is
   bad when its hit count deviates (Owf85.bad). If the bad groups are rare (c * 2G <= 2^(bl N L)),

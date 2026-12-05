@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 225. found/Owf225 -- the block function RBu F n is computed, and so is the block
   map Gt (RBu F n) on full blocks (T332L, the general generator, P5b 11).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 374. found/Owf374 -- the iterated seed split for the next-bit hybrids
   (T332, Liu--Pass forward for general one-way functions, C2e (b2) 2).
 

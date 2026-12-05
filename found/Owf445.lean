@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 445. found/Owf445 -- a prefix that clocks the input by its own length (toward the
   bridge from the RMN chain to P differs from NP on the register machine).
 

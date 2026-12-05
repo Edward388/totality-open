@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 164. found/Owf164 -- the last stage of the predictor (T332L, the prediction law, 2).
 
   FinS reads enc (1^n) (enc [v0] (enc [v1] (enc [b0] q))) and writes the one bit

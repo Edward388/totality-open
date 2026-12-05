@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 173. found/Owf173 -- the q token, second half: the call, its first bit, the
   xor with the token bit and the double removal (T332L, the Goldreich--Levin law, 6).
 

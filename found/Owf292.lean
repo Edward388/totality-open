@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 292. found/Owf292 -- the counting core of the Liu--Pass backward direction
   (T332L, average-case hardness of time-bounded description to one-way functions, 1).
 

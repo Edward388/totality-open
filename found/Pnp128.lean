@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 128. found/Pnp128 -- transversal cliques that cover a correction set (proof
   complexity ladder, step 2: the positive side of the clique-colouring count).
 

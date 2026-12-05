@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 110. found/Pnp110 -- the coefficients of clause lines, and the test that sorts
   axiom lines into A-lines and B-lines (proof complexity ladder, step 2: cutting planes).
 

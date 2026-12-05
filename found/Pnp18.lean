@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 18. found/Pnp18 -- the Cook-Levin reduction map and its size (CL1, CL2).
 
   A language decided by a one-tape Turing machine verifier (Pnp12-14): x is in L iff some

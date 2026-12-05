@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 121. found/Pnp121 -- sizes of the approximators of a monotone real circuit
   (proof complexity ladder, step 2).
 

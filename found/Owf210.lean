@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 210. found/Owf210 -- one good candidate with the unbounded laws (T332L, plugging the laws, 10).
 
   Owf154.cand_goodU with InvLaw, RegLaw and PredLaw replaced as in Owf208.

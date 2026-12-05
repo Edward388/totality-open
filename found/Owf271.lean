@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 271. found/Owf271 -- one more candidate at the end (T332L, P5e computability).
 
   For the stage iteration over the candidates: dpS ls w drops the blocks of the lengths ls; the

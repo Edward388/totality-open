@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 400. found/Owf400 -- the hash of f x over a layer is close to uniform, with a
   seed longer than the hash needs (T332, Liu--Pass forward for general one-way functions,
   C2e (b5) 5).

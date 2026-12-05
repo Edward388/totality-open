@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 54. found/Pnp54 -- whole register machine runs on the track machine, with a
   polynomial step count (CL3c, 12).
 

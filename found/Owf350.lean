@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 350. found/Owf350 -- the padded generator fools a test when Ggl fools it with the
   last seed bits fixed (T332, Liu--Pass forward in average form, 10).
 

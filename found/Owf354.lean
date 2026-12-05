@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 354. found/Owf354 -- the distinguisher built from a decider, computed (T332,
   Liu--Pass forward in average form, 14).
 

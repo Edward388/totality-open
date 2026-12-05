@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 100. found/Owf100 -- the t-fold pseudo source as a map on strings: the real block
   RBu (input w ++ r) and the pseudo block PBu (input w ++ r ++ [c]) are maps of single strings
   whose block preimage counts (piece 94) are the counts wR, wP of piece 93.  With the real count

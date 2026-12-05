@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 277. found/Owf277 -- the states of the candidate loop (T332L, P5e computability).
 
   Every iterate of the candidate loop from <N, t1, K0+1, 0, C, K0, l, 0^l, w> for at most K0 + 1

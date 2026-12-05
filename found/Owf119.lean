@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 119. found/Owf119 -- the candidate without the second hash (m2 = 0), for blocks with
   little real entropy.  GenIneq0 is the conclusion of piece 114 (gen_bound0) as a proposition;
   gen_FG0 gives it for the guessed-index block exactly as piece 111 does for gen_bound; and

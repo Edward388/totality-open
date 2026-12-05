@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 420. found/Owf420 -- the generator with the second hash seed in the unused tail
   of the first hash seed (T332, Liu--Pass forward for general one-way functions, B6-f 3).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 215. found/Owf215 -- an iteration stage: a clocked block called j times in a loop
   (T332L, the general generator, P5b 1).
 

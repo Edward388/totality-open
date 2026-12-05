@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 118. found/Owf118 -- the generator inequality of piece 111 in normalized form for one
   candidate.  With K0 = bl (n + n) (t + 1), K1 = bl (n + (n + 1)) (t + 1) = K0 + (t + 1), one bit
   of stretch m1 + m2 = K0 + 1, and window masses

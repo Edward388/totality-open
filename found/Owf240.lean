@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 240. found/Owf240 -- XOR of a list of strings (T332L, P5d).
 
   xorAll L ys folds xorL over the list, starting from the zero string of length L.  Moving one

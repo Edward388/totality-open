@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 122. found/Owf122 -- polynomial parameters meeting the conditions of piece 120.  With
   A = 2(n + n) + 1, Y = 8 A Dl, g = A j + ee + 1, R = 4 Dl, G = R g, L = G Y Y, d = 2 G Y and
   Lr = L g (Dl >= 1):

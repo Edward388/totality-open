@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 66. found/Pnp66 -- tree resolution refutations of the pigeonhole principle
   PHP(n+1, n) have at least 2^n nodes (a Prover--Delayer bound, Pnp64).
 

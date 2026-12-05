@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 285. found/Owf285 -- one-way functions give pseudorandom generators in RMN
   (T332L, the HILL direction, closing P5).
 

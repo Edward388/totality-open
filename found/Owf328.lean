@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 328. found/Owf328 -- Yao's amplification with the search law on inputs of length n
   (T332L, weak to strong, 11; YaoLawB in RMN, Y5).
 

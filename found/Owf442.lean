@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 442. found/Owf442 -- a one-way function makes the description threshold hard on
   average (T332, the forward direction of Liu--Pass for general one-way functions).
 

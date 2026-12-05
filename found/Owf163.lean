@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 163. found/Owf163 -- bookkeeping of empty registers (T332L, the prediction law, 1).
 
   ZeroB x l: every register not named in the list l is empty.  For concrete l and j the side

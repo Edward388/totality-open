@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 172. found/Owf172 -- the q token, first half: building the predictor input
   (T332L, the Goldreich--Levin law, 5).
 

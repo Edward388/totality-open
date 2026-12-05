@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 337. found/Owf337 -- average-case hardness of the description threshold gives a
   one-way function in the sense of Owf290 (T332L, weak to strong, 20; Liu--Pass backward
   direction closed in RMN).

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 348. found/Owf348 -- the generator of a one-way permutation in RMN without law
   premises (T332, Liu--Pass forward in average form, 8).
 

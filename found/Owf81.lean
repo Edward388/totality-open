@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 81. found/Owf81 -- the known-layer seeded function on every input length:
       Fvar f w = 1^n 0 ++ s ++ f x ++ pad_(n+1)(rT (kv x) x s),
   n = nOf (Nl kI) |w| (kI n = n, so the seed s has at least (n+1) n bits), x the first n bits of w;

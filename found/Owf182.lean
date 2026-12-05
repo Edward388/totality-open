@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 182. found/Owf182 -- the size of the Goldreich--Levin token stream, and the stream
   result with the predictor matched only on short queries (T332L, the Goldreich--Levin law, 15).
 

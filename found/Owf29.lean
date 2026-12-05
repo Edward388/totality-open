@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 29. found/Owf29 -- the generator on every seed length: seeds of length 2h + rho
   (rho <= 1) are cut into 2h bits for Ggl and rho bits copied, which gives the PRGa form of
   piece 9; a one-way permutation with the Goldreich--Levin laws gives a one-bit-stretch

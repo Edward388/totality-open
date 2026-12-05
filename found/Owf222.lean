@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 222. found/Owf222 -- the cons stage and two constant-shape maps (T332L, the general
   generator, P5b 8).
 

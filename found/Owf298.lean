@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 298. found/Owf298 -- the Liu--Pass candidate on all input lengths and an inverter
   for it (T332L, Liu--Pass backward, 7).
 

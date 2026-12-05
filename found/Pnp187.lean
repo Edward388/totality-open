@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 187. found/Pnp187 -- variables of the 3-CNF pigeonhole formula and the
   assignment of a placement of pigeons (tools for a width lower bound).
 

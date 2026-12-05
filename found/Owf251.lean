@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 251. found/Owf251 -- the stretched good candidate fools at one security parameter
   (T332L, P5c (ii) closed).
 

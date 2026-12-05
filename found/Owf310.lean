@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 310. found/Owf310 -- equality as a computed unary bit, and computed maps as RMN
   programs (T332L, Liu--Pass backward, 19).
 

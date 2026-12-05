@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 104. found/Owf104 -- the hybrid counts of piece 39 as sums over seed strings in the
   block order of piece 94: the real end H(t, 0) over the block list realB is 2^t times the number
   of real t-fold seeds W accepted through Gt RBu, and the pseudo end H(0, t) over idealS is the

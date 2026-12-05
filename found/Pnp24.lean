@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 24. found/Pnp24 -- straight-line output blocks (CL3b, 5).
 
   A block is a list of output operations: emit a fixed bit list, or emit the unary code of

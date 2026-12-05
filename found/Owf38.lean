@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 38. found/Owf38 -- a hard-core bit is pseudorandom next to f(x), for any f (no
   permutation needed): (f(x), r, <x, r>) cannot be told from (f(x), r, u) with u a uniform bit.
   This is the one-copy step of the injective-OWF generator (the hybrid over copies and the

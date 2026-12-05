@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 179. found/Owf179 -- the decoder's query and test inputs, and the candidate it
   returns (T332L, the Goldreich--Levin law, 12).
 

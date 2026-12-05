@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 209. found/Owf209 -- the generator inequality without the second hash, unbounded laws (T332L, plugging the laws, 9).
 
   Owf153.gen_FG0U with InvLaw, RegLaw and PredLaw replaced as in Owf208.

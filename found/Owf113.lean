@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 113. found/Owf113 -- grouped Chernoff for bounded weights and exponentially small
   window masses.  Arrange t = L * G blocks of K bits in G groups of L blocks; a group is bad
   when its sum of a weight g <= Gm deviates by D (piece 90).  If bad groups are rare

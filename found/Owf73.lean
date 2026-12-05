@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 73. found/Owf73 -- the layer index: clog c is the least k with c <= 2^k, found by an
   upward search, and 2^(clog c) <= 2c for c >= 1 (the hypotheses of layer_inv, piece 70).
 

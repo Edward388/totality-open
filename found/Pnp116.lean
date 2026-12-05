@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 116. found/Pnp116 -- the transversal tree of the monotone switching lemma
   (Jukna, Boolean Function Complexity, Lemma 9.15; proof complexity ladder, step 2).
 

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 417. found/Owf417 -- one layer, one guess: the generator errs the decider on many
   strings (T332, Liu--Pass forward for general one-way functions, B6 11).
 

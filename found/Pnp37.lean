@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 37. found/Pnp37 -- the reduction map as one register program (CL3b, 18).
 
   RED = LEN (count the input bits of register 13 into register 17, keeping a reversed copy

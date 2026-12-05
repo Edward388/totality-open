@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 177. found/Pnp177 -- width of resolution proofs and restriction of CNFs (first
   tools for the Ben-Sasson--Wigderson width method).
 

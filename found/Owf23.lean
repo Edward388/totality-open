@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 23. found/Owf23 -- the second-moment count (Chebyshev in counting form) for
   pairwise independent indicator families.
 

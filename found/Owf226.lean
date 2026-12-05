@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 226. found/Owf226 -- projections of tuples (T332L, the general generator, P5b 12).
 
   A tuple <a0, a1, ..., a(k-1), rest> is enc a0 (enc a1 (... rest)).  IsTupF k z says that z has

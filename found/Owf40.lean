@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 40. found/Owf40 -- t copies of a hard-core bit next to f(x) are pseudorandom:
   the hybrid of Owf39 fed with the one-copy bound of Owf38.
 

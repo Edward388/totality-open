@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 218. found/Pnp218 -- averaged shrinkage, part 1: the levels of all restriction
   sequences and the level-sum recurrence (O1 route, towards Andreev's bound).
 

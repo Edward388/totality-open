@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 205. found/Owf205 -- generator step C from HcLoc (T332L, plugging the laws, 5).
 
   Owf149.stepCU with (HardOn, PredLaw) replaced by Owf203.HcLoc.

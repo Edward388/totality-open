@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 213. found/Pnp213 -- clean formulas (Subbotovskaya's normal form, O1 route).
 
     * lvarL, sz, Sib, Cl: a formula is clean if no gate has a constant child and no gate has

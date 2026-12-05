@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 82. found/Owf82 -- generators from one-way functions with a computable layer index
   (no regularity): the all-length known-layer function Fvar (piece 81) has collision count at
   most 1.5 times the input count, so the regular-case generator (pieces 61--67) applies to it.

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 193. found/Pnp193 -- the Shannon--Riordan counting lemma (open lemma O2 of
   OPEN_LEMMAS_PNP): for every n some function of n bits needs formulas with
   2^n <= 4 (n + 1) (gates + 1).

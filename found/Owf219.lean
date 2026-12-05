@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 219. found/Owf219 -- maps computed on a set of inputs, and their closure rules
   (T332L, the general generator, P5b 5).
 

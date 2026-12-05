@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 47. found/Pnp47 -- a register on two tracks and one push (CL3c, 5).
 
   A register of the register machine (Pnp20) is kept on two tracks of the multi-track

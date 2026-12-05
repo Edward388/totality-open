@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 23. found/Pnp23 -- emitting a counter in unary (CL3b, 4).
 
   The output of the reduction is built by pushing the bits of enc (red x) in order onto

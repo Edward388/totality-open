@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 22. found/Owf22 -- two different nonempty subset sums of a seed are a uniform
   pair (pairwise independence for Goldreich--Levin).
 

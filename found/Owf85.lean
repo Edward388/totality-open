@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 85. found/Owf85 -- Chebyshev over t independent blocks: for an indicator g on the
   N-bit strings with mu strings in g and nu outside (mu + nu = 2^N), the number of block sequences
   whose hit count B deviates from t mu / 2^N by at least D / 2^N satisfies

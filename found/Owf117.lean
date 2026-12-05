@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 117. found/Owf117 -- choosing the window bounds and the hash lengths from the real
   mean.  For t blocks with real mean a (t a <= R B0 P0), deviation budget E with E <= c R and
   t + E <= c' R, there is T with t a + E P0 <= R T P0 and a second-hash length m2 such that

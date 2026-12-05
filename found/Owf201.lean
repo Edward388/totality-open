@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 201. found/Owf201 -- the known-layer seeded function Fvar is strongly one-way under
   the unbounded inverse and regular laws (T332L, plugging the laws, 1).
 

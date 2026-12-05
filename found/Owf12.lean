@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 12. found/Owf12 -- exponent tools for the advice union bound of Yao's
   amplification: Bernoulli's inequality and ((K - 1) / K)^K <= 1/2 in natural numbers.
 

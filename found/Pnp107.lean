@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 107. found/Pnp107 -- partial values of lines and the arithmetic of the division
   step of the interpolant (proof complexity ladder, step 2: cutting planes; Pudlak 1997).
 

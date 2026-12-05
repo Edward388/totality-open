@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 122. found/Pnp122 -- the lower-bound criterion for monotone real circuits on test
   inputs (Jukna, Boolean Function Complexity, Theorems 9.17, 9.18, 9.21 in counting form;
   proof complexity ladder, step 2).

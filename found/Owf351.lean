@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 351. found/Owf351 -- the counting core for any test that is right where the
   answers are right, and for decoders that hit (N + 1)-bit strings only through G (T332,
   Liu--Pass forward in average form, 11).

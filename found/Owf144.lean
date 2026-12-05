@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 144. found/Owf144 -- t copies of a hard-core bit with the unbounded copy law
   (T332L, the rearrangement laws, 6).
 

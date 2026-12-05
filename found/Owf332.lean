@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 332. found/Owf332 -- the direct-product law holds in RMN (T332L, weak to strong, 15).
 
   Given an inverter A for FP (Owf330) with budget pe eA N, the direct-product inverter B reads

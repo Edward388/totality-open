@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 346. found/Owf346 -- the counting core of the forward direction of Liu--Pass in
   average form, for a decoder that answers only on descriptions of length N (T332, 6).
 

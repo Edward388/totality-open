@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 123. found/Owf123 -- the block length and the part density.  With the guess width
   lgC k = clog (k + 2) (so k + 1 < 2^(lgC k) and lgC k <= k + k + 2), the block input length
   bN k = Nl kI k + lgC k decodes to k (nOf (Nl kI) (bN k) = k), and the isolated right guesses

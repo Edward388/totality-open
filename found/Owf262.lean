@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 262. found/Owf262 -- the combined generator fools in PRGa form at the seed lengths
   S(N) (T332L, P5e).
 

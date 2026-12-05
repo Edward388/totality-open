@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 76. found/Owf76 -- hashing the input of an arbitrary function f (no regularity):
       sum_s coll(x |-> f x ++ h_s x) * 2^k' <= 2^(k'n) (2^n 2^k' + coll(f(U_n))),
   i.e. the average collision count of x |-> (f x, h_s x) is at most 2^n + coll(f(U_n)) / 2^k'.

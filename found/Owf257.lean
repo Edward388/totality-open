@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 257. found/Owf257 -- size bounds for the candidate parameters (T332L, P5e).
 
   The parameter string pc n t1 m1 m2 A B has length 2 (n + t1 + m1 + m2 + A + B) + 12 (pc_len).

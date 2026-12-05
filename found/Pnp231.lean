@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 231. found/Pnp231 -- Nechiporuk's method, part 4: tools for element distinctness.
 
     * half, bitsOf, bits_inj: binary tags of k bits, different for different numbers below 2^k;

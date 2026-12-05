@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 51. found/Pnp51 -- push and pop leave the other registers alone (CL3c, 9).
 
   The sweeps of a push or pop write every cell back; only one step writes. So the whole

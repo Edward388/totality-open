@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 362. found/Owf362 -- the leftover hash lemma in linear form, as sums over the
   source (T332, Liu--Pass forward for general one-way functions, C2d 1).
 

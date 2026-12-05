@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T81. found/Recursive — recursive functions as a point: primitive
   recursion is the core's induction (T59 fold on ℕ), μ is unbounded search.
   * PR terms on argument lists; evaluation by structural recursion

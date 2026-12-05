@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece (T330 file series) 86. found/Pnp86 -- search-to-decision on the register
   machine, and one-way functions give NP not inside P there (closes open lemma O5rm).
 

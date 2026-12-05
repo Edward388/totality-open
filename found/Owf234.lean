@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 234. found/Owf234 -- laws with a bounded parameter in the advice (T332L, the general
   generator, P5c 7).
 

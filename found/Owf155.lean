@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 155. found/Owf155 -- the nonempty staged model RMN (T332L, the run laws, 1).
 
   In RMF the empty stage list is the identity at no cost, so a law of run form ("A' on x gives

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 319. found/Owf319 -- the padding law holds in RMN (T332L, weak to strong, 2).
 
   PadInvLaw c: for every program A with budget b there is A0 with budget e0 such that, for

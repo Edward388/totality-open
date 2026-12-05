@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 98. found/Owf98 -- the windowed source: restricted to the inputs g whose preimage
   count is at most 2^T, the image of Z has collision count at most #g * 2^T, and hashing it to m
   bits is 2^(-e)-close to uniform once 2^m 2^(2e) 2^T <= #g (the collision form of piece 61).

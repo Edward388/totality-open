@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 194. found/Owf194 -- the stage putting 1^(lgC n) in front (T332L, computing FG, 10).
 
   LGS (70 instructions) reads enc x (enc (1^n) R) and writes enc (1^L) (enc x (enc (1^n) R)) with

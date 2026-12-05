@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 121. found/Owf121 -- the candidate generator as a function on seeds.  For the block
   count t + 1, the first-hash length m1 and the second-hash length m2 (with
   Ls = m1 (t + 1)(LF n + n + 1), K0 = bl (n + n) (t + 1), Q2 = m2 K0), a seed

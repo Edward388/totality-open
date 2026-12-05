@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 248. found/Owf248 -- the candidate generator stretches by one bit (T332L, P5c (ii)).
 
   If F has length LF n on inputs of length n, then on seeds of length

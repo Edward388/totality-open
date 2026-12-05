@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 324. found/Owf324 -- the search loop behind Yao's law (T332L, weak to strong, 7;
   YaoLawB in RMN, Y1b).
 

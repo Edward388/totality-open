@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 189. found/Owf189 -- an integer square root block (T332L, computing FG, 5).
 
   SQ (11 instructions, relative targets, exit 11) works on D = 1 (unary rest), O = 2 (holds

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 69. found/Owf69 -- the regular-OWF reduction (piece 55) on a layer S: if every x in S
   has exactly c preimages inside S (for instance S = all x with exactly c preimages), then for the
   hash h_s(x) = rT k' x s and any test ok(s, y, v), summing over x in S,

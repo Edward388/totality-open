@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 293. found/Owf293 -- the decider built from an inverter finds the shortest
   description length on every string that is not bad (T332L, Liu--Pass backward, 2).
 

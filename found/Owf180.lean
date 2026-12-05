@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 180. found/Owf180 -- the decoder's predictor bit is the predictor's bit, and its
   test is the comparison of f (T332L, the Goldreich--Levin law, 13).
 

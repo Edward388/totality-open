@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 28. found/Owf28 -- from a hard-core bit to a generator: for a permutation f with
   the hard-core bit <x, r>, G(x r) = f(x) r <x, r> stretches 2n bits to 2n + 1 bits and fools
   every advice distinguisher.

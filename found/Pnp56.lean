@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 56. found/Pnp56 -- the track machine of a register program (CL3c, 14).
 
   From a register program p (Pnp20), a register count R and a counter width W, a concrete

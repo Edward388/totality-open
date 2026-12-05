@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 34. found/Pnp34 -- glue for the whole tableau writer (CL3b, 15).
 
   Small facts used when the pieces Pnp30-Pnp33 are put one after another:

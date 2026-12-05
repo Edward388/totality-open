@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 101. found/Owf101 -- the first hash h1 on the windowed pseudo source.  The window of
   piece 95 is restated for any positive block weight h (here the real count gS read off a pseudo
   block).  On the pseudo inputs W whose rounded surprise sum is at most R T and which have at

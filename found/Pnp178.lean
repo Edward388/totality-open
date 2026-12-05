@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 178. found/Pnp178 -- restricting a resolution proof (Ben-Sasson--Wigderson).
 
     * restrict: a proof of C from F gives, under v := b, either that C holds (b, v), or a proof

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 105. found/Owf105 -- the generator assembly, step A (statistical, second hash): in
   the generator output (s1, h1(Gt W), s2, h2(W)) the second hash h2(W) = rT m2 W s2 can be
   replaced by a uniform z.  For any test Dt(s1, y, s2, z), with B = bl K t, Hm = 2^(m2 B) and

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 211. found/Pnp211 -- Khrapchenko's bound: every De Morgan formula for parity
   on n variables has at least n^2 leaves (a first explicit step on the O1 formula route).
 

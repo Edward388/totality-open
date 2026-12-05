@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 65. found/Pnp65 -- tools for the pigeonhole Delayer: the variable code
   x(i, j) = i n + j, bounded or, bounded counts and bounded minima, with monotonicity.
 

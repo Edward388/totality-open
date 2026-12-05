@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 300. found/Owf300 -- splitting every input length into a binary-length part and a
   description part (T332L, Liu--Pass backward, 9).
 

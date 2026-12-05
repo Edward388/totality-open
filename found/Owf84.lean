@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 84. found/Owf84 -- the first two moments of a block sum over t independent blocks
   (for the second-moment concentration of category counts):
       sum_w B(w) * 2^N = t * A1 * 2^(bl N t),

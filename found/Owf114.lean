@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 114. found/Owf114 -- the generator inequality without the second hash (m2 = 0): when the
   real source has little entropy left given its output (for instance f one-to-one) the second
   hash is dropped; step A becomes an identity (an empty hash against an empty uniform string)

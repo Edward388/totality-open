@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 79. found/Owf79 -- the inversion bound for the known-layer seeded function
   F(s, x) = s ++ f x ++ rT (kv x) x s (seeds of length N = (n+1) n, kv x = clog(pc x) + 1), with no
   regularity assumption on f:

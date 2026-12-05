@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 50. found/Pnp50 -- pops that return the head (CL3c, 8).
 
   The pop instruction of the register machine (Pnp20) jumps on what it finds: empty, 0 or

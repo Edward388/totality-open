@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 102. found/Owf102 -- the second hash h2 on the windowed real source.  For a block map
   G with outputs of one length, the block preimage count pcB G K u is a function of G u, so the
   real window

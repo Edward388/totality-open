@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 80. found/Owf80 -- the known-layer seeded function of a strong one-way function is
   strong one-way, with no regularity assumption: for F(s, x) = s ++ f x ++ rT (kv x) x s
   (seeds of length (n+1) n, kv x = clog(pc x) + 1), every inverter A succeeds, eventually, on at

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 195. found/Owf195 -- unary helpers and a multiplication loop (T332L, computing FG, 11).
 
     * tr_app, revApp_trm, cost_tr: unary lists;

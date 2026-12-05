@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 45. found/Owf45 -- the injective-OWF generator bound in normalized form.
 
   With P = 2^(t+1), Z = 4^(n(t+1)) (so the seed has Hs * Z strings), K = P Z the source size,

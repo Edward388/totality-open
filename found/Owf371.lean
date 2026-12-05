@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 371. found/Owf371 -- the guessed-length hashed block on a layer in RMN, no law assumed
   (T332, Liu--Pass forward for general one-way functions, C2e (c) 3).
 

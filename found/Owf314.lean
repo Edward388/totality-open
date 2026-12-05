@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 314. found/Owf314 -- the decider, computed (T332L, Liu--Pass backward, 23).
 
   On z = enc x (enc (1^m) adv) the decider starts the loop of Owf312 at lst z (0^B) 1 0 0

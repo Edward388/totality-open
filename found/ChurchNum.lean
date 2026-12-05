@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T207 slice L1a. found/ChurchNum — Church numerals in the untyped
   λ-calculus (T78): the line arithmetic (ℕ, T86) → λ.
   * church k = λf.λx. fᵏ x;  succ = λn.λf.λx. f (n f x).

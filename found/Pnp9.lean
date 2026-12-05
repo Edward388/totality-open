@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 9. found/Pnp9 -- the whole tableau CNF of a width-W, k-bit local machine,
   with its exact clause count.
 

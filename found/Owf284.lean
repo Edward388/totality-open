@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 284. found/Owf284 -- the padded generator is computed (T332L, P5e computability, C5).
 
   For a computed f with polynomial output lengths, Gpad f (Owf267) is a computed map on all

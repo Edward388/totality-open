@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 157. found/Owf157 -- the prefix stage (T332L, the run laws, 3).
 
   TKS reads enc y (1^n) and writes tk n y (the first n bits of y):

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 279. found/Owf279 -- the logarithm and the block parameter N as computed maps
   (T332L, P5e computability, C4).
 

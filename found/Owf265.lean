@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 265. found/Owf265 -- the padding law in RMN at every larger fuel (T332L, P5e padding).
 
   For D with fuel pe b: there are D' and b' such that, for every index k, input u, padding w and

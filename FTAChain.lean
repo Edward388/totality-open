@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   FTAChain.lean
   One connected chain from `id` to the fundamental theorem of arithmetic
   (links 1-19 as in BetaChain.lean, then links 30-39).

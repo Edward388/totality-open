@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 87. found/Pnp87 -- assignments from pigeon maps, and the pigeonhole formula
   under them (proof complexity ladder, step 1: general resolution; PNP_MAP.md).
 

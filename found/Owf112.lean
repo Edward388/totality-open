@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 112. found/Owf112 -- block sums over groups: t = L * G blocks read as G groups of L
   blocks give the same block sum, and bl K (L * G) = bl (bl K L) G.  (So the grouped Chernoff
   bound, stated over groups, applies to the flat windows of pieces 101-103.)

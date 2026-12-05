@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 19. found/Pnp19 -- bit encoding of CNFs (Cook-Levin CL3a).
 
   A CNF over variables (t, (j, b)) is written as a bit string: numbers in unary

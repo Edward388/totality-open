@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 87. found/Owf87 -- the localized Goldreich--Levin theorem: hardness of inversion on
   a part sigma of the inputs gives unpredictability of <x, r> on that part, in absolute form:
       sum_{x in sigma} #{r : P(f x, r) = <x, r>} * 2E <= |sigma| * 2^n * E + 2 * 2^n * 2^n,

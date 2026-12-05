@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 32. found/Owf32 -- the linear hash family h_s(x) = rT m x s (the seed s is an
   n-by-m bit matrix, x selects rows) is universal (towards the leftover hash lemma of HILL).
 

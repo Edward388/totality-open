@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 115. found/Owf115 -- parameter tools: division with remainder, bounds on the window
   weights and the rare-bad-group condition from Chebyshev.
     * exists_div: X = q M + r with r < M;

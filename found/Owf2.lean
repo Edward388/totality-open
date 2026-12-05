@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 2. found/Owf2 -- counting tools for pseudorandom generators: a list of all bit
   strings of length n holds each string once, and the strings in an image are counted by
   their preimages.

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 380. found/Owf380 -- the Goldreich--Levin vector of the whole block reduced to its
   x part (T332, Liu--Pass forward for general one-way functions, C2e (b3) 1).
 

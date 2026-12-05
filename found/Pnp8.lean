@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 8. found/Pnp8 -- the Cook-Levin window clauses, directly in CNF.
 
   For a cell bit x and its neighbourhood bits ys (n of them), and a local rule d giving

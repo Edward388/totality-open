@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 77. found/Pnp77 -- registers a program does not name, register growth, and
   the CLEAR fragments (toward search-to-decision on the register machine, open lemma O5rm).
 

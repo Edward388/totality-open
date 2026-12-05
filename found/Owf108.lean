@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 108. found/Owf108 -- the generator inequality: steps A (piece 105), C (piece 107) and
   B (piece 106) chained.  For the generator
       (s1, s2, W) |-> (s1 ++ rT m1 (Gt RBu W) s1) ++ (s2 ++ rT m2 W s2)

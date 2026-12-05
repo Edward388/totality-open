@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 7. found/Owf7 -- mild average-case hardness of the time-bounded description
   threshold gives a weakly one-way level function (the Liu--Pass converse, counting form).
 

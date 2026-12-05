@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 217. found/Pnp217 -- Subbotovskaya's bound for parity: a De Morgan formula for
   parity on n+1 variables has (n+1)^3 <= (gates + 1)^2 (O1 route; a second path to a parity
   bound besides Khrapchenko's Pnp211).

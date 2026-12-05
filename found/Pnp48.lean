@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 48. found/Pnp48 -- one pop from a register on two tracks (CL3c, 6).
 
   The register of Pnp47 (Lay t a v p xs) is popped at its end cell: the head sweeps right

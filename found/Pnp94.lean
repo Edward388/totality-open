@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 94. found/Pnp94 -- critical maps exist, so the empty clause loses every
   remaining pigeon (proof complexity ladder, step 1: general resolution).
 

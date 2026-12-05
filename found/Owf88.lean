@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 88. found/Owf88 -- the block with a guessed layer index: FG kf f has the layout of
   Fvar (piece 81) but hashes with kf n x bits instead of the true index kv f n x.  For a guess
   J n (one value per length, J n <= n + 1), on the part

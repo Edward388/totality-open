@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 219. found/Pnp219 -- averaged shrinkage, part 2 (O1 route, towards Andreev).
 
     * avg_shrink: for a node e0 = (F, V) with Inv (q + t) e0, the level t of all restriction

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 93. found/Owf93 -- exact preimage counts of the real and the pseudo block.  For a map
   F on N-bit inputs with outputs of one length and a part P on which F is injective against all
   inputs (P w and F w' = F w give w' = w), the real block R(w, r) = F w, r, <w, r> and the pseudo

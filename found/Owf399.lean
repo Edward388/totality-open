@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T332 piece 399. found/Owf399 -- the leftover hash lemma in linear form for a source with
   bounded collisions (T332, Liu--Pass forward for general one-way functions, C2e (b5) 5).
 

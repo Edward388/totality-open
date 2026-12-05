@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yoonsu Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yoonsu Lee
+-/
+/-
   T330 piece 52. found/Pnp52 -- register machine instructions on the track machine (CL3c, 10).
 
   The registers of the register machine (Pnp20) are kept on the tracks of the multi-track
