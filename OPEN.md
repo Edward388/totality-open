@@ -2,7 +2,7 @@
 
 Each entry with a statement file is a Lean `Prop` in `Open/`. A contribution proves it as a theorem in
 `Contrib/` (see `CONTRIBUTING.md`). The definitions and tools the statements use are read-only copies of
-the main chain (`found/`, `lib/`, `FTAChain.lean`). Links point to the sections of the main text at
+the main chain (`found/`, `lib/`, `FTAChain.lean`; `W1/`, `W2/`, `W3/` for the statements of the other parts of the chain). Links point to the sections of the main text at
 https://yoonsulee.org (page names follow the current build of the text).
 
 ## Entries with a Lean statement (pull requests accepted)

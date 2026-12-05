@@ -7,7 +7,7 @@ This repository accepts only Lean proofs, through pull requests, and keeps no di
    `theorem <Id>_proof : Open.<File>.<Id> := ...`
    (see `ci/selftest/Example_selftest.lean` for a complete example).
    You may add any lemmas you need in that file or in new files under `Contrib/`.
-3. A proof pull request changes nothing outside `Contrib/` (in particular `Open/`, `found/`, `lib/`, `ci/`, `.github/`). A pull request that does is closed.
+3. A proof pull request changes nothing outside `Contrib/` (in particular `Open/`, `found/`, `lib/`, `W1/`–`W3/`, `ci/`, `.github/`). A pull request that does is closed.
 4. Rules checked automatically (a failing pull request is closed):
    - `lake build` succeeds (Lean version pinned in `lean-toolchain`, Lean 4 core only, no Mathlib);
    - `#print axioms <Id>_proof` reports no axioms (not even `propext`, `Quot.sound`, `Classical.choice`);
