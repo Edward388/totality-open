@@ -1,0 +1,18 @@
+name = "totality-open"
+defaultTargets = ["Chain", "Open"]
+
+[[lean_lib]]
+name = "Chain"
+globs = ["FTAChain", "lib.+", "found.+"]
+
+[[lean_lib]]
+name = "Open"
+globs = ["Open.+"]
+
+[[lean_lib]]
+name = "Contrib"
+globs = ["Contrib.+"]
+
+[[lean_lib]]
+name = "Selftest"
+globs = ["ci.selftest.+"]
