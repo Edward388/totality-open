@@ -16,6 +16,7 @@ https://yoonsulee.org (page names follow the current build of the text).
 | G510b | statement ready | Hodge | `Open.Hodge.G510b` | the remaining length-5 seeds at m = 48 and m = 72 are algebraic. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 | G479c | statement ready | Hodge | `Open.Hodge.G479c` | every unreached length-6 orbit at m = 140 and m = 144 is algebraic. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 | G795 | statement ready | Navier--Stokes | `Open.NS.G795` | truncation- and step-uniform enstrophy bound for the concrete Galerkin scheme. | [Section 79, Navier--Stokes](https://yoonsulee.org/v1se79.html) |
+| G795cn | statement ready | NS | `Open.NS.G795cn` | truncation- and step-uniform enstrophy bound for every Crank–Nicolson run. | [NS](https://yoonsulee.org) |
 
 ## Entries whose Lean statement is in progress
 
