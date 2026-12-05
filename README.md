@@ -6,5 +6,6 @@ This repository accepts only Lean proofs, through pull requests, and keeps no di
 
 - Open problems: [OPEN.md](OPEN.md)
 - Rules and checks: [CONTRIBUTING.md](CONTRIBUTING.md)
+- License: Apache License 2.0 ([LICENSE](LICENSE)); sources: [NOTICE](NOTICE); rights of contributors: [CONTRIBUTING.md](CONTRIBUTING.md#rights), [PRIZE.md](PRIZE.md)
 - Main text: https://yoonsulee.org
 - Layout: `Open/` statements, `Contrib/` contributions, `found/`, `lib/`, `FTAChain.lean` read-only copies of the main chain (Lean 4 core, no Mathlib).

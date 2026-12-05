@@ -17,3 +17,9 @@ This repository accepts only Lean proofs, through pull requests, and keeps no di
 5. After the checks pass, the author reviews the proof and merges it into the main chain. The section of the main text then names the contributor and links the pull request, and the result is credited to the contributor.
 
 Errors in a definition or statement: open a pull request that corrects them. Such a pull request changes only files in `Open/` (and `OPEN.md`), and nothing in `Contrib/`. It is checked automatically: `lake build` succeeds, none of the forbidden words above appears in `Open/`, and comments and names are in English. A pull request that changes `Open/` together with `Contrib/`, or any other path, is closed.
+
+## Rights
+
+Rights. Contributors retain full authorship and copyright of their own proofs, and are free to publish or reuse them anywhere. Two conditions apply: (1) by submitting a pull request, the contributor licenses the submission under the Apache License 2.0 and permits its inclusion in this work and distribution with it, with attribution; (2) when the proof is published or presented elsewhere, this work and the repository must be cited as the source of the statement and the surrounding chain.
+
+License: Apache License 2.0 (`LICENSE`); sources and attribution: `NOTICE`.
