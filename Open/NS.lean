@@ -1,24 +1,25 @@
 /-
-  stmt/NSCN.lean — fixed open statement G795cn: the Crank–Nicolson form of G795 (stmt/NS), on the concrete Galerkin
-  data of ns/GalerkinQ and the CN step relation of ns/GalerkinCN. For every real divergence-free datum with finitely
-  many modes, every ν > 0 and every time T there are B and N₀ such that every CN run (any sequence of fields
-  satisfying the step relation from the truncated datum), for every truncation R and step h = 1/N, N ≥ N₀, has
-  enstrophy ≤ B up to time T. Definitions only, left open.
-  Lean 4 core plus ns/GalerkinCN.
+  stmt/NS.lean — fixed open statement of the Navier–Stokes part of the chain (T37, cell G795), on the concrete
+  Galerkin scheme ns/GalerkinQ (rational Fourier coefficients on T³, truncation box R, Leray projection, implicit
+  viscosity and explicit nonlinearity, step h = 1/N).
+    G795   for every real divergence-free datum with finitely many modes, every ν > 0 and every time T, the enstrophy
+           of the scheme stays below one bound B for all truncations R, all steps h = 1/N with N ≥ N₀ and all times
+           t·h ≤ T.
+  This is the truncation- and step-uniform enstrophy bound that the convergence chain needs (closeness of the
+  truncations on [0, T], NS_MAP G795); its continuum limit is global regularity. Definitions only, left open.
+  Lean 4 core plus ns/GalerkinQ.
 -/
-import W2.ns.GalerkinCN
+import W2.ns.GalerkinQ
 
 namespace Open.NS
-open LibRat GalerkinQ GalerkinCN
+open LibRat GalerkinQ
 
-/-- G795cn: truncation- and step-uniform enstrophy bound for every Crank–Nicolson run. -/
-def G795cn : Prop :=
+/-- G795: truncation- and step-uniform enstrophy bound for the concrete Galerkin scheme. -/
+def G795 : Prop :=
   ∀ (L : List (K3 × V)) (ν : Q) (T : Nat), RealField L → DivFree L → 0 < ν.num →
-    ∃ B : Q, ∃ N0 : Nat, ∀ (N R : Nat) (a : Nat → K3 → V), N0 ≤ N → 0 < N →
-      a 0 = trunc R (fieldOf L) →
-      (∀ t, CNStep R ν (invQ (qI (Int.ofNat N))) (a t) (a (t + 1))) →
-      ∀ t, t ≤ T * N → leQ (enstrophy R (a t)) B
+    ∃ B : Q, ∃ N0 : Nat, ∀ N R t : Nat, N0 ≤ N → 0 < N → t ≤ T * N →
+      leQ (enstrophy R (run R ν (invQ (qI (Int.ofNat N))) (fieldOf L) t)) B
 
 end Open.NS
 
-#print axioms Open.NS.G795cn
+#print axioms Open.NS.G795
