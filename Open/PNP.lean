@@ -34,3 +34,5 @@ def O7 : Prop :=
 def Example : Prop := Found.Owf4.S2DRM
 
 end Open.PNP
+
+-- Test of a statement-correction pull request (comment only).
