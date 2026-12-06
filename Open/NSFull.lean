@@ -21,6 +21,8 @@
   the limit of left Riemann sums with n equal steps; the sum over j ∈ ℤ³ is the limit over the boxes |jᵢ| ≤ M.
 
   Definitions only; NSFull is left open. Lean 4 core plus ns/GalerkinQ.
+  Area: Navier–Stokes
+  Main text: https://yoonsulee.org/v1se79.html (Section 79)
 -/
 import W2.ns.GalerkinQ
 
