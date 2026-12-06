@@ -1,11 +1,35 @@
+# Closes pull requests that change the checking machinery: .github/, ci/, scripts/, lakefile.toml,
+# lake-manifest.json, lean-toolchain. It never checks out or runs pull request code: it reads only the
+# list of changed paths from the API. Its triggers run the copy of this file on the default branch, so
+# a pull request cannot change what it does: after every check run (workflow_run), and every 15 minutes
+# (schedule) for a pull request that renames or removes the check workflow so that workflow_run never
+# fires. pull_request_target is not used (GitHub blocks it by default in public repositories).
 name: guard
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize]
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
 permissions:
   contents: read
+  pull-requests: write
 jobs:
   guard:
     runs-on: ubuntu-latest
     steps:
-      - run: echo minimal
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          bad_any=0
+          for pr in $(gh pr list -R "$REPO" --state open -L 200 --json number --jq '.[].number'); do
+            gh api --paginate "repos/$REPO/pulls/$pr/files" --jq '.[].filename' > files.txt
+            if grep -E '^(\.github/|ci/|scripts/|lakefile\.toml$|lake-manifest\.json$|lean-toolchain$)' files.txt > bad.txt; then
+              bad_any=1
+              echo "pull request $pr changes protected paths:"; cat bad.txt
+              gh pr close "$pr" -R "$REPO" -c "Closed automatically: pull requests may not change the checking machinery (.github/, ci/, scripts/, lakefile.toml, lake-manifest.json, lean-toolchain). Changed here: $(paste -sd, bad.txt). Contributions go in Contrib/ (proofs), Warmup/OnePlusOne.lean (practice) or Open/ and OPEN.md (statement corrections)."
+            fi
+          done
+          echo "done (closed some: $bad_any)"
