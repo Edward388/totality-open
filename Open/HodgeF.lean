@@ -12,6 +12,8 @@
   It replaces stmt/HodgeFull.lean, whose basic forms had to be continuous at z = 0 and were therefore all zero in
   positive degree (stmt/hodgef/Basic2); here forms are continuous on ℂᴺ⁺¹ ∖ 0.
   Definitions only; HodgeConj is left open. Lean 4 core plus stmt/hodgef/{Proj, Simplex, Chains, Basic, Triang, Hdg, Alg}.
+  Area: Hodge
+  Main text: https://yoonsulee.org/v1se81.html (Section 81)
 -/
 import W2.stmt.hodgef.Alg
 import W2.stmt.hodgef.Hdg2
