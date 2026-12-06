@@ -1,15 +1,15 @@
 /-
-  lib/RatBase.lean — T46 공용 라이브러리, 주기 73: ℚ 의 기약분수 정규형 (agent3 의 실수 요청으로 가는 길).
+  lib/RatBase.lean — T46 shared library, cycle 73: the reduced-fraction normal form of ℚ (on the way to agent3's request for the reals).
 
-    Q                         기약분수 (num : Int, den : Nat, den > 0, |num| 과 den 서로소)
-    absM                      |x · d| = |x| · d                         (Int.natAbs 를 쓰지 않는 자체 정의 absN)
-    red_unique                기약 (a, b), (c, d) 에서 a·d = c·b ⇒ a = c ∧ b = d     (가우스 + 정수 소거)
-    normQ n d                 n/d 를 gcd 로 나눈 기약분수 (d > 0)
-    normQ_cross               normQ n d 의 (num, den) 은 n·den = num·d
+    Q                         reduced fraction (num : Int, den : Nat, den > 0, |num| and den coprime)
+    absM                      |x · d| = |x| · d                         (own definition absN, not Int.natAbs)
+    red_unique                for reduced (a, b), (c, d): a·d = c·b ⇒ a = c ∧ b = d     (Gauss + integer cancellation)
+    normQ n d                 the reduced fraction n/d divided by the gcd (d > 0)
+    normQ_cross               the (num, den) of normQ n d satisfy n·den = num·d
     normQ_eq_iff              normQ n d = normQ m e ↔ n·e = m·d
-  다음 주기: 덧셈·곱셈·부호를 normQ 로 정의하고 법칙을 교차곱 + lib_int 로.
+  Next cycle: addition, multiplication and sign defined with normQ, the laws by cross multiplication + lib_int.
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W2.lib.GcdFun
 import W2.lib.IntRing
@@ -19,7 +19,7 @@ import W2.lib.Burnside
 namespace LibRat
 open LibInt LibMod LibGcdF
 
-/-- 자체 절댓값 (자연수). -/
+/-- Own absolute value (a natural number). -/
 def absN : Int → Nat
   | .ofNat a => a
   | .negSucc a => a + 1
@@ -47,11 +47,11 @@ theorem nat_pos_of_ne {d : Nat} (h : 0 < d) : Int.ofNat d ≠ 0 := by
   have : d = 0 := Int.ofNat.inj e
   rw [this] at h; exact Nat.lt_irrefl 0 h
 
-/-- **기약분수의 유일성.** -/
+/-- **Uniqueness of reduced fractions.** -/
 theorem red_unique (a c : Int) (b d : Nat) (hb : 0 < b) (hd : 0 < d) (ra : Cop (absN a) b) (rc : Cop (absN c) d)
     (h : a * Int.ofNat d = c * Int.ofNat b) : a = c ∧ b = d := by
   have hn : absN a * d = absN c * b := by rw [← absM, ← absM, h]
-  -- b ∣ |a| d ⇒ b ∣ d (서로소), d ∣ |c| b ⇒ d ∣ b
+  -- b ∣ |a| d ⇒ b ∣ d (coprime), d ∣ |c| b ⇒ d ∣ b
   have bd : b ∣ d := LibGcd.gauss (n := absN a) (fun e e1 e2 => ra e e2 e1)
     ⟨absN c, by rw [show d * absN a = absN a * d by lib_nat, hn]; lib_nat⟩
   have db : d ∣ b := LibGcd.gauss (n := absN c) (fun e e1 e2 => rc e e2 e1)
@@ -70,9 +70,9 @@ theorem red_unique (a c : Int) (b d : Nat) (hb : 0 < b) (hd : 0 < d) (ra : Cop (
       _ = c := by lib_int
   | inr h0 => exact absurd h0 (nat_pos_of_ne hd)
 
-/-! ## 정규화 -/
+/-! ## Normalization -/
 
-/-- 정수를 자연수 g 로 나누기 (나누어떨어질 때 쓴다). -/
+/-- Divide an integer by a natural number g (used when it divides exactly). -/
 def divI (n : Int) (g : Nat) : Int :=
   match n with
   | .ofNat a => Int.ofNat (dv g a)
@@ -110,7 +110,7 @@ theorem absN_divI (n : Int) (g : Nat) (hg0 : 0 < g) (hg : g ∣ absN n) : absN (
       rw [h, FTAChain.nzero_mul] at e; exact Nat.noConfusion e
     | succ k => rfl
 
-/-- **정규화.** -/
+/-- **Normalization.** -/
 def normQ (n : Int) (d : Nat) (hd : 0 < d) : Q :=
   let g := gcd (absN n) d
   have hg0 : 0 < g := gcd_pos hd
@@ -140,7 +140,7 @@ def normQ (n : Int) (d : Nat) (hd : 0 < d) : Q :=
       have ez := LibBurnside.nat_cancel hg0 1 (e * z) this
       exact (LibGcd.dvd_one' ⟨z, ez⟩) }
 
-/-- normQ n d 의 수 · 분모: n·den = num·d. -/
+/-- Numerator and denominator of normQ n d: n·den = num·d. -/
 theorem normQ_cross (n : Int) (d : Nat) (hd : 0 < d) :
     n * Int.ofNat (normQ n d hd).den = (normQ n d hd).num * Int.ofNat d := by
   let g := gcd (absN n) d
@@ -155,7 +155,7 @@ theorem normQ_cross (n : Int) (d : Nat) (hd : 0 < d) :
 theorem Q_ext {x y : Q} (h1 : x.num = y.num) (h2 : x.den = y.den) : x = y := by
   cases x; cases y; cases h1; cases h2; rfl
 
-/-- **같음의 판정.** normQ n d = normQ m e ↔ n e = m d. -/
+/-- **Deciding equality.** normQ n d = normQ m e ↔ n e = m d. -/
 theorem normQ_eq_iff (n m : Int) (d e : Nat) (hd : 0 < d) (he : 0 < e) :
     normQ n d hd = normQ m e he ↔ n * Int.ofNat e = m * Int.ofNat d := by
   let x := normQ n d hd

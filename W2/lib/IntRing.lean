@@ -1,23 +1,23 @@
 /-
-  lib/IntRing.lean — T46 공용 라이브러리, 주기 5: 코어의 `Int` 를 공리 없이 가환환으로 (agent2 요청 #3).
+  lib/IntRing.lean — T46 shared library, cycle 5: core `Int` as a commutative ring without axioms (agent2 request #3).
 
-  코어의 Int.add_assoc, Int.mul_comm, Int.mul_add, Int.mul_eq_zero … 는 모두 propext 에 의존한다.
-  여기서는 모든 정수를 x = subNatNat (pos x) (ng x) 로 적고, 덧셈·곱셈·부호를 그 표현의 공식으로 바꾼 뒤
-  자연수 등식 (lib_nat) 으로 돌린다.
+  Core Int.add_assoc, Int.mul_comm, Int.mul_add, Int.mul_eq_zero … all depend on propext.
+  Here every integer is written x = subNatNat (pos x) (ng x), addition, multiplication and sign are turned into formulas on that representation,
+  and reduced to natural-number identities (lib_nat).
       sNN_eq     m + n' = m' + n → subNatNat m n = subNatNat m' n'
       add_sNN    subNatNat a b + subNatNat c d = subNatNat (a+c) (b+d)
       mul_sNN    subNatNat a b * subNatNat c d = subNatNat (ac+bd) (ad+bc)
       neg_sNN    −subNatNat a b = subNatNat b a
       intR : DetChain.CRing Int        (add := Int.add, mul := Int.mul, neg := Int.neg, 0, 1)
       int_noZD : DetChain.NoZD intR    (ab = 0 → a = 0 ∨ b = 0)
-      lib_int    전술: Int 목표 (+, −, ·, 부호, 숫자, LibRing.pw intR x n) 를 LibRing 정규화기로 닫는다.
-  코어의 `x ^ n` (Int.pow) 은 부호별로 `n % 2` 로 정의되어 반복 곱과 정의상 같지 않고 Int.pow_succ 등은 propext 이다.
-  주기 69 부터 lib_int 는 숫자 지수 k 마다 ∀ y, y ^ k = pw intR y k 를 cases y <;> rfl (계산) 로 세워 목표를 먼저 고쳐 쓴다 —
-  그래서 `x ^ 2`, `(a + b) ^ 3` 같은 식을 그대로 쓸 수 있다 (지수는 숫자여야 함).
+      lib_int    tactic: closes Int goals (+, −, ·, sign, numerals, LibRing.pw intR x n) with the LibRing normalizer.
+  Core `x ^ n` (Int.pow) is defined by sign with `n % 2`, so it is not definitionally repeated multiplication, and Int.pow_succ etc. use propext.
+  From cycle 69 lib_int proves ∀ y, y ^ k = pw intR y k for each numeral exponent k by cases y <;> rfl (computation) and rewrites the goal first —
+  so expressions like `x ^ 2`, `(a + b) ^ 3` can be used as they are (the exponent must be a numeral).
 
-  쓰는 법: `import lib.IntRing` 뒤 `by lib_int`, 또는 CRing 이 필요한 정리에 `LibInt.intR` 를 넘긴다.
+  Usage: `import lib.IntRing`, then `by lib_int`, or pass `LibInt.intR` to a theorem that needs a CRing.
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W2.lib.RingTac
 import W2.lib.Semi
@@ -25,7 +25,7 @@ import W2.lib.Semi
 namespace LibInt
 open Int
 
-/-! ## 자연수 보조정리 (공리 없이) -/
+/-! ## Natural-number lemmas (without axioms) -/
 
 theorem nsub_succ_succ (a : Nat) : ∀ b, (a + 1) - (b + 1) = a - b
   | 0 => rfl
@@ -43,7 +43,7 @@ theorem nadd_right_cancel {a b : Nat} : ∀ k, a + k = b + k → a = b
   | 0, h => h
   | k + 1, h => nadd_right_cancel k (congrArg Nat.pred h)
 
-/-! ## subNatNat 표현 -/
+/-! ## The subNatNat representation -/
 
 def pos : Int → Nat
   | ofNat n => n
@@ -72,7 +72,7 @@ theorem repr (x : Int) : x = subNatNat (pos x) (ng x) := by
   | ofNat n => exact (sNN_zero n).symm
   | negSucc n => rfl
 
-/-- 불변량: pos (a ⊖ b) + b = a + ng (a ⊖ b). -/
+/-- Invariant: pos (a ⊖ b) + b = a + ng (a ⊖ b). -/
 theorem sNN_inv : ∀ a b : Nat, pos (subNatNat a b) + b = a + ng (subNatNat a b)
   | a, 0 => by rw [sNN_zero]; show a + 0 = a + 0; rfl
   | 0, b + 1 => by rw [sNN_zero_left]; show 0 + (b + 1) = 0 + (b + 1); rfl
@@ -86,7 +86,7 @@ theorem negOfNat_eq : ∀ k : Nat, negOfNat k = subNatNat 0 k
   | 0 => (sNN_zero 0).symm
   | _ + 1 => rfl
 
-/-! ## 덧셈, 곱셈, 부호 -/
+/-! ## Addition, multiplication, sign -/
 
 theorem add_pn (x y : Int) : x + y = subNatNat (pos x + pos y) (ng x + ng y) := by
   cases x with
@@ -164,7 +164,7 @@ theorem neg_sNN (a b : Nat) : -subNatNat a b = subNatNat b a := by
   rw [show ng (subNatNat a b) + a = a + ng (subNatNat a b) by lib_nat, ← h]
   lib_nat
 
-/-! ## 환 법칙 -/
+/-! ## Ring laws -/
 
 theorem i_add_assoc (x y z : Int) : x + y + z = x + (y + z) := by
   rw [repr x, repr y, repr z, add_sNN, add_sNN, add_sNN, add_sNN]
@@ -198,7 +198,7 @@ theorem i_distrib (x y z : Int) : x * (y + z) = x * y + x * z := by
   rw [repr x, repr y, repr z, add_sNN, mul_sNN, mul_sNN, mul_sNN, add_sNN]
   exact sNN_eq (by lib_nat)
 
-/-- **정수의 가환환 구조** (공리 없음). -/
+/-- **The commutative ring structure of the integers** (no axioms). -/
 def intR : DetChain.CRing Int where
   add := Int.add
   mul := Int.mul
@@ -214,7 +214,7 @@ def intR : DetChain.CRing Int where
   one_mul := i_one_mul
   distrib := i_distrib
 
-/-! ## 영인자 없음 -/
+/-! ## No zero divisors -/
 
 theorem negOfNat_zero : ∀ k : Nat, negOfNat k = 0 → k = 0
   | 0, _ => rfl
@@ -254,7 +254,7 @@ theorem int_noZD : DetChain.NoZD intR := by
       | inl h1 => exact Nat.noConfusion h1
       | inr h2 => exact Nat.noConfusion h2
 
-/-! ## 전술 `lib_int` -/
+/-! ## The tactic `lib_int` -/
 
 namespace Tac
 open Lean Meta Elab Tactic LibRing
@@ -289,7 +289,7 @@ partial def reify (e : Expr) : StateT (Array Expr) MetaM (E × Expr) := do
     let (x, ex) ← reify a
     return (.neg x, mkApp (mkConst ``E.neg) ex)
   | (``Int.ofNat, #[x]) =>
-    -- ofNat (a + b) = ofNat a + ofNat b, ofNat (a · b) = ofNat a · ofNat b (정의상 같음)
+    -- ofNat (a + b) = ofNat a + ofNat b, ofNat (a · b) = ofNat a · ofNat b (definitionally equal)
     match x.getAppFnArgs with
     | (``HAdd.hAdd, #[_, _, _, _, a, b]) | (``Nat.add, #[a, b]) =>
       bin .add ``E.add (mkApp (mkConst ``Int.ofNat) a) (mkApp (mkConst ``Int.ofNat) b)
@@ -304,7 +304,7 @@ partial def reify (e : Expr) : StateT (Array Expr) MetaM (E × Expr) := do
     | none => atom
   | _ => atom
 
-/-- 목표 안의 정수 거듭제곱 x ^ k (k 숫자) 를 모은다. -/
+/-- Collect the integer powers x ^ k (k a numeral) in the goal. -/
 partial def collectPows (e : Expr) (acc : Array (Expr × Nat)) : MetaM (Array (Expr × Nat)) := do
   let mut acc := acc
   match e.getAppFnArgs with
@@ -317,7 +317,7 @@ partial def collectPows (e : Expr) (acc : Array (Expr × Nat)) : MetaM (Array (E
     for a in e.getAppArgs do acc ← collectPows a acc
   return acc
 
-/-- x ^ k = pw intR x k 를 (∀ y 로 세워 cases 로) 증명해 목표를 고쳐 쓴다. -/
+/-- Prove x ^ k = pw intR x k (stated for all y, by cases) and rewrite the goal. -/
 def rewritePows (g : MVarId) : TacticM MVarId := do
   let t := (← zetaReduce (← instantiateMVars (← g.getType))).consumeMData
   let pows ← collectPows t #[]
@@ -335,17 +335,17 @@ def rewritePows (g : MVarId) : TacticM MVarId := do
     goal ← goal.replaceTargetEq r.eNew r.eqProof
   return goal
 
-/-- `lib_int`: 정수 등식 (+, −, ·, 부호, 숫자, `x ^ 숫자`, `LibRing.pw intR x n`) 을 정규형 비교로 닫는다. -/
+/-- `lib_int`: closes integer equations (+, −, ·, sign, numerals, `x ^ numeral`, `LibRing.pw intR x n`) by comparing normal forms. -/
 elab "lib_int" : tactic => withMainContext do
   let g0 ← getMainGoal
   let g ← rewritePows g0
   g.withContext do
   let t := (← zetaReduce (← instantiateMVars (← g.getType))).consumeMData
-  let some (ty, lhs, rhs) := t.eq? | throwError "lib_int: 목표가 등식이 아니다"
-  unless ← isDefEq ty (mkConst ``Int) do throwError "lib_int: Int 등식이 아니다"
+  let some (ty, lhs, rhs) := t.eq? | throwError "lib_int: the goal is not an equation"
+  unless ← isDefEq ty (mkConst ``Int) do throwError "lib_int: not an Int equation"
   let ((a, ea), as1) ← (reify lhs).run #[]
   let ((b, eb), as2) ← (reify rhs).run as1
-  unless decide (nf a = nf b) do throwError "lib_int: 정규형이 다르다"
+  unless decide (nf a = nf b) do throwError "lib_int: the normal forms differ"
   let intT := mkConst ``Int
   let K := mkConst ``intR
   let lst ← mkListLit intT as2.toList
@@ -359,7 +359,7 @@ elab "lib_int" : tactic => withMainContext do
 
 end Tac
 
-/-! ## 시험 -/
+/-! ## Tests -/
 
 theorem ex1 (x y : Int) : (x - y) * (x + y) = x * x - y * y := by lib_int
 
@@ -373,12 +373,12 @@ theorem ex4 (x y : Int) : -(x - 3) * y = 3 * y - x * y := by lib_int
 theorem ex5 (f : Nat → Int) (n : Nat) :
     LibRing.pw intR (f n + 1) 3 = LibRing.pw intR (f n) 3 + 3 * (f n * f n) + 3 * f n + 1 := by lib_int
 
-/-- `x ^ 숫자` 도 읽는다 (주기 69; cases 로 다리를 놓는다). -/
+/-- `x ^ numeral` is read too (cycle 69; bridged by cases). -/
 theorem ex6 (x y : Int) : x ^ 2 * (y - 1) + x ^ 2 = y * x ^ 2 := by lib_int
 
 theorem ex7 (x y : Int) : (x - y) * (x + y) = x ^ 2 - y ^ 2 := by lib_int
 
-/-- ofNat 안의 자연수 + · 도 펼친다 (주기 74). -/
+/-- Natural-number + and · inside ofNat are unfolded too (cycle 74). -/
 theorem ex9 (a b : Nat) (x : Int) : x * Int.ofNat (a * b + 1) = x * Int.ofNat a * Int.ofNat b + x := by lib_int
 
 theorem ex8 (a b : Int) : (a + b) ^ 3 = a ^ 3 + 3 * a ^ 2 * b + 3 * a * b ^ 2 + b ^ 3 := by lib_int

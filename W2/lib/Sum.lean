@@ -1,18 +1,18 @@
 /-
-  lib/Sum.lean — T46 공용 라이브러리, 주기 6: 목록 위의 유한합.
+  lib/Sum.lean — T46 shared library, cycle 6: finite sums over lists.
 
-  세 트리에 sumK / lsum / sumL / sumR / sumN 가 따로 있고, 같은 보조정리 (append 5벌, map 4벌, ext 3벌, swap 4벌)
-  가 매번 다시 증명된다. 여기서 한 번에, 가환 반환 (LibSemi.CSemi: Nat 도 포함) 위에서:
+  The three trees have separate sumK / lsum / sumL / sumR / sumN, and the same lemmas (append 5 copies, map 4, ext 3, swap 4)
+  are proved again each time. Here once, over a commutative semiring (LibSemi.CSemi, Nat included):
 
-    sum K f l           = f l₀ + (f l₁ + (… + 0))   (YMChain.sumK 와 같은 정의: `exact` 로 바로 쓸 수 있다)
+    sum K f l           = f l₀ + (f l₁ + (… + 0))   (the same definition as YMChain.sumK: usable directly with `exact`)
     sum_append, sum_map, sum_ext, sum_ext_mem, sum_add, mul_sum, sum_mul, sum_zero, sum_swap,
-    sum_mul_sum (곱 = 이중합), sum_const, sum_rng_succ (Σ_{i<n+1} = Σ_{i<n} + f n), sum_rng_add (구간 나누기),
-    sum_filter (조건으로 둘로 나누기), sum_bij (l' = l.map σ 이면 Σ_{l'} f = Σ_l f∘σ),
-    sum_le (순서가 있는 반환에서 항별 ≤ ⇒ 합 ≤, 아래 Le 구조).
-  가환환 (DetChain.CRing) 에서는 toSemi K 를 거쳐 같은 정리 + sum_neg, sum_sub, telescope
+    sum_mul_sum (product = double sum), sum_const, sum_rng_succ (Σ_{i<n+1} = Σ_{i<n} + f n), sum_rng_add (splitting a range),
+    sum_filter (splitting in two by a condition), sum_bij (if l' = l.map σ then Σ_{l'} f = Σ_l f∘σ),
+    sum_le (in an ordered semiring, termwise ≤ ⇒ sum ≤; the Le structure below).
+  For commutative rings (DetChain.CRing) the same theorems through toSemi K, plus sum_neg, sum_sub, telescope
   (Σ_{i<n} (f(i+1) − f i) = f n − f 0).
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W2.lib.Semi
 import W2.lib.RingTac
@@ -95,13 +95,13 @@ theorem sum_swap {A B : Type} (g : A → B → R) (bs : List B) :
       = sum K (fun b => K.add (g a b) (sum K (fun a => g a b) as)) bs
     rw [sum_swap g bs as, sum_add]
 
-/-- 두 합의 곱은 이중합. -/
+/-- The product of two sums is a double sum. -/
 theorem sum_mul_sum {A B : Type} (f : A → R) (g : B → R) (as : List A) (bs : List B) :
     K.mul (sum K f as) (sum K g bs) = sum K (fun a => sum K (fun b => K.mul (f a) (g b)) bs) as := by
   rw [sum_mul]
   exact sum_ext K _ _ (fun a => mul_sum K (f a) g bs) as
 
-/-- 상수의 합 = 길이 번 더하기. -/
+/-- The sum of a constant = adding it length times. -/
 theorem sum_const {A : Type} (c : R) : ∀ l : List A, sum K (fun _ => c) l = sum K (fun _ => c) (rng l.length)
   | [] => rfl
   | _ :: l => by
@@ -136,7 +136,7 @@ theorem sum_rng_add (f : Nat → R) (m n : Nat) :
     sum K f (rng (m + n)) = K.add (sum K f (rng m)) (sum K (fun j => f (m + j)) (rng n)) := by
   rw [rng_add, sum_append, sum_map]
 
-/-- 조건으로 둘로 나누기. -/
+/-- Splitting in two by a condition. -/
 theorem sum_filter {A : Type} (p : A → Bool) (f : A → R) :
     ∀ l : List A, sum K f l = K.add (sum K (fun a => cond (p a) (f a) K.zero) l) (sum K (fun a => cond (p a) K.zero (f a)) l)
   | [] => (K.zero_add _).symm
@@ -150,21 +150,21 @@ theorem sum_filter {A : Type} (p : A → Bool) (f : A → R) :
 
 end Semi
 
-/-! ## 다시 번호 매기기 -/
+/-! ## Reindexing -/
 
 section Bij
 variable {R : Type} (K : CSemi R)
 
-/-- 다시 번호 매기기: l' = l.map σ 이면 Σ_{b∈l'} f b = Σ_{a∈l} f (σ a). -/
+/-- Reindexing: if l' = l.map σ then Σ_{b∈l'} f b = Σ_{a∈l} f (σ a). -/
 theorem sum_bij {A B : Type} (f : B → R) (σ : A → B) (l : List A) (l' : List B) (h : l' = l.map σ) :
     sum K f l' = sum K (fun a => f (σ a)) l := by
   rw [h, sum_map]
 
 end Bij
 
-/-! ## 순서 -/
+/-! ## Order -/
 
-/-- 덧셈과 맞는 전순서가 아니어도 되는 반순서: a ≤ b, c ≤ d ⇒ a + c ≤ b + d, 0 ≤ 0. -/
+/-- A preorder compatible with addition, not necessarily total: a ≤ b, c ≤ d ⇒ a + c ≤ b + d, 0 ≤ 0. -/
 structure Le {R : Type} (K : CSemi R) where
   le : R → R → Prop
   refl : ∀ a, le a a
@@ -175,7 +175,7 @@ theorem sum_le {R : Type} (K : CSemi R) (L : Le K) {A : Type} (f g : A → R) :
   | [], _ => L.refl _
   | a :: l, h => L.add_le_add _ _ _ _ (h a (List.Mem.head l)) (sum_le K L f g l (fun b hb => h b (List.Mem.tail a hb)))
 
-/-- 자연수의 ≤ (Nat.le 은 귀납적 정의라 공리 없음). -/
+/-- ≤ on the natural numbers (Nat.le is an inductive definition, so no axioms). -/
 theorem nat_add_le_add : ∀ a b c d : Nat, a ≤ b → c ≤ d → a + c ≤ b + d := by
   intro a b c d h1 h2
   induction h2 with
@@ -193,12 +193,12 @@ def natLe : Le natS where
   refl := fun _ => Nat.le.refl
   add_le_add := nat_add_le_add
 
-/-! ## 가환환 -/
+/-! ## Commutative rings -/
 
 section Ring
 variable {R : Type} (K : DetChain.CRing R)
 
-/-- 가환환을 가환 반환으로. -/
+/-- A commutative ring as a commutative semiring. -/
 def toSemi : CSemi R where
   add := K.add
   mul := K.mul
@@ -225,7 +225,7 @@ theorem sum_sub {A : Type} (f g : A → R) (l : List A) :
   show sum (toSemi K) (fun a => (toSemi K).add (f a) (K.neg (g a))) l = K.add _ (K.neg _)
   rw [sum_add, sum_neg]; rfl
 
-/-- **망원 합.** Σ_{i<n} (f(i+1) − f i) = f n − f 0. -/
+/-- **Telescoping sum.** Σ_{i<n} (f(i+1) − f i) = f n − f 0. -/
 theorem telescope (f : Nat → R) : ∀ n,
     sum (toSemi K) (fun i => LibRing.sub K (f (i + 1)) (f i)) (rng n) = LibRing.sub K (f n) (f 0)
   | 0 => by show K.zero = K.add (f 0) (K.neg (f 0)); rw [K.add_neg]
@@ -236,9 +236,9 @@ theorem telescope (f : Nat → R) : ∀ n,
 
 end Ring
 
-/-! ## 시험 -/
+/-! ## Tests -/
 
-/-- 가우스: 2 Σ_{i<n} i = n(n−1), 자연수로 2 Σ_{i<n+1} i = (n+1) n. -/
+/-- Gauss: 2 Σ_{i<n} i = n(n−1), in natural numbers 2 Σ_{i<n+1} i = (n+1) n. -/
 theorem gauss : ∀ n : Nat, 2 * sum natS (fun i => i) (rng (n + 1)) = (n + 1) * n
   | 0 => rfl
   | n + 1 => by

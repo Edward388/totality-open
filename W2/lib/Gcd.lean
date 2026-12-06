@@ -1,23 +1,23 @@
 /-
-  lib/Gcd.lean — T46 공용 라이브러리, 주기 7: 최대공약수, 베주, 가우스 보조정리 (agent1 요청 #4).
+  lib/Gcd.lean — T46 shared library, cycle 7: greatest common divisor, Bézout, Gauss's lemma (agent1 request #4).
 
-  나눔은 코어의 `m ∣ n` (∃ c, n = m * c) 그대로. 코어의 Nat.gcd / Nat.dvd_* 보조정리는 propext 를 쓰므로 쓰지 않는다.
+  Divisibility is core `m ∣ n` (∃ c, n = m * c) as it is. Core Nat.gcd / Nat.dvd_* lemmas use propext, so they are not used.
     bezout        ∀ m n, ∃ g, g ∣ m ∧ g ∣ n ∧ (∀ d, d ∣ m → d ∣ n → d ∣ g) ∧ ∃ a b : Int, a·m + b·n = g
-                  (뺄셈 유클리드, m + n 에 대한 귀납; 계수는 정수, 계산은 lib_int)
+                  (subtractive Euclid, induction on m + n; integer coefficients, computations by lib_int)
     coprime_bezout  (∀ d, d∣m → d∣n → d = 1) → ∃ a b : Int, a·m + b·n = 1
     gauss         (∀ d, d∣m → d∣n → d = 1) → m ∣ r * n → m ∣ r
-    coprime_mul_dvd  서로소 m, n,  m ∣ r,  n ∣ r  ⇒  m * n ∣ r
-    euclid_prime  소수 (약수가 1, p 뿐) p ∣ a * b → p ∣ a ∨ p ∣ b
-  정수 다리: IDv (정수 나눔), idv_nat (ofNat m ∣ ofNat r ⇒ m ∣ r).
+    coprime_mul_dvd  coprime m, n,  m ∣ r,  n ∣ r  ⇒  m * n ∣ r
+    euclid_prime  a prime (divisors only 1 and p) p ∣ a * b → p ∣ a ∨ p ∣ b
+  Integer bridge: IDv (integer divisibility), idv_nat (ofNat m ∣ ofNat r ⇒ m ∣ r).
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W2.lib.IntRing
 
 namespace LibGcd
 open LibInt
 
-/-! ## 자연수 나눔 기본 -/
+/-! ## Basic divisibility of natural numbers -/
 
 theorem dvd_refl' (m : Nat) : m ∣ m := ⟨1, (FTAChain.nmul_one m).symm⟩
 theorem dvd_zero' (m : Nat) : m ∣ 0 := ⟨0, rfl⟩
@@ -37,7 +37,7 @@ theorem dvd_trans' {a b c : Nat} (h1 : a ∣ b) (h2 : b ∣ c) : a ∣ c := by
   obtain ⟨y, hy⟩ := h2
   exact ⟨x * y, by rw [hy, hx]; lib_nat⟩
 
-/-! ## 정수 나눔과 다리 -/
+/-! ## Integer divisibility and the bridge -/
 
 def IDv (x y : Int) : Prop := ∃ c, y = x * c
 
@@ -50,7 +50,7 @@ theorem idv_lin {d x y : Int} (h1 : IDv d x) (h2 : IDv d y) (a b : Int) : IDv d 
   obtain ⟨e, he⟩ := h2
   exact ⟨a * c + b * e, by rw [hc, he]; lib_int⟩
 
-/-- 정수 나눔에서 자연수 나눔으로: ofNat m ∣ ofNat r ⇒ m ∣ r. -/
+/-- From integer to natural divisibility: ofNat m ∣ ofNat r ⇒ m ∣ r. -/
 theorem idv_nat {m r : Nat} (h : IDv (Int.ofNat m) (Int.ofNat r)) : m ∣ r := by
   obtain ⟨k, hk⟩ := h
   cases k with
@@ -64,7 +64,7 @@ theorem idv_nat {m r : Nat} (h : IDv (Int.ofNat m) (Int.ofNat r)) : m ∣ r := b
       rw [r0]; exact dvd_zero' m
     | succ u => rw [hm] at h'; exact Int.noConfusion h'
 
-/-! ## 베주 -/
+/-! ## Bézout -/
 
 theorem le_add' (a : Nat) : ∀ b, a ≤ a + b
   | 0 => Nat.le.refl
@@ -82,7 +82,7 @@ theorem bez_swap {m n : Nat} (h : Bez m n) : Bez n m := by
   obtain ⟨g, h1, h2, h3, a, b, hab⟩ := h
   exact ⟨g, h2, h1, fun d d1 d2 => h3 d d2 d1, b, a, by rw [← hab]; lib_int⟩
 
-/-- 한 걸음: Bez m d ⇒ Bez m (m + d). -/
+/-- One step: Bez m d ⇒ Bez m (m + d). -/
 theorem bez_step {m d : Nat} (h : Bez m d) : Bez m (m + d) := by
   obtain ⟨g, h1, h2, h3, a, b, hab⟩ := h
   refine ⟨g, h1, dvd_add' h1 h2, ?_, a - b, b, ?_⟩
@@ -125,17 +125,17 @@ theorem bez_fuel : ∀ s m n : Nat, m + n ≤ s → Bez m n
       have := bez_swap (bez_step (bez_fuel s (n + 1) d hf))
       rw [← hd] at this; exact this
 
-/-- **베주.** g = gcd(m, n): 공약수이고, 모든 공약수가 g 를 나누며, g = a·m + b·n (정수 계수). -/
+/-- **Bézout.** g = gcd(m, n): a common divisor, every common divisor divides g, and g = a·m + b·n (integer coefficients). -/
 theorem bezout (m n : Nat) : Bez m n := bez_fuel (m + n) m n Nat.le.refl
 
-/-- 서로소 ⇒ a·m + b·n = 1. -/
+/-- Coprime ⇒ a·m + b·n = 1. -/
 theorem coprime_bezout {m n : Nat} (hc : ∀ d, d ∣ m → d ∣ n → d = 1) :
     ∃ a b : Int, a * Int.ofNat m + b * Int.ofNat n = 1 := by
   obtain ⟨g, h1, h2, _, a, b, hab⟩ := bezout m n
   rw [hc g h1 h2] at hab
   exact ⟨a, b, hab⟩
 
-/-- **가우스 보조정리.** -/
+/-- **Gauss's lemma.** -/
 theorem gauss {m n r : Nat} (hc : ∀ d, d ∣ m → d ∣ n → d = 1) (h : m ∣ r * n) : m ∣ r := by
   obtain ⟨a, b, hab⟩ := coprime_bezout hc
   obtain ⟨c, hcm⟩ := h
@@ -147,7 +147,7 @@ theorem gauss {m n r : Nat} (hc : ∀ d, d ∣ m → d ∣ n → d = 1) (h : m �
     _ = Int.ofNat m * (a * Int.ofNat r) + b * (Int.ofNat r * Int.ofNat n) := by lib_int
     _ = Int.ofNat m * (a * Int.ofNat r + b * Int.ofNat c) := by rw [hrn]; lib_int
 
-/-- 서로소 m, n 이 모두 r 을 나누면 m n 도. -/
+/-- If coprime m, n both divide r, so does m n. -/
 theorem coprime_mul_dvd {m n r : Nat} (hc : ∀ d, d ∣ m → d ∣ n → d = 1) (hm : m ∣ r) (hn : n ∣ r) : m * n ∣ r := by
   obtain ⟨c, hc'⟩ := hm
   have h2 : n ∣ c * m := by rw [show c * m = m * c by lib_nat, ← hc']; exact hn
@@ -167,7 +167,7 @@ theorem dvd_one' {d : Nat} (h : d ∣ 1) : d = 1 := by
         rw [show (d + 1 + 1) * (c + 1) = (d * c + d + c + c + 1) + 1 by lib_nat] at hc
         exact Nat.noConfusion (Nat.succ.inj hc)
 
-/-- **유클리드.** 약수가 1 과 p 뿐인 p 가 a b 를 나누면 a 나 b 를 나눈다. -/
+/-- **Euclid.** If p, whose only divisors are 1 and p, divides a b, it divides a or b. -/
 theorem euclid_prime {p a b : Nat} (hp : ∀ d, d ∣ p → d = 1 ∨ d = p) (h : p ∣ a * b) : p ∣ a ∨ p ∣ b := by
   obtain ⟨g, h1, h2, h3, _⟩ := bezout p b
   cases hp g h1 with
@@ -177,7 +177,7 @@ theorem euclid_prime {p a b : Nat} (hp : ∀ d, d ∣ p → d = 1 ∨ d = p) (h 
     rw [g1] at this; exact this
   | inr gp => rw [← gp]; exact Or.inr h2
 
-/-- 시험: 서로소 4, 9 가 모두 r 을 나누면 36 ∣ r. -/
+/-- Test: if the coprime 4 and 9 both divide r, then 36 ∣ r. -/
 example (r : Nat) (h4 : 4 ∣ r) (h9 : 9 ∣ r) (hc : ∀ d, d ∣ 4 → d ∣ 9 → d = 1) : 36 ∣ r := coprime_mul_dvd hc h4 h9
 
 end LibGcd

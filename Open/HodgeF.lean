@@ -35,7 +35,7 @@ def SameClass2 (N : Nat) (eqs : List CPoly) (T : Triang) (m : Nat) (γ : Chain) 
         gadd s (gmul ((nthD Zs i (zDef2, zeroQ)).2, zeroQ)
           (nthD ws i zeroC n))) gzero)
 
-/-- **HodgeConj** (the Hodge conjecture): on every smooth projective complex variety, every rational Hodge class is
+/-- HodgeConj: the Hodge conjecture; on every smooth projective complex variety, every rational Hodge class is
     a rational linear combination of classes of algebraic cycles. -/
 def HodgeConj : Prop :=
   ∀ (N n : Nat) (eqs : List CPoly), SmoothProj N n eqs →

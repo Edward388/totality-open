@@ -1,14 +1,14 @@
 /-
-  lib/RatField.lean — T46 공용 라이브러리, 주기 75: ℚ 는 순서체 (공리 없음).
+  lib/RatField.lean — T46 shared library, cycle 75: ℚ is an ordered field (no axioms).
 
-    rat_noZD             영인자 없음
+    rat_noZD             no zero divisors
     invQ, mul_invQ       x ≠ 0 ⇒ x · x⁻¹ = 1
-    ratPos               양수 원뿔 (분자 ≥ 0): 덧셈·곱셈·제곱·0 에 닫힘
+    ratPos               positive cone (numerator ≥ 0): closed under addition, multiplication, squares, 0
     rat_total, rat_antisymm
-    ratOF : LibOF.OF ratR ratPos       — 순서체 도구 (영 부등식, 판별식, 옌센 …) 를 ℚ 에서 바로
-  (agent3 의 실수 요청: ℚ 까지 끝. 다음은 코시 실수를 ≈ 위에서.)
+    ratOF : LibOF.OF ratR ratPos       — the ordered-field tools (Young's inequality, discriminant, Jensen …) directly on ℚ
+  (agent3's request for the reals: done up to ℚ. Next: Cauchy reals up to ≈.)
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W2.lib.Rat
 import W2.lib.IntOrder
@@ -27,7 +27,7 @@ theorem zero_eq (x : Q) (h : x.num = 0) : x = zeroQ := by
 
 theorem num_eq_zero_of (x : Q) (h : x = zeroQ) : x.num = 0 := by rw [h]; rfl
 
-/-- **영인자 없음.** -/
+/-- **No zero divisors.** -/
 theorem rat_noZD : DetChain.NoZD ratR := by
   intro x y h
   have h' : mulQ x y = zeroQ := h
@@ -42,7 +42,7 @@ theorem rat_noZD : DetChain.NoZD ratR := by
   | inl h1 => exact Or.inl (zero_eq x h1)
   | inr h1 => exact Or.inr (zero_eq y h1)
 
-/-- 역원. -/
+/-- Inverse. -/
 def invQ (x : Q) : Q :=
   match x with
   | ⟨.ofNat 0, _, _, _⟩ => zeroQ
@@ -68,7 +68,7 @@ theorem mul_invQ (x : Q) (hx : x ≠ zeroQ) : mulQ x (invQ x) = oneQ := by
     show -(Int.ofNat a + 1) * -Int.ofNat d * Int.ofNat 1 = 1 * (Int.ofNat d * (Int.ofNat a + 1))
     lib_int
 
-/-! ## 순서 -/
+/-! ## Order -/
 
 def NN (x : Q) : Prop := ∃ n, x.num = Int.ofNat n
 
@@ -114,7 +114,7 @@ theorem rat_antisymm (x : Q) (h1 : ratPos.nn x) (h2 : ratPos.nn (ratR.neg x)) : 
   | succ k =>
     exfalso
     obtain ⟨m, hm⟩ := h2
-    -- (−x.num)·den' = num'·x.den, 왼쪽은 음수, 오른쪽은 음이 아님
+    -- (−x.num)·den' = num'·x.den, the left side is negative, the right side is not
     have c := normQ_cross (-x.num) x.den x.den_pos
     have hm' : (normQ (-x.num) x.den x.den_pos).num = Int.ofNat m := hm
     rw [hm', hn] at c
@@ -130,14 +130,14 @@ theorem rat_antisymm (x : Q) (h1 : ratPos.nn x) (h2 : ratPos.nn (ratR.neg x)) : 
       rw [l, r] at c
       exact Int.noConfusion c
 
-/-- **ℚ 는 순서체.** -/
+/-- **ℚ is an ordered field.** -/
 def ratOF : LibOF.OF ratR ratPos where
   inv := invQ
   mul_inv := mul_invQ
   total := rat_total
   antisymm := rat_antisymm
 
-/-- 시험: 순서체 도구를 ℚ 에. -/
+/-- Test: the ordered-field tools on ℚ. -/
 theorem ex_one_nn : ratPos.nn ratR.one := LibOF.nn_one ratR ratPos
 
 end LibRat

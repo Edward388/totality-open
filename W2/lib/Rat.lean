@@ -1,15 +1,15 @@
 /-
-  lib/Rat.lean — T46 공용 라이브러리, 주기 74: ℚ 는 `=` 기반 가환환 (공리 없음).
+  lib/Rat.lean — T46 shared library, cycle 74: ℚ is an `=`-based commutative ring (no axioms).
 
-  LibRat.Q (기약분수) 위에서
-    addQ, mulQ, negQ, zeroQ, oneQ        normQ 로 정의 (분모는 곱)
+  On LibRat.Q (reduced fractions)
+    addQ, mulQ, negQ, zeroQ, oneQ        defined with normQ (the denominator is the product)
     self_norm                            x = normQ x.num x.den
-    of_lin                               p = q, X − Y = c·(p − q) ⇒ X = Y        (가설을 쓰는 정수 등식)
-    add_norm_l, mul_norm_l, …            정규화한 입력에 연산 = 날 연산을 정규화
-    ratR : DetChain.CRing Q              8 법칙 모두 (교차곱 + lib_int)
-  (agent3 의 실수 요청으로 가는 셋째 단계; 다음은 역원·순서.)
+    of_lin                               p = q, X − Y = c·(p − q) ⇒ X = Y        (integer identities that use a hypothesis)
+    add_norm_l, mul_norm_l, …            the operation on normalized inputs = the raw operation, normalized
+    ratR : DetChain.CRing Q              all 8 laws (cross multiplication + lib_int)
+  (The third step toward agent3's request for the reals; next: inverses and order.)
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W2.lib.RatBase
 
@@ -43,7 +43,7 @@ theorem of_lin2 {p1 q1 p2 q2 X Y c1 c2 : Int} (h1 : p1 = q1) (h2 : p2 = q2)
     _ = c1 * (q1 - q1) + c2 * (q2 - q2) + Y := by rw [h1, h2]
     _ = Y := by lib_int
 
-/-- 두 입력이 정규화된 덧셈. -/
+/-- Addition with both inputs normalized. -/
 theorem add_nn (a c : Int) (b d : Nat) (hb : 0 < b) (hd : 0 < d) :
     addQ (normQ a b hb) (normQ c d hd) = normQ (a * Int.ofNat d + c * Int.ofNat b) (b * d) (mul_pos' hb hd) := by
   unfold addQ
@@ -57,7 +57,7 @@ theorem add_nn (a c : Int) (b d : Nat) (hb : 0 < b) (hd : 0 < d) :
   apply of_lin2 cu cv (c1 := -(Int.ofNat v.den * Int.ofNat d)) (c2 := -(Int.ofNat u.den * Int.ofNat b))
   lib_int
 
-/-- 두 입력이 정규화된 곱셈. -/
+/-- Multiplication with both inputs normalized. -/
 theorem mul_nn (a c : Int) (b d : Nat) (hb : 0 < b) (hd : 0 < d) :
     mulQ (normQ a b hb) (normQ c d hd) = normQ (a * c) (b * d) (mul_pos' hb hd) := by
   unfold mulQ
@@ -79,7 +79,7 @@ theorem neg_n (a : Int) (b : Nat) (hb : 0 < b) : negQ (normQ a b hb) = normQ (-a
   apply of_lin cu (c := 1)
   lib_int
 
-/-- 법칙들 (정규화된 입력에서 먼저, 그다음 self_norm 으로 아무 입력에). -/
+/-- The laws (first on normalized inputs, then on any inputs through self_norm). -/
 def ratR : DetChain.CRing Q where
   add := addQ
   mul := mulQ

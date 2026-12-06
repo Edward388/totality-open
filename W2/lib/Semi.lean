@@ -1,19 +1,19 @@
 /-
-  lib/Semi.lean — T46 공용 라이브러리, 주기 4: 가환 반환 정규화기와 자연수 전술 `lib_nat`.
+  lib/Semi.lean — T46 shared library, cycle 4: a commutative-semiring normalizer and the natural-number tactic `lib_nat`.
 
-  코어의 Nat 보조정리 (Nat.mul_assoc, Nat.right_distrib, omega, simp arith …) 는 대부분 propext 를 끌고 온다.
-  그래서 Nat 등식 (a·(b+c)+… = …) 을 공리 없이 닫는 도구를 만든다.
+  Most core Nat lemmas (Nat.mul_assoc, Nat.right_distrib, omega, simp arith …) bring in propext.
+  So this builds a tool that closes Nat equations (a·(b+c)+… = …) without axioms.
 
-    CSemi R           가환 반환 (+, ·, 0, 1, 8 법칙 + 0·a = 0)
-    natS : CSemi Nat  FTAChain 의 손증명 법칙들로 (공리 없음)
-    sound             정규형 (정렬된 단항식들의 정렬된 목록) 이 같으면 모든 가환 반환에서 값이 같다
-    lib_nat           목표 `lhs = rhs` (Nat 의 +, ·, 숫자, x^n (n 숫자), Nat.succ) 를 읽어 sound 로 닫는다.
-                      그 밖의 부분식 (a - b, a / b, f x …) 은 원자.
+    CSemi R           commutative semiring (+, ·, 0, 1, 8 laws + 0·a = 0)
+    natS : CSemi Nat  from the hand-proved laws of FTAChain (no axioms)
+    sound             equal normal forms (sorted lists of sorted monomials) give equal values in every commutative semiring
+    lib_nat           reads the goal `lhs = rhs` (Nat +, ·, numerals, x^n (n a numeral), Nat.succ) and closes it with sound.
+                      Other subexpressions (a - b, a / b, f x …) are atoms.
 
-  쓰는 법: `import lib.Semi` 뒤
+  Usage: `import lib.Semi`, then
       example (a b c : Nat) : (a + b) * (a + b) + 2 * c = a * a + 2 * (a * b + c) + b ^ 2 := by lib_nat
 
-  Lean 4 코어 (전술은 `import Lean`), 손증명, 공리 없음.
+  Lean 4 core (the tactic uses `import Lean`), hand proofs, no axioms.
 -/
 import W2.FTAChain
 import Lean
@@ -37,12 +37,12 @@ structure CSemi (R : Type) where
 section Defs
 variable {R : Type} (K : CSemi R)
 
-/-- a^n, Nat.pow 와 같은 모양 (a^(n+1) = a^n · a). -/
+/-- a^n, the same shape as Nat.pow (a^(n+1) = a^n · a). -/
 def pw (a : R) : Nat → R
   | 0 => K.one
   | n + 1 => K.mul (pw a n) a
 
-/-- 자연수 n 의 상, Nat 에서는 n 자신과 정의상 같다 (n+1 = (n) + 1). -/
+/-- The image of a natural number n; in Nat definitionally n itself (n+1 = (n) + 1). -/
 def cst : Nat → R
   | 0 => K.zero
   | n + 1 => K.add (cst n) K.one
@@ -63,7 +63,7 @@ def eval {R : Type} (K : CSemi R) (ρ : Nat → R) : E → R
   | .mul a b => K.mul (eval K ρ a) (eval K ρ b)
   | .pow a n => pw K (eval K ρ a) n
 
-/-! ## 정규형 -/
+/-! ## Normal form -/
 
 abbrev P := List (List Nat)
 
@@ -111,7 +111,7 @@ def nf0 : E → P
 
 def nf (e : E) : P := sortP (nf0 e)
 
-/-! ## 건전성 -/
+/-! ## Soundness -/
 
 section Sound
 variable {R : Type} (K : CSemi R)
@@ -217,7 +217,7 @@ theorem eval_nf0 (ρ : Nat → R) : ∀ e, eval K ρ e = evalP K ρ (nf0 e)
     show pw K (eval K ρ a) n = evalP K ρ (powP (nf0 a) n)
     rw [evalP_powP, eval_nf0 ρ a]
 
-/-- **건전성.** -/
+/-- **Soundness.** -/
 theorem sound (ρ : Nat → R) (a b : E) (h : nf a = nf b) : eval K ρ a = eval K ρ b := by
   rw [eval_nf0, eval_nf0, ← evalP_sortP K ρ (nf0 a), ← evalP_sortP K ρ (nf0 b)]
   show evalP K ρ (nf a) = evalP K ρ (nf b)
@@ -230,9 +230,9 @@ def asg (d : R) : List R → Nat → R
 
 end Sound
 
-/-! ## 자연수 -/
+/-! ## Natural numbers -/
 
-/-- 자연수의 가환 반환 구조 (FTAChain 의 손증명 법칙, 공리 없음). -/
+/-- The commutative semiring structure of the natural numbers (hand-proved laws of FTAChain, no axioms). -/
 def natS : CSemi Nat where
   add := Nat.add
   mul := Nat.mul
@@ -281,15 +281,15 @@ partial def reify (e : Expr) : StateT (Array Expr) MetaM (E × Expr) := do
     | none => atom
   | _ => atom
 
-/-- `lib_nat`: 자연수 등식 (+, ·, 숫자, ^숫자) 을 정규형 비교로 닫는다. -/
+/-- `lib_nat`: closes natural-number equations (+, ·, numerals, ^numeral) by comparing normal forms. -/
 elab "lib_nat" : tactic => withMainContext do
   let g ← getMainGoal
   let t := (← instantiateMVars (← g.getType)).consumeMData
-  let some (ty, lhs, rhs) := t.eq? | throwError "lib_nat: 목표가 등식이 아니다"
-  unless ← isDefEq ty (mkConst ``Nat) do throwError "lib_nat: Nat 등식이 아니다"
+  let some (ty, lhs, rhs) := t.eq? | throwError "lib_nat: the goal is not an equation"
+  unless ← isDefEq ty (mkConst ``Nat) do throwError "lib_nat: not a Nat equation"
   let ((a, ea), as1) ← (reify lhs).run #[]
   let ((b, eb), as2) ← (reify rhs).run as1
-  unless decide (nf a = nf b) do throwError "lib_nat: 정규형이 다르다"
+  unless decide (nf a = nf b) do throwError "lib_nat: the normal forms differ"
   let natT := mkConst ``Nat
   let K := mkConst ``natS
   let lst ← mkListLit natT as2.toList
@@ -303,7 +303,7 @@ elab "lib_nat" : tactic => withMainContext do
 
 end Tac
 
-/-! ## 시험 -/
+/-! ## Tests -/
 
 theorem ex1 (a b c : Nat) : (a + b) * (a + b) + 2 * c = a * a + 2 * (a * b + c) + b ^ 2 := by lib_nat
 
@@ -312,10 +312,10 @@ theorem ex2 (a b c d : Nat) : (a * c + b * d) * (a * c + b * d) + (a * d + b * c
 
 theorem ex3 (n : Nat) : Nat.succ n * Nat.succ n = n * n + 2 * n + 1 := by lib_nat
 
-/-- 뺄셈·함수 값은 원자. -/
+/-- Subtraction and function values are atoms. -/
 theorem ex4 (f : Nat → Nat) (a b : Nat) : (f a - b) * 2 + f (a + b) = f (a + b) + (f a - b) + (f a - b) := by lib_nat
 
-/-- 거짓 등식 거부. -/
+/-- False equations are rejected. -/
 example (a b : Nat) : True := by
   have : a * b = a + b ∨ True := by
     fail_if_success (apply Or.inl; lib_nat)
