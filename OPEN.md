@@ -16,6 +16,7 @@ https://yoonsulee.org (page names follow the current build of the text).
 | G758 | statement ready | Hodge | `Open.Hodge.G758` | The length-5 seed at m = 72 is algebraic (in AlgStd). | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 | G510b | statement ready | Hodge | `Open.Hodge.G510b` | The remaining length-5 seeds at m = 48 and m = 72 are algebraic. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 | G479c | statement ready | Hodge | `Open.Hodge.G479c` | Every unreached length-6 orbit at m = 140 and m = 144 is algebraic. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
+| G479cQ | statement ready | Hodge | `Open.Hodge.G479cQ` | Every unreached length-6 orbit at m = 140 and m = 144 is rationally algebraic. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 | NSFull | statement ready | Navier–Stokes | `Open.NS.NSFull` | Clay form (B), period 2π, ν = 1: every smooth real divergence-free datum on the three-dimensional torus has a global smooth solution of the Navier–Stokes equations. | [Section 79, Navier–Stokes](https://yoonsulee.org/v1se79.html) |
 | G795 | statement ready | Navier–Stokes | `Open.NS.G795` | Truncation- and step-uniform enstrophy bound for the concrete Galerkin scheme. | [Section 79, Navier–Stokes](https://yoonsulee.org/v1se79.html) |
 | G795cn | statement ready | Navier–Stokes | `Open.NS.G795cn` | Truncation- and step-uniform enstrophy bound for every Crank–Nicolson run. | [Section 79, Navier–Stokes](https://yoonsulee.org/v1se79.html) |
@@ -25,7 +26,6 @@ https://yoonsulee.org (page names follow the current build of the text).
 | T39b | statement ready | BSD | `Open.BSD.T39b` | The converse, the BSD direction for E_n: A = 2B gives a rational point with y ≠ 0. | [Section 80, Birch–Swinnerton-Dyer](https://yoonsulee.org/v1se80.html) |
 | T39 | statement ready | BSD | `Open.BSD.T39` | N squarefree is congruent (E_n has a point with y ≠ 0) exactly when A = 2B. | [Section 80, Birch–Swinnerton-Dyer](https://yoonsulee.org/v1se80.html) |
 | T45 | statement ready | Yang–Mills | `Open.YangMills.T45` | Four-dimensional SU(2) Yang–Mills: along couplings beta_k → ∞ (lattice spacing 2^(-k), physical box side 2^(m_k + 1) with m_k ≥ k), the lattice Wilson theory has a continuum limit S of the renormalised action-density field which satisfies the Osterwalder–Schrader axioms, is non-trivial, and has a mass gap. | [Section 90, Yang–Mills](https://yoonsulee.org/v2se2.html) |
-| G479cQ | statement ready | Hodge | `Open.Hodge.G479cQ` | Every unreached length-6 orbit at m = 140 and m = 144 is rationally algebraic. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 
 ## Entries whose Lean statement is in progress
 
