@@ -23,6 +23,8 @@ https://yoonsulee.org (page names follow the current build of the text).
 | T45 | statement ready | Yang--Mills | `Open.YangMills.T45` | Four-dimensional SU(2) Yang--Mills: along couplings beta_k → ∞ (lattice spacing 2^(-k), physical box side 2^(m_k + 1) with m_k ≥ k), the lattice Wilson theory has a continuum limit S of the renormalised action-density field which satisfies the Osterwalder--Schrader axioms, is non-trivial, and has a mass gap. | [Section 90, Yang--Mills](https://yoonsulee.org/v2se2.html) |
 | HodgeConj | statement ready | HodgeF | `Open.HodgeF.HodgeConj` | The Hodge conjecture: on every smooth projective complex variety, every rational Hodge class is a rational linear combination of classes of algebraic cycles. | [HodgeF](https://yoonsulee.org) |
 | NSFull | statement ready | Navier--Stokes | `Open.NS.NSFull` | Clay form (B), period 2π, ν = 1: every smooth real divergence-free datum on the three-dimensional torus has a global smooth solution of the Navier–Stokes equations. | [Section 79, Navier--Stokes](https://yoonsulee.org/v1se79.html) |
+| T39fullOrd | statement ready | BSDF | `Open.BSDF.T39fullOrd` | L(E, s) is entire and ord_{s=1} L(E, s) = rank E(ℚ), for every elliptic curve E over ℚ. | [BSDF](https://yoonsulee.org) |
+| T39full | statement ready | BSDF | `Open.BSDF.T39full` | The Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula: for every elliptic curve E over ℚ: L(E, s) is entire, ord_{s=1} L(E, s) = r = rank E(ℚ), Ш(E/ℚ) is finite, and L^{(r)}(E, 1)/r! = Ω_E · Reg(E) · #Ш(E/ℚ) · Π_p c_p / #E(ℚ)_tors². | [BSDF](https://yoonsulee.org) |
 
 ## Entries whose Lean statement is in progress
 
