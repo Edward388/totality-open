@@ -54,3 +54,4 @@ if not bad:
     pathlib.Path("ci/_class.txt").write_text(cls + "\n")
     print("TRACK " + cls)
 sys.exit(bad)
+# test
