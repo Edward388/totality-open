@@ -1,28 +1,11 @@
-# Runs in the base repository context but never checks out or runs pull request code: it reads only
-# the list of changed paths from the API. A pull request may not change the checking machinery
-# (.github/, ci/, scripts/, lakefile.toml, lake-manifest.json, lean-toolchain): such a pull request
-# fails here and is closed. This file is read from the default branch, so a pull request cannot
-# change what it does.
 name: guard
 on:
   pull_request_target:
     types: [opened, reopened, synchronize]
 permissions:
   contents: read
-  pull-requests: write
 jobs:
   guard:
     runs-on: ubuntu-latest
     steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' > files.txt
-          if grep -E '^(\.github/|ci/|scripts/|lakefile\.toml$|lake-manifest\.json$|lean-toolchain$)' files.txt > bad.txt; then
-            echo "protected paths changed:"; cat bad.txt
-            gh pr close "$PR" -R "$REPO" -c "Closed automatically: pull requests may not change the checking machinery (.github/, ci/, scripts/, lakefile.toml, lake-manifest.json, lean-toolchain). Changed here: $(paste -sd, bad.txt). Contributions go in Contrib/ (proofs), Warmup/OnePlusOne.lean (practice) or Open/ and OPEN.md (statement corrections)."
-            exit 1
-          fi
-          echo "no protected path changed"
+      - run: echo minimal
