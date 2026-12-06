@@ -134,8 +134,8 @@ def Solution (u0 : Field) (u : Q → Field) : Prop :=
   (∀ t, NNQ t → ∀ k, ∀ e, PosQ e → ∃ N0, ∀ n, N0 ≤ n → 0 < n → ∃ M0, ∀ M, M0 ≤ M →
       DistLe (fun l => vsub (u t k l) (u0 k l)) (rsum n M t u k) e)
 
-/-- **NSFull** (Clay form (B), period 2π, ν = 1): every smooth real divergence-free datum on the three-dimensional
-    torus has a global smooth solution of the Navier–Stokes equations. -/
+/-- NSFull: every smooth real divergence-free datum on the three-dimensional torus has a global smooth solution of
+    the Navier–Stokes equations (Clay form (B), period 2π, ν = 1). -/
 def NSFull : Prop := ∀ u0 : Field, Datum u0 → ∃ u : Q → Field, Solution u0 u
 
 end Open.NS
