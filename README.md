@@ -1,5 +1,7 @@
 # Open Problems
 
+New here? [GETTING_STARTED.md](GETTING_STARTED.md) walks through a first pull request on a practice file in a few minutes.
+
 Open collaboration. We accept both constructive and classical proofs. This work is a single dependency chain built from the bottom, and it is too large for me to complete alone. The open Millennium Prize problems and general Langlands reciprocity in the chain are published as Lean statements at https://github.com/Edward388/totality-open. Anyone may submit a Lean proof; proofs that compile are merged into the work, with full credit to the contributor. Proofs may use Lean's three standard axioms (propext, Classical.choice, Quot.sound), as Mathlib does; a proof with zero axioms is recorded as a constructive result. Where each classical principle is derived in the chain: [AXIOM_SOURCES.md](AXIOM_SOURCES.md). Only Lean files are accepted — the automated check verifies compilation, that #print axioms lists no axiom beyond these three, and that the statement matches the posted one. By working together, we may ultimately be able to unify mathematics, which is the dream of every mathematician.
 
 We accept both constructive and classical proofs.
