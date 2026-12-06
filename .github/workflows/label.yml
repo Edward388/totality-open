@@ -30,6 +30,10 @@ jobs:
           else echo "unexpected track line"; exit 1; fi
           pr=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '.[0].number')
           [ -n "$pr" ] || { echo "no pull request for $HEAD_SHA"; exit 0; }
+          # never label a pull request that changes the checking machinery (the guard workflow closes it)
+          if gh pr view "$pr" -R "$REPO" --json files --jq '.files[].path' | grep -Eq '^(\.github/|ci/|scripts/|lakefile\.toml$|lake-manifest\.json$|lean-toolchain$)'; then echo "protected paths changed; no label"; exit 1; fi
+          head=$(gh pr view "$pr" -R "$REPO" --json headRefOid --jq .headRefOid)
+          [ "$head" = "$HEAD_SHA" ] || { echo "pull request $pr does not match this run"; exit 1; }
           gh label create constructive -R "$REPO" --color 0e8a16 --description "proof with zero axioms" 2>/dev/null || true
           gh label create classical -R "$REPO" --color 1d76db --description "proof using only propext, Classical.choice, Quot.sound" 2>/dev/null || true
           gh pr edit "$pr" -R "$REPO" --add-label "$lab" --remove-label "$other" || gh pr edit "$pr" -R "$REPO" --add-label "$lab"
