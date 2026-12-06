@@ -25,6 +25,7 @@ https://yoonsulee.org (page names follow the current build of the text).
 | T39b | statement ready | BSD | `Open.BSD.T39b` | The converse, the BSD direction for E_n: A = 2B gives a rational point with y ≠ 0. | [Section 80, Birch–Swinnerton-Dyer](https://yoonsulee.org/v1se80.html) |
 | T39 | statement ready | BSD | `Open.BSD.T39` | N squarefree is congruent (E_n has a point with y ≠ 0) exactly when A = 2B. | [Section 80, Birch–Swinnerton-Dyer](https://yoonsulee.org/v1se80.html) |
 | T45 | statement ready | Yang–Mills | `Open.YangMills.T45` | Four-dimensional SU(2) Yang–Mills: along couplings beta_k → ∞ (lattice spacing 2^(-k), physical box side 2^(m_k + 1) with m_k ≥ k), the lattice Wilson theory has a continuum limit S of the renormalised action-density field which satisfies the Osterwalder–Schrader axioms, is non-trivial, and has a mass gap. | [Section 90, Yang–Mills](https://yoonsulee.org/v2se2.html) |
+| G479cQ | statement ready | Hodge | `Open.Hodge.G479cQ` | Every unreached length-6 orbit at m = 140 and m = 144 is rationally algebraic. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 
 ## Entries whose Lean statement is in progress
 
