@@ -15,6 +15,6 @@ import lib.Semi
 namespace Warmup
 
 theorem one_plus_one : LibSemi.natS.add LibSemi.natS.one LibSemi.natS.one = 2 := by
-  sorry
+  rfl
 
 end Warmup
