@@ -42,13 +42,13 @@ def shift1Term (b : Nat → RQ) (j k : Nat) : RQ :=
 /-- c is the sequence of Taylor coefficients at s = 1 of the series with coefficients b at s = 2. -/
 def AtOne (b c : Nat → RQ) : Prop := ∀ j, SeriesTo (shift1Term b j) (c j)
 
-/-- **T39fullOrd**: L(E, s) is entire and ord_{s=1} L(E, s) = rank E(ℚ), for every elliptic curve E over ℚ. -/
+/-- T39fullOrd: L(E, s) is entire and ord_{s=1} L(E, s) = rank E(ℚ), for every elliptic curve E over ℚ. -/
 def T39fullOrd : Prop :=
   ∀ E : WCurve, disc E ≠ 0 → Minimal E →
     ∃ b c : Nat → RQ, Entire E b ∧ AtOne b c ∧
     ∃ Ps : List Pt, Basis E Ps ∧ (∀ j, j < Ps.length → EqR (c j) zeroR) ∧ NeZeroR (c Ps.length)
 
-/-- **T39full** (the Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula), for every
+/-- T39full: the Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula, for every
     elliptic curve E over ℚ:
       L(E, s) is entire, ord_{s=1} L(E, s) = r = rank E(ℚ), Ш(E/ℚ) is finite, and
       L^{(r)}(E, 1)/r! = Ω_E · Reg(E) · #Ш(E/ℚ) · Π_p c_p / #E(ℚ)_tors². -/
