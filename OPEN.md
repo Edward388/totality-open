@@ -22,6 +22,7 @@ https://yoonsulee.org (page names follow the current build of the text).
 | T39 | statement ready | BSD | `Open.BSD.T39` | N squarefree is congruent (E_n has a point with y ≠ 0) exactly when A = 2B. | [Section 80, Birch--Swinnerton-Dyer](https://yoonsulee.org/v1se80.html) |
 | T45 | statement ready | Yang--Mills | `Open.YangMills.T45` | Four-dimensional SU(2) Yang--Mills: along couplings beta_k → ∞ (lattice spacing 2^(-k), physical box side 2^(m_k + 1) with m_k ≥ k), the lattice Wilson theory has a continuum limit S of the renormalised action-density field which satisfies the Osterwalder--Schrader axioms, is non-trivial, and has a mass gap. | [Section 90, Yang--Mills](https://yoonsulee.org/v2se2.html) |
 | HodgeConj | statement ready | HodgeF | `Open.HodgeF.HodgeConj` | The Hodge conjecture: on every smooth projective complex variety, every rational Hodge class is a rational linear combination of classes of algebraic cycles. | [HodgeF](https://yoonsulee.org) |
+| NSFull | statement ready | Navier--Stokes | `Open.NS.NSFull` | Clay form (B), period 2π, ν = 1: every smooth real divergence-free datum on the three-dimensional torus has a global smooth solution of the Navier–Stokes equations. | [Section 79, Navier--Stokes](https://yoonsulee.org/v1se79.html) |
 
 ## Entries whose Lean statement is in progress
 
