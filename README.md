@@ -1,4 +1,4 @@
-# totality-open
+# Open Problems
 
 Open collaboration. This work is a single dependency chain built from the bottom, and it is too large for me to complete alone. The open Millennium Prize problems and general Langlands reciprocity in the chain are published as Lean statements at https://github.com/Edward388/totality-open. Anyone may submit a Lean proof; proofs that compile with zero axioms are merged into the work, with full credit to the contributor. Only Lean files are accepted — the automated check verifies compilation, a zero-axiom #print axioms, and that the statement matches the posted one. By working together, we may ultimately be able to unify mathematics, which is the dream of every mathematician.
 
