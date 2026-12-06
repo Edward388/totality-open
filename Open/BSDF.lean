@@ -19,6 +19,8 @@
               stmt/bsdf/Local, stmt/bsdf/Sha).
     T39fullOrd  the rank part: L(E, s) entire and ord_{s=1} L(E, s) = rank E(ℚ) (c_r ≠ 0).
   Definitions only; both are left open. Lean 4 core plus stmt/bsdf/{RealQ, Curve, Points, Local, Sha}.
+  Area: Birch–Swinnerton-Dyer
+  Main text: https://yoonsulee.org/v1se80.html (Section 80)
 -/
 import W2.stmt.bsdf.Local
 import W2.stmt.bsdf.Sha
