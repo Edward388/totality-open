@@ -20,8 +20,9 @@ jobs:
         run: |
           git diff --name-only origin/${{ github.base_ref }}...HEAD > changed.txt
           if ! grep -Ev '^Contrib/' changed.txt; then echo "DIR=Contrib" >> "$GITHUB_ENV"
+          elif ! grep -Ev '^Warmup/OnePlusOne\.lean$' changed.txt; then echo "DIR=Warmup" >> "$GITHUB_ENV"
           elif ! grep -Ev '^(Open/|OPEN\.md$)' changed.txt; then echo "DIR=Open" >> "$GITHUB_ENV"
-          else echo "a pull request changes either Contrib/ only or Open/ and OPEN.md only"; exit 1; fi
+          else echo "a pull request changes either Contrib/ only, Warmup/OnePlusOne.lean only, or Open/ and OPEN.md only"; exit 1; fi
       - name: forbidden words
         run: |
           if grep -rnwE 'sorry|admit|axiom|native_decide|implemented_by|extern' "$DIR"/; then exit 1; fi
@@ -33,6 +34,13 @@ jobs:
       - name: statements and axioms (proof pull requests)
         if: env.DIR == 'Contrib'
         run: python3 ci/check_axioms.py
+      - name: warm-up (practice) pull request
+        if: env.DIR == 'Warmup'
+        run: python3 ci/check_warmup.py "origin/${{ github.base_ref }}" "${{ github.event.pull_request.number }}"
+      - name: record the warm-up result for the closing workflow
+        if: env.DIR == 'Warmup'
+        uses: actions/upload-artifact@v4
+        with: { name: warmup-pass, path: ci/_warmup.txt, retention-days: 7 }
       - name: record the track (constructive or classical) for the label workflow
         if: env.DIR == 'Contrib' && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4

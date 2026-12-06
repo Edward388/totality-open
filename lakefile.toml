@@ -16,3 +16,7 @@ globs = ["Contrib.+"]
 [[lean_lib]]
 name = "Selftest"
 globs = ["ci.selftest.+"]
+
+[[lean_lib]]
+name = "Warmup"
+globs = ["Warmup.+"]

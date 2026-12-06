@@ -1,0 +1,33 @@
+# Runs in the base repository context but never checks out or runs pull request code.
+# After a passing check of a warm-up pull request (Warmup/OnePlusOne.lean only), comments and closes it:
+# warm-up pull requests are practice and are never merged.
+name: close warm-up
+on:
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+  issues: write
+jobs:
+  close:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/wu" && cd "$RUNNER_TEMP/wu"
+          gh run download "$RUN_ID" -R "$REPO" -n warmup-pass || { echo "not a warm-up pull request"; exit 0; }
+          pr=$(head -n 1 _warmup.txt | tr -d '\r')
+          # the file comes from pull request code: accept a number only, and only if that pull request's head is this run's commit
+          printf '%s' "$pr" | grep -Eq '^[0-9]+$' || { echo "unexpected content"; exit 1; }
+          head=$(gh pr view "$pr" -R "$REPO" --json headRefOid --jq .headRefOid)
+          [ "$head" = "$HEAD_SHA" ] || { echo "pull request $pr does not match this run"; exit 1; }
+          files=$(gh pr view "$pr" -R "$REPO" --json files --jq '.files[].path')
+          [ "$files" = "Warmup/OnePlusOne.lean" ] || { echo "not a warm-up pull request"; exit 0; }
+          gh pr close "$pr" -R "$REPO" -c "Workflow confirmed: the warm-up proof builds, its statement is unchanged and \`#print axioms\` reports no axioms. Warm-up pull requests are practice and are not merged. Now on to the open problems in [OPEN.md](https://github.com/$REPO/blob/main/OPEN.md)."
