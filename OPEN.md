@@ -1,7 +1,7 @@
 # Open problems of the chain
 
 Each entry with a statement file is a Lean `Prop` in `Open/`. A contribution proves it as a theorem in
-`Contrib/` (see `CONTRIBUTING.md`). The definitions and tools the statements use are read-only copies of
+`Contrib/` (see `CONTRIBUTING.md`). We accept both constructive and classical proofs: a proof may use Lean's three standard axioms (propext, Classical.choice, Quot.sound), as Mathlib does, and a proof with zero axioms is recorded as a constructive result. The definitions and tools the statements use are read-only copies of
 the main chain (`found/`, `lib/`, `FTAChain.lean`; `W1/`, `W2/`, `W3/` for the statements of the other parts of the chain). Links point to the sections of the main text at
 https://yoonsulee.org (page names follow the current build of the text).
 

@@ -13,6 +13,8 @@ Nature of the two prize statements. SC asks whether each of the four forms (B, C
 
 A prize of USD 15,000 is offered for a Lean proof of Grothendieck's standard conjectures (entry SC), under the same conditions as the Langlands prize; it also covers the category of motives (entry MOT), which follows from SC inside the chain — Grothendieck's unfinished programme included.
 
+Classical proofs, using only Lean's three standard axioms, qualify for the prize. A constructive proof with zero axioms is recorded as such; a later constructive proof of an entry already proved classically receives full credit but no second prize.
+
 ## Rights
 
 Rights. Contributors retain full authorship and copyright of their own proofs, and are free to publish or reuse them anywhere. Two conditions apply: (1) by submitting a pull request, the contributor licenses the submission under the Apache License 2.0 and permits the proof to be included in this work and distributed with it, with attribution; (2) when the proof is published or presented elsewhere, this work and the repository must be cited as the source of the statement and the surrounding chain.

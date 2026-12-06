@@ -1,0 +1,40 @@
+# Runs in the base repository context but never checks out or runs pull request code.
+# After a passing check of a proof pull request, labels it "constructive" (no axioms) or
+# "classical" (only Lean's three standard axioms: propext, Classical.choice, Quot.sound).
+name: label track
+on:
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+permissions:
+  actions: read
+  issues: write
+  pull-requests: write
+jobs:
+  label:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/cls" && cd "$RUNNER_TEMP/cls"
+          gh run download "$RUN_ID" -R "$REPO" -n axiom-class || { echo "no track recorded (not a proof pull request)"; exit 0; }
+          line=$(head -n 1 _class.txt | tr -d '\r')
+          # the file comes from pull request code: accept only the two known forms
+          if [ "$line" = "constructive" ]; then lab=constructive; other=classical
+          elif printf '%s' "$line" | grep -Eq '^classical: (propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*$'; then lab=classical; other=constructive
+          else echo "unexpected track line"; exit 1; fi
+          pr=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '.[0].number')
+          [ -n "$pr" ] || { echo "no pull request for $HEAD_SHA"; exit 0; }
+          gh label create constructive -R "$REPO" --color 0e8a16 --description "proof with zero axioms" 2>/dev/null || true
+          gh label create classical -R "$REPO" --color 1d76db --description "proof using only propext, Classical.choice, Quot.sound" 2>/dev/null || true
+          gh pr edit "$pr" -R "$REPO" --add-label "$lab" --remove-label "$other" || gh pr edit "$pr" -R "$REPO" --add-label "$lab"
+          if [ "$lab" = classical ]; then
+            gh pr comment "$pr" -R "$REPO" -b "Check passed: classical (uses: ${line#classical: })."
+          else
+            gh pr comment "$pr" -R "$REPO" -b "Check passed: constructive (#print axioms: no axioms)."
+          fi

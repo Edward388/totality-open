@@ -33,3 +33,7 @@ jobs:
       - name: statements and axioms (proof pull requests)
         if: env.DIR == 'Contrib'
         run: python3 ci/check_axioms.py
+      - name: record the track (constructive or classical) for the label workflow
+        if: env.DIR == 'Contrib' && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with: { name: axiom-class, path: ci/_class.txt, retention-days: 7 }
