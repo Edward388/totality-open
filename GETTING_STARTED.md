@@ -26,6 +26,17 @@ cd totality-open
 git checkout -b warmup-<you>
 ```
 
+Optional, for real contributions later: right after cloning (before you commit anything), download the
+build of the chain made by the check of `main`, so that `lake build` only compiles your own files:
+
+```bash
+scripts/get_cache.sh
+```
+
+It downloads only when your checkout is a recent commit of `main` and your Lean is the version in
+`lean-toolchain`; otherwise it downloads nothing and tells you why. The practice file below does
+not need it (it builds in seconds either way).
+
 ## 3. Fill in the proof
 
 `Warmup/OnePlusOne.lean` ends with
