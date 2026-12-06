@@ -5,6 +5,10 @@ The source is work/AXIOM_SOURCES.md of the main chain; the open annex
 chain's windows (lib_shared) hold copies, refreshed from it. File paths are paths of the
 main chain (found/…, agda/…).
 
+Mathlib bridge: github.com/Edward388/totality-bridge matches the chain's definitions to
+Mathlib's; Mathlib results enter the chain as hypotheses-to-conclusions ("C → X"), with the
+source of each principle in the entries below.
+
 Rule: a theorem that needs one of these principles takes it as a hypothesis
 ("C → X"), never as a global `axiom` and never through Lean's built-in
 `Classical.choice` / `propext` / `Quot.sound` / `funext`; `#print axioms` stays empty.
