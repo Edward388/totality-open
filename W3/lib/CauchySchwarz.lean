@@ -1,17 +1,17 @@
 /-
-  lib/CauchySchwarz.lean — T46 공용 라이브러리, 주기 9: 양수 원뿔, 라그랑주 항등식, 코시–슈바르츠.
+  lib/CauchySchwarz.lean — T46 shared library, cycle 9: positive cone, Lagrange identity, Cauchy–Schwarz.
 
-  세 트리에 순서 구조가 세 벌 (YMChain.ORing / Positivity, NSChain.Cone, ns/DyadicSmallGlobal.OrdR) 있고
-  코시–슈바르츠는 ns/CFKernel 의 cauchy_schwarz3 처럼 크기를 고정해 손으로 한다. 여기서는 일반 길이로:
+  The three trees have three order structures (YMChain.ORing / Positivity, NSChain.Cone, ns/DyadicSmallGlobal.OrdR), and
+  Cauchy–Schwarz is done by hand at a fixed size, like cauchy_schwarz3 of ns/CFKernel. Here for any length:
 
-    Pos K           양수 원뿔: nn (x·x), nn 이 +, · 에 닫힘, nn 0     (YMChain.Positivity 와 같은 필드)
-    sA, sB, sC      쌍 목록 l = [(a₁,b₁), …] 에 대해 Σaᵢ², Σbᵢ², Σaᵢbᵢ
-    lag             Σ_{i<j} (aᵢbⱼ − aⱼbᵢ)²  (재귀로)
-    lagrange        Σa² · Σb² − (Σab)² = lag l                          (모든 가환환)
-    cauchy_schwarz  nn (Σa² · Σb² − (Σab)²)                             (양수 원뿔이 있으면)
+    Pos K           positive cone: nn (x·x), nn closed under +, ·, nn 0     (the same fields as YMChain.Positivity)
+    sA, sB, sC      for a list of pairs l = [(a₁,b₁), …]: Σaᵢ², Σbᵢ², Σaᵢbᵢ
+    lag             Σ_{i<j} (aᵢbⱼ − aⱼbᵢ)²  (by recursion)
+    lagrange        Σa² · Σb² − (Σab)² = lag l                          (every commutative ring)
+    cauchy_schwarz  nn (Σa² · Σb² − (Σab)²)                             (given a positive cone)
     amgm2           nn (a² + b² − 2ab)
 
-  Lean 4 코어, 손증명, 공리 없음. 환 계산은 lib_ring.
+  Lean 4 core, hand proofs, no axioms. Ring computations by lib_ring.
 -/
 import W3.lib.RingTac
 
@@ -62,7 +62,7 @@ theorem cross_eq (a b : R) : ∀ l : List (R × R),
           (K.mul (castZ K 2) (K.mul (K.mul a b) (K.add (K.mul q.1 q.2) (sC K l))))
     rw [cross_eq a b l]; lib_ring
 
-/-- **라그랑주 항등식.** -/
+/-- **Lagrange identity.** -/
 theorem lagrange : ∀ l : List (R × R),
     sub K (K.mul (sA K l) (sB K l)) (K.mul (sC K l) (sC K l)) = lag K l
   | [] => by show sub K (K.mul K.zero K.zero) (K.mul K.zero K.zero) = K.zero; lib_ring
@@ -80,7 +80,7 @@ theorem nn_lag (P : Pos K) : ∀ l, P.nn (lag K l)
   | [] => P.nn_zero
   | p :: l => P.nn_add _ _ (nn_cross K P p.1 p.2 l) (nn_lag P l)
 
-/-- **코시–슈바르츠.** (Σab)² ≤ Σa² Σb², 즉 차가 양수 원뿔에. -/
+/-- **Cauchy–Schwarz.** (Σab)² ≤ Σa² Σb², i.e. the difference lies in the positive cone. -/
 theorem cauchy_schwarz (P : Pos K) (l : List (R × R)) :
     P.nn (sub K (K.mul (sA K l) (sB K l)) (K.mul (sC K l) (sC K l))) := by
   rw [lagrange]; exact nn_lag K P l
@@ -92,7 +92,7 @@ theorem amgm2 (P : Pos K) (a b : R) :
     lib_ring
   rw [e]; exact P.nn_sq _
 
-/-- 원소 셋 (ns/CFKernel 의 cauchy_schwarz3 꼴) 은 따름정리. -/
+/-- Three elements (the form of cauchy_schwarz3 in ns/CFKernel) as a corollary. -/
 example (P : Pos K) (a1 a2 a3 b1 b2 b3 : R) :
     P.nn (sub K (K.mul (sA K [(a1, b1), (a2, b2), (a3, b3)]) (sB K [(a1, b1), (a2, b2), (a3, b3)]))
       (K.mul (sC K [(a1, b1), (a2, b2), (a3, b3)]) (sC K [(a1, b1), (a2, b2), (a3, b3)]))) :=

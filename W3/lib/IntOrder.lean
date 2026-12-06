@@ -1,13 +1,13 @@
 /-
-  lib/IntOrder.lean — T46 공용 라이브러리, 주기 62: 정수의 순서를 양수 원뿔로 (공리 없이).
+  lib/IntOrder.lean — T46 shared library, cycle 62: the order of the integers as a positive cone (without axioms).
 
     intPos : LibCS.Pos intR          nn x := ∃ n, x = ofNat n
     int_total, int_antisymm          x ≥ 0 ∨ −x ≥ 0;  x ≥ 0, −x ≥ 0 ⇒ x = 0
-    le_iff_core                      코어 a ≤ b  ↔  LibGron.le intR intPos a b
-  그래서 코어 정수 부등식에 lib 의 원뿔 정리 (코시–슈바르츠, 체비쇼프, 그뢴월, 베르누이 …) 를 그대로 쓸 수 있다.
-  (코어 Int.le 보조정리 대부분은 propext 라, 여기서는 Int.NonNeg 의 정의만 쓴다.)
+    le_iff_core                      core a ≤ b  ↔  LibGron.le intR intPos a b
+  So the cone theorems of lib (Cauchy–Schwarz, Chebyshev, Grönwall, Bernoulli …) apply to core integer inequalities as they are.
+  (Most core Int.le lemmas use propext, so only the definition of Int.NonNeg is used here.)
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W3.lib.OField
 import W3.lib.IntRing
@@ -48,7 +48,7 @@ theorem nonneg_ofNat {x : Int} (h : Int.NonNeg x) : ∃ n, x = Int.ofNat n := by
   cases h with
   | mk n => exact ⟨n, rfl⟩
 
-/-- **코어 ≤ 와 같다.** -/
+/-- **Agrees with core ≤.** -/
 theorem le_iff_core (a b : Int) : a ≤ b ↔ le intR intPos a b := by
   constructor
   · intro h
@@ -59,7 +59,7 @@ theorem le_iff_core (a b : Int) : a ≤ b ↔ le intR intPos a b := by
     have e : b - a = Int.ofNat n := hn
     rw [e]; exact Int.NonNeg.mk n
 
-/-- 시험: 코어 부등식에 원뿔 정리를 쓴다 — 2ab ≤ a² + b². (rw [le_iff_core] 는 propext 를 끌어오니 .2 로 쓴다.) -/
+/-- Test: a cone theorem on a core inequality — 2ab ≤ a² + b². (rw [le_iff_core] brings in propext, so .2 is used.) -/
 theorem amgm_int (a b : Int) : 2 * (a * b) ≤ a * a + b * b :=
   (le_iff_core _ _).2 (amgm2 intR intPos a b)
 

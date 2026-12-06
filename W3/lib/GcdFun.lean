@@ -1,15 +1,15 @@
 /-
-  lib/GcdFun.lean — T46 공용 라이브러리, 주기 72: 계산되는 최대공약수 함수 (ℚ 정규형의 첫 단계).
+  lib/GcdFun.lean — T46 shared library, cycle 72: a computable gcd function (first step toward the normal form of ℚ).
 
-  LibGcd 의 베주는 존재 명제뿐이다. 여기서는 유클리드 호제법을 나머지 LibMod.md 와 연료로 구조 재귀:
-    gcdF a b                 연료 a + b + 1 의 유클리드
+  Bézout in LibGcd is only an existence statement. Here the Euclidean algorithm, with the remainder LibMod.md and fuel, by structural recursion:
+    gcdF a b                 Euclid with fuel a + b + 1
     gcd_dvd_left/right       gcd ∣ a, gcd ∣ b
     dvd_gcd                  d ∣ a, d ∣ b ⇒ d ∣ gcd
-    gcd_pos                  a > 0 또는 b > 0 ⇒ gcd > 0
-  (agent3 의 실수 요청: Eq 기반 CRing 인 실수는 몫 (Quot.sound, 공리) 없이 만들 수 없다. 길은
-   ℚ 를 기약분수 정규형으로 Eq 기반 순서체로 (이 파일이 시작) → 코시 실수를 동치 관계 위의 환으로. INDEX 참조.)
+    gcd_pos                  a > 0 or b > 0 ⇒ gcd > 0
+  (agent3's request for the reals: reals as an Eq-based CRing cannot be built without a quotient (Quot.sound, an axiom). The route:
+   ℚ in reduced-fraction normal form as an Eq-based ordered field (this file starts it) → Cauchy reals as a ring up to an equivalence relation. See INDEX.)
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W3.lib.ModN
 import W3.lib.Gcd
@@ -17,7 +17,7 @@ import W3.lib.Gcd
 namespace LibGcdF
 open LibMod
 
-/-- 연료 f 의 유클리드: gcd(a, b) (b = 0 이면 a). -/
+/-- Euclid with fuel f: gcd(a, b) (a when b = 0). -/
 def gcdF : Nat → Nat → Nat → Nat
   | 0, a, _ => a
   | f + 1, a, b => cond (Nat.beq b 0) a (gcdF f b (md b a))
@@ -31,7 +31,7 @@ theorem beq_zero_false {b : Nat} (h : Nat.beq b 0 = false) : 0 < b := by
   | zero => exact Bool.noConfusion h
   | succ b => exact Nat.succ_le_succ (Nat.zero_le b)
 
-/-- 연료가 충분하면 (b < f) 결과는 공약수이고 모든 공약수가 나눈다. -/
+/-- With enough fuel (b < f) the result is a common divisor and every common divisor divides it. -/
 theorem gcdF_spec : ∀ f a b, b < f →
     (gcdF f a b ∣ a ∧ gcdF f a b ∣ b) ∧ (∀ d, d ∣ a → d ∣ b → d ∣ gcdF f a b)
   | 0, _, _, h => absurd h (Nat.not_lt_zero _)
@@ -85,7 +85,7 @@ theorem gcd_pos {a b : Nat} (h : 0 < b) : 0 < gcd a b := by
     rw [hc, FTAChain.nzero_mul] at h
     exact absurd h (Nat.lt_irrefl 0)
 
-/-- 시험. -/
+/-- Test. -/
 example : gcd 12 18 = 6 := rfl
 example : gcd 17 5 = 1 := rfl
 

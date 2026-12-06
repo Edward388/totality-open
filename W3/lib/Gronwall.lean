@@ -1,14 +1,14 @@
 /-
-  lib/Gronwall.lean — T46 공용 라이브러리, 주기 14: 순서 도구와 이산 그뢴월 부등식.
+  lib/Gronwall.lean — T46 shared library, cycle 14: order tools and the discrete Grönwall inequality.
 
-  양수 원뿔 P : LibCS.Pos K 로 순서 le x y := nn (y − x) 를 둔다.
-    le_refl, le_trans, le_add, le_mul_left (0 ≤ c), le_of_nn …   순서 기본
-    comparison     u(n+1) ≤ cₙ u(n) + bₙ, cₙ ≥ 0, v(n+1) = cₙ v(n) + bₙ, u 0 ≤ v 0  ⇒  u n ≤ v n   (비교 원리)
+  With a positive cone P : LibCS.Pos K the order is le x y := nn (y − x).
+    le_refl, le_trans, le_add, le_mul_left (0 ≤ c), le_of_nn …   order basics
+    comparison     u(n+1) ≤ cₙ u(n) + bₙ, cₙ ≥ 0, v(n+1) = cₙ v(n) + bₙ, u 0 ≤ v 0  ⇒  u n ≤ v n   (comparison principle)
     gronwall       u(n+1) ≤ c·u(n) + b, c ≥ 0  ⇒  u n ≤ cⁿ u₀ + b·(1 + c + … + c^(n−1))
     gronwall_hom   b = 0: u n ≤ cⁿ u₀
-  (ns, ym 의 에너지 추정·반복 추정에 쓰는 이산판.) 환 계산은 lib_ring.
+  (The discrete version used for the energy and iteration estimates of ns, ym.) Ring computations by lib_ring.
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W3.lib.CauchySchwarz
 
@@ -44,7 +44,7 @@ theorem le_mul_left {x y c : R} (hc : P.nn c) (h : le K P x y) : le K P (K.mul c
 theorem nn_of_le_zero {x : R} (h : le K P K.zero x) : P.nn x := by
   unfold le at h; rw [show sub K x K.zero = x by lib_ring] at h; exact h
 
-/-- **비교 원리.** -/
+/-- **Comparison principle.** -/
 theorem comparison (u v c b : Nat → R) (hc : ∀ n, P.nn (c n))
     (hu : ∀ n, le K P (u (n + 1)) (K.add (K.mul (c n) (u n)) (b n)))
     (hv : ∀ n, v (n + 1) = K.add (K.mul (c n) (v n)) (b n))
@@ -59,7 +59,7 @@ def gs (c : R) : Nat → R
   | 0 => K.zero
   | n + 1 => K.add (K.mul c (gs c n)) K.one
 
-/-- 닫힌 꼴 해. -/
+/-- The closed-form solution. -/
 def sol (c b u0 : R) (n : Nat) : R := K.add (K.mul (pw K c n) u0) (K.mul b (gs K c n))
 
 theorem sol_succ (c b u0 : R) (n : Nat) : sol K c b u0 (n + 1) = K.add (K.mul c (sol K c b u0 n)) b := by
@@ -67,7 +67,7 @@ theorem sol_succ (c b u0 : R) (n : Nat) : sol K c b u0 (n + 1) = K.add (K.mul c 
     = K.add (K.mul c (K.add (K.mul (pw K c n) u0) (K.mul b (gs K c n)))) b
   lib_ring
 
-/-- **이산 그뢴월.** u(n+1) ≤ c u(n) + b, c ≥ 0 ⇒ u n ≤ cⁿ u₀ + b (1 + c + … + c^(n−1)). -/
+/-- **Discrete Grönwall.** u(n+1) ≤ c u(n) + b, c ≥ 0 ⇒ u n ≤ cⁿ u₀ + b (1 + c + … + c^(n−1)). -/
 theorem gronwall (u : Nat → R) (c b : R) (hc : P.nn c)
     (hu : ∀ n, le K P (u (n + 1)) (K.add (K.mul c (u n)) b)) (n : Nat) :
     le K P (u n) (K.add (K.mul (pw K c n) (u 0)) (K.mul b (gs K c n))) :=
@@ -76,7 +76,7 @@ theorem gronwall (u : Nat → R) (c b : R) (hc : P.nn c)
     (by show le K P (u 0) (K.add (K.mul K.one (u 0)) (K.mul b K.zero))
         rw [show K.add (K.mul K.one (u 0)) (K.mul b K.zero) = u 0 by lib_ring]; exact le_refl K P _) n
 
-/-- 동차: u(n+1) ≤ c u(n) ⇒ u n ≤ cⁿ u₀. -/
+/-- Homogeneous: u(n+1) ≤ c u(n) ⇒ u n ≤ cⁿ u₀. -/
 theorem gronwall_hom (u : Nat → R) (c : R) (hc : P.nn c)
     (hu : ∀ n, le K P (u (n + 1)) (K.mul c (u n))) (n : Nat) : le K P (u n) (K.mul (pw K c n) (u 0)) := by
   have h := gronwall K P u c K.zero hc (fun n => by

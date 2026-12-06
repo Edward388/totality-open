@@ -1,18 +1,18 @@
 /-
-  lib/OField.lean — T46 공용 라이브러리, 주기 22: 순서체 도구 (나눗셈 + 순서).
+  lib/OField.lean — T46 shared library, cycle 22: ordered-field tools (division + order).
 
-  NS_LOG 가 여러 번 "needs division and a field ordering" 으로 미룬 단계들. 양수 원뿔 P : LibCS.Pos K 위에
-    OF K P        inv, x ≠ 0 ⇒ x·x⁻¹ = 1, 전순서 (nn x ∨ nn (−x)), 반대칭 (nn x ∧ nn (−x) ⇒ x = 0)
-  를 얹어:
-    nn_one, nn_castN                         1 ≥ 0, n·1 ≥ 0              (원뿔만으로)
-    bernoulli                                1 + x ≥ 0 ⇒ (1 + x)^n ≥ 1 + n·x   (원뿔만으로)
+  The steps NS_LOG postponed several times as "needs division and a field ordering". On a positive cone P : LibCS.Pos K
+    OF K P        inv, x ≠ 0 ⇒ x·x⁻¹ = 1, total order (nn x ∨ nn (−x)), antisymmetry (nn x ∧ nn (−x) ⇒ x = 0)
+  is added, giving:
+    nn_one, nn_castN                         1 ≥ 0, n·1 ≥ 0              (from the cone alone)
+    bernoulli                                1 + x ≥ 0 ⇒ (1 + x)^n ≥ 1 + n·x   (from the cone alone)
     le_total                                 x ≤ y ∨ y ≤ x
     nn_inv                                   x ≥ 0, x ≠ 0 ⇒ x⁻¹ ≥ 0
     young                                    ε > 0 (ε ≥ 0, ε ≠ 0) ⇒ 2ab ≤ ε a² + b²/ε
     discriminant                             a > 0, ∀ t, a t² + 2 b t + c ≥ 0 ⇒ b² ≤ a c
-  순서는 LibGron.le (le x y = nn (y − x)). 환 계산은 lib_ring.
+  The order is LibGron.le (le x y = nn (y − x)). Ring computations by lib_ring.
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W3.lib.Gronwall
 
@@ -27,7 +27,7 @@ structure OF where
   total : ∀ x, P.nn x ∨ P.nn (K.neg x)
   antisymm : ∀ x, P.nn x → P.nn (K.neg x) → x = K.zero
 
-/-! ## 원뿔만으로 -/
+/-! ## From the cone alone -/
 
 theorem nn_one : P.nn K.one := by
   have := P.nn_sq K.one
@@ -37,7 +37,7 @@ theorem nn_castN : ∀ n, P.nn (castN K n)
   | 0 => P.nn_zero
   | n + 1 => P.nn_add _ _ (nn_one K P) (nn_castN n)
 
-/-- **베르누이.** 1 + x ≥ 0 ⇒ (1 + x)^n ≥ 1 + n x. -/
+/-- **Bernoulli.** 1 + x ≥ 0 ⇒ (1 + x)^n ≥ 1 + n x. -/
 theorem bernoulli (x : R) (hx : P.nn (K.add K.one x)) : ∀ n,
     le K P (K.add K.one (K.mul (castN K n) x)) (pw K (K.add K.one x) n)
   | 0 => by
@@ -57,7 +57,7 @@ theorem bernoulli (x : R) (hx : P.nn (K.add K.one x)) : ∀ n,
     rw [e]
     exact P.nn_add _ _ (P.nn_mul _ _ hx ih) (P.nn_mul _ _ (nn_castN K P n) (P.nn_sq x))
 
-/-! ## 순서체 -/
+/-! ## Ordered fields -/
 
 variable (F : OF K P)
 include F
@@ -74,7 +74,7 @@ theorem nn_inv (x : R) (hx : P.nn x) (h0 : x ≠ K.zero) : P.nn (F.inv x) := by
       _ = _ := by lib_ring
   rw [e]; exact P.nn_mul _ _ hx (P.nn_sq _)
 
-/-- **영과 함께 쓰는 영의 부등식.** ε ≥ 0, ε ≠ 0 ⇒ ε a² + b²/ε − 2ab ≥ 0. -/
+/-- **Young's inequality with ε.** ε ≥ 0, ε ≠ 0 ⇒ ε a² + b²/ε − 2ab ≥ 0. -/
 theorem young (ε a b : R) (hε : P.nn ε) (h0 : ε ≠ K.zero) :
     le K P (K.mul (castZ K 2) (K.mul a b)) (K.add (K.mul ε (K.mul a a)) (K.mul (K.mul b b) (F.inv ε))) := by
   unfold le
@@ -88,7 +88,7 @@ theorem young (ε a b : R) (hε : P.nn ε) (h0 : ε ≠ K.zero) :
     rw [e2, hi]; lib_ring
   rw [e]; exact P.nn_mul _ _ (P.nn_sq _) (nn_inv K P F ε hε h0)
 
-/-- **판별식.** a ≥ 0, a ≠ 0, 모든 t 에서 a t² + 2 b t + c ≥ 0 ⇒ a c − b² ≥ 0. -/
+/-- **Discriminant.** a ≥ 0, a ≠ 0, a t² + 2 b t + c ≥ 0 for all t ⇒ a c − b² ≥ 0. -/
 theorem discriminant (a b c : R) (ha : P.nn a) (h0 : a ≠ K.zero)
     (h : ∀ t, P.nn (K.add (K.add (K.mul a (K.mul t t)) (K.mul (castZ K 2) (K.mul b t))) c)) :
     P.nn (sub K (K.mul a c) (K.mul b b)) := by

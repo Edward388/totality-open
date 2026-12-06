@@ -1,18 +1,18 @@
 /-
-  lib/GroupSum.lean — T46 공용 라이브러리, 주기 24: 유한군 위의 합, 이중 세기, 궤도–안정자.
+  lib/GroupSum.lean — T46 shared library, cycle 24: sums over finite groups, double counting, orbit–stabilizer.
 
-  LANGLANDS_LOG: "group action — needs orbits as finite sets; Burnside's lemma". 그 바탕.
-    Grp G                      군 (mul, inv, one; 결합, 항등, 왼·오른 역원)
-    Act G X                    작용 (act one x = x, act (g h) x = act g (act h x))
-    ind b                      Bool 의 자연수 지시함수 (1 / 0)
-    OneHot l z                 Σ_{h∈l} [h = z] = 1    (l 에 z 가 정확히 한 번)
+  LANGLANDS_LOG: "group action — needs orbits as finite sets; Burnside's lemma". Its basis.
+    Grp G                      group (mul, inv, one; associative, identity, left and right inverses)
+    Act G X                    action (act one x = x, act (g h) x = act g (act h x))
+    ind b                      natural-number indicator of a Bool (1 / 0)
+    OneHot l z                 Σ_{h∈l} [h = z] = 1    (z occurs in l exactly once)
     pick                       OneHot l z ⇒ Σ_{g∈l} [g = z]·f g = f z
-    reindex                    els 가 G 를 한 번씩 나열 ⇒ Σ_h f (g₀ h) = Σ_g f g
+    reindex                    els lists G once each ⇒ Σ_h f (g₀ h) = Σ_g f g
     double_count               Σ_g |Fix g| = Σ_x |Stab x|
-    orbit_stabilizer           O 가 x 의 궤도를 한 번씩 나열 ⇒ |G| = |O| · |Stab x|
-  세기는 자연수 합 LibSum.sum LibSemi.natS.
+    orbit_stabilizer           O lists the orbit of x once each ⇒ |G| = |O| · |Stab x|
+  Counting is the natural-number sum LibSum.sum LibSemi.natS.
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W3.lib.Sum
 
@@ -36,7 +36,7 @@ structure Act {G : Type} (K : Grp G) (X : Type) where
 
 def ind (b : Bool) : Nat := cond b 1 0
 
-/-- Nat 합 줄임말. -/
+/-- Shorthand for the Nat sum. -/
 abbrev S {A : Type} (f : A → Nat) (l : List A) : Nat := sum natS f l
 
 def OneHot {A : Type} [DecidableEq A] (l : List A) (z : A) : Prop := S (fun h => ind (decide (h = z))) l = 1
@@ -60,14 +60,14 @@ theorem ind_mul {A : Type} [DecidableEq A] (f : A → Nat) (z g : A) :
   | false => show 0 * f g = 0 * f z; lib_nat
   | true => rw [of_decide_eq_true h]
 
-/-- **고르기.** -/
+/-- **Selection.** -/
 theorem pick {A : Type} [DecidableEq A] (l : List A) (z : A) (hz : OneHot l z) (f : A → Nat) :
     S (fun g => ind (decide (g = z)) * f g) l = f z := by
   rw [S_ext (ind_mul f z), S_mul_const (fun g => ind (decide (g = z))) (f z) l]
   unfold OneHot at hz
   rw [hz]; lib_nat
 
-/-- 두 명제가 같은 참값이면 decide 도 같다 (공리 없이: 두 방향 함의). -/
+/-- Two propositions with the same truth value have the same decide (without axioms: implications both ways). -/
 theorem decide_congr {p q : Prop} [Decidable p] [Decidable q] (h1 : p → q) (h2 : q → p) : decide p = decide q := by
   cases hp : decide p with
   | true => exact (decide_eq_true (h1 (of_decide_eq_true hp))).symm
@@ -80,7 +80,7 @@ section Group
 variable {G : Type} [DecidableEq G] (K : Grp G) (els : List G) (hG : ∀ z, OneHot els z)
 include hG
 
-/-- **다시 번호 매기기.** Σ_h f (g₀ h) = Σ_g f g. -/
+/-- **Reindexing.** Σ_h f (g₀ h) = Σ_g f g. -/
 theorem reindex (g0 : G) (f : G → Nat) : S (fun h => f (K.mul g0 h)) els = S f els := by
   have e1 : S (fun h => f (K.mul g0 h)) els = S (fun h => S (fun g => ind (decide (g = K.mul g0 h)) * f g) els) els :=
     S_ext (fun h => (pick els (K.mul g0 h) (hG _) f).symm) els
@@ -105,12 +105,12 @@ end Group
 section Action
 variable {G X : Type} [DecidableEq G] [DecidableEq X] (K : Grp G) (A : Act K X)
 
-/-- 고정점 수와 안정자 크기. -/
+/-- Number of fixed points and size of the stabilizer. -/
 def fixN (xs : List X) (g : G) : Nat := S (fun x => ind (decide (A.act g x = x))) xs
 def stabN (els : List G) (x : X) : Nat := S (fun g => ind (decide (A.act g x = x))) els
 
 omit [DecidableEq G] in
-/-- **이중 세기.** Σ_g |Fix g| = Σ_x |Stab x|. -/
+/-- **Double counting.** Σ_g |Fix g| = Σ_x |Stab x|. -/
 theorem double_count (els : List G) (xs : List X) :
     S (fixN K A xs) els = S (stabN K A els) xs :=
   S_swap (fun g x => ind (decide (A.act g x = x))) xs els
@@ -121,7 +121,7 @@ theorem S_const {A : Type} (c : Nat) : ∀ l : List A, S (fun _ => c) l = l.leng
     show c + S (fun _ => c) l = (l.length + 1) * c
     rw [S_const c l]; lib_nat
 
-/-- **궤도–안정자.** O 가 x 의 궤도를 한 번씩 나열하면 |G| = |O| · |Stab x|. -/
+/-- **Orbit–stabilizer.** If O lists the orbit of x once each, then |G| = |O| · |Stab x|. -/
 theorem orbit_stabilizer (els : List G) (hG : ∀ z, OneHot els z) (x : X) (O : List X)
     (hO1 : ∀ g, S (fun y => ind (decide (A.act g x = y))) O = 1)
     (hO2 : ∀ y, y ∈ O → ∃ g0, y = A.act g0 x) :

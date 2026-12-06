@@ -1,25 +1,25 @@
 /-
-  lib/ModN.lean — T46 공용 라이브러리, 주기 11: 공리 없는 나머지와 ℤ/n 환.
+  lib/ModN.lean — T46 shared library, cycle 11: remainders without axioms and the ring ℤ/n.
 
-  코어의 `%` 보조정리 (Nat.mod_eq_sub_mod, add_mod, mod_mod, mod_lt …) 는 propext 이거나 irreducible 연료 재귀라,
-  세 트리가 나머지를 따로 만들었다 (FTAChain.rem, lang/ZMod.md, …: rem_*_congr, md_add, mk_add 7+ 벌).
-  여기서는 a 에 대한 구조 재귀로:
+  Core `%` lemmas (Nat.mod_eq_sub_mod, add_mod, mod_mod, mod_lt …) use propext or irreducible fuel recursion, so
+  the three trees each built remainders on their own (FTAChain.rem, lang/ZMod.md, …: rem_*_congr, md_add, mk_add, 7+ copies).
+  Here by structural recursion on a:
     md n a, dv n a        a = n·dv n a + md n a                       (spec)
     md_lt                 0 < n → md n a < n
     md_unique             a = n·q + r, r < n → md n a = r ∧ dv n a = q
     md_of_lt, md_md, md_add, md_mul, md_add_mul (a + n k), md_add_l/r, md_mul_l/r
     md_zero_iff_dvd       0 < n → (md n a = 0 ↔ n ∣ a)
-    ZN k                  {r // r < k+1}, 그리고 znR k : DetChain.CRing (ZN k)   (ℤ/(k+1), neg a = md (k·a))
-  Nat 계산은 lib_nat.
+    ZN k                  {r // r < k+1}, and znR k : DetChain.CRing (ZN k)   (ℤ/(k+1), neg a = md (k·a))
+  Nat computations by lib_nat.
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W3.lib.IntRing
 import W3.DetChain
 
 namespace LibMod
 
-/-! ## 정의와 나눗셈 등식 -/
+/-! ## Definition and the division identity -/
 
 def md (n : Nat) : Nat → Nat
   | 0 => 0
@@ -61,7 +61,7 @@ theorem spec (n : Nat) : ∀ a, a = n * dv n a + md n a
       conv => lhs; rw [ih]
       lib_nat
 
-/-! ## 부등식 도구 (Nat.le 은 귀납 정의라 공리 없음) -/
+/-! ## Inequality tools (Nat.le is an inductive definition, so no axioms) -/
 
 theorem le_add_l (a : Nat) : ∀ b, a ≤ b + a
   | 0 => by rw [FTAChain.nzero_add]; exact Nat.le.refl
@@ -86,9 +86,9 @@ theorem md_lt {n : Nat} (hn : 0 < n) : ∀ a, md n a < n
       apply lt_of_le_ne (md_lt hn a)
       intro e; rw [e, beq_self] at h; exact Bool.noConfusion h
 
-/-! ## 유일성 -/
+/-! ## Uniqueness -/
 
-/-- n q + r ≥ n 이면 r < n 과 q > 0 은 모순 없음; 여기선 q = 0 쪽 모순. -/
+/-- If n q + r ≥ n, then r < n and q > 0 are consistent; here the contradiction is on the side q = 0. -/
 theorem ge_of_succ (n q r : Nat) : n ≤ n * (q + 1) + r := by
   rw [show n * (q + 1) + r = (n * q + r) + n by lib_nat]
   exact le_add_l n _
@@ -115,7 +115,7 @@ theorem md_unique {n a q r : Nat} (hr : r < n) (h : a = n * q + r) : md n a = r 
   have ⟨e1, e2⟩ := div_unique (dv n a) q (md n a) r (md_lt hn a) hr ((spec n a).symm.trans h)
   exact ⟨e2, e1⟩
 
-/-! ## 합동 -/
+/-! ## Congruence -/
 
 section
 variable {n : Nat} (hn : 0 < n)
@@ -173,7 +173,7 @@ theorem dvd_of_md_zero {a : Nat} (h : md n a = 0) : n ∣ a :=
 
 end
 
-/-! ## ℤ/(k+1) 환 -/
+/-! ## The ring ℤ/(k+1) -/
 
 def ZN (k : Nat) := {r : Nat // r < k + 1}
 
@@ -223,11 +223,11 @@ def znR : DetChain.CRing (ZN k) where
 
 end ZNR
 
-/-! ## 시험 -/
+/-! ## Tests -/
 
 example : md 7 30 = 2 := rfl
 example : dv 7 30 = 4 := rfl
-/-- ℤ/7 에서 3 · 5 = 1. -/
+/-- In ℤ/7, 3 · 5 = 1. -/
 example : ((znR 6).mul (mk 6 3) (mk 6 5)).val = 1 := rfl
 
 end LibMod

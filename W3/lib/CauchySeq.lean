@@ -1,17 +1,17 @@
 /-
-  lib/CauchySeq.lean — T46 공용 라이브러리, 주기 76: 순서체 위의 코시 열과 동치 ≈ (실수로 가는 다섯째 단계).
+  lib/CauchySeq.lean — T46 shared library, cycle 76: Cauchy sequences over an ordered field and the equivalence ≈ (the fifth step toward the reals).
 
-  아무 순서체 (K, P, F : LibOF.OF K P) 위에서 (ℚ 는 LibRat.ratOF):
+  Over any ordered field (K, P, F : LibOF.OF K P) (ℚ is LibRat.ratOF):
     PosE e                    0 < e  (nn e ∧ e ≠ 0)
-    Close e a b               |a − b| ≤ e   (절댓값 없이: a − b ≤ e ∧ b − a ≤ e)
+    Close e a b               |a − b| ≤ e   (without absolute value: a − b ≤ e ∧ b − a ≤ e)
     close_tri, close_add, close_neg
-    half e, half_add, half_pos  e/2 (2 ≠ 0 은 e > 0 에서 나옴)
-    Cauchy s, Eqv s t         코시 열, 같은 극한 (s ≈ t)
-    eqv_refl/symm/trans       ≈ 는 동치 관계
-    cauchy_add/neg/const, eqv_add, eqv_neg     덧셈·부호는 코시를 지키고 ≈ 를 존중
-  (agent3 요청: `=` 기반 CRing 은 몫 (공리) 이 필요해 ≈ 위의 법칙으로 준다. 다음: 곱셈 (유계), 완비성.)
+    half e, half_add, half_pos  e/2 (2 ≠ 0 follows from e > 0)
+    Cauchy s, Eqv s t         Cauchy sequence, same limit (s ≈ t)
+    eqv_refl/symm/trans       ≈ is an equivalence relation
+    cauchy_add/neg/const, eqv_add, eqv_neg     addition and sign preserve Cauchy and respect ≈
+  (agent3's request: an `=`-based CRing needs a quotient (an axiom), so the laws are given up to ≈. Next: multiplication (bounded), completeness.)
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W3.lib.OField
 import W3.lib.Gronwall
@@ -50,12 +50,12 @@ theorem close_neg {e a b : R} (h : Close K P e a b) : Close K P e (K.neg a) (K.n
   · rw [show sub K (K.neg a) (K.neg b) = sub K b a by lib_ring]; exact h.2
   · rw [show sub K (K.neg b) (K.neg a) = sub K a b by lib_ring]; exact h.1
 
-/-! ## 반 -/
+/-! ## Half -/
 
 def two : R := K.add K.one K.one
 
 include F in
-/-- e > 0 이면 2 ≠ 0. -/
+/-- If e > 0 then 2 ≠ 0. -/
 theorem two_ne {e : R} (he : PosE K P e) : two K ≠ K.zero := by
   intro h
   have h' : K.add K.one K.one = K.zero := h
@@ -90,7 +90,7 @@ theorem half_pos {e : R} (he : PosE K P e) : PosE K P (half K P F e) := by
     _ = K.mul K.zero (two K) := by rw [h]
     _ = K.zero := by lib_ring
 
-/-! ## 코시 열과 ≈ -/
+/-! ## Cauchy sequences and ≈ -/
 
 def Cauchy (s : Nat → R) : Prop :=
   ∀ e, PosE K P e → ∃ N, ∀ m n, N ≤ m → N ≤ n → Close K P e (s m) (s n)
@@ -118,7 +118,7 @@ theorem eqv_trans {s t u : Nat → R} (h1 : Eqv K P s t) (h2 : Eqv K P t u) : Eq
   have := close_tri K P (h1N n (le_l hn)) (h2N n (le_r hn))
   rw [half_add K P F he] at this; exact this
 
-/-! ## 덧셈, 부호, 상수 -/
+/-! ## Addition, sign, constants -/
 
 def addS (s t : Nat → R) : Nat → R := fun n => K.add (s n) (t n)
 def negS (s : Nat → R) : Nat → R := fun n => K.neg (s n)
@@ -163,7 +163,7 @@ theorem eqv_add_neg (s : Nat → R) : Eqv K P (addS K s (negS K s)) (constS K.ze
 
 end LibCauchy
 
-/-- 시험: ℚ 에서. -/
+/-- Test: in ℚ. -/
 example : LibCauchy.Cauchy LibRat.ratR LibRat.ratPos (LibCauchy.constS LibRat.oneQ) :=
   LibCauchy.cauchy_const _ _ _
 

@@ -1,23 +1,23 @@
 /-
-  lib/Ring.lean — T46 공용 라이브러리, 주기 1: 뺄셈·음수·정수 상수·거듭제곱이 있는 가환환 정규화기.
+  lib/Ring.lean — T46 shared library, cycle 1: a commutative-ring normalizer with subtraction, negation, integer constants and powers.
 
-  totality2/work/tools/RingNorm.lean (반환 +, · 만) 에서 출발해 넓힌 것. 의존: DetChain (CRing) 하나뿐.
+  Extended from totality2/work/tools/RingNorm.lean (semiring, + and · only). Depends on DetChain (CRing) only.
 
-  식 `E` : 변수, 0, 1, 정수 상수, +, ·, 부호 바꾸기, 뺄셈, 자연수 거듭제곱.
-  정규형: 항 (부호, 단항식) 의 목록. 단항식은 변수 번호의 정렬된 목록 (반복 = 지수),
-  계수 k 는 같은 항 |k| 개. 정렬한 뒤 같은 단항식의 + 와 − 를 스택으로 지운다.
-      sound : nf a = nf b → eval K ρ a = eval K ρ b          (모든 가환환 K)
-  정수 계수 다항식으로 같은 두 식은 정규형이 같다 (정렬 + 상쇄의 결과가 유일). 검사는 `by decide` 또는 `rfl`.
+  Expressions `E`: variables, 0, 1, integer constants, +, ·, negation, subtraction, natural-number powers.
+  Normal form: a list of terms (sign, monomial). A monomial is a sorted list of variable indices (repetition = exponent),
+  a coefficient k is |k| copies of the same term. After sorting, + and − of the same monomial cancel on a stack.
+      sound : nf a = nf b → eval K ρ a = eval K ρ b          (every commutative ring K)
+  Two expressions equal as integer polynomials have the same normal form (sorting + cancellation gives a unique result). Checked by `by decide` or `rfl`.
 
-  쓰는 법 (작업 트리의 work/lib/Ring.lean 으로 복사, lakefile roots 에 "lib.Ring", `import lib.Ring`):
+  Usage (copy to work/lib/Ring.lean of the working tree, "lib.Ring" in the lakefile roots, `import lib.Ring`):
     theorem t (x y : R) : K.mul (sub K x y) (K.add x y) = sub K (pw K x 2) (pw K y 2) :=
       LibRing.sound K (LibRing.asg K [x, y])
         (.mul (.sub (.var 0) (.var 1)) (.add (.var 0) (.var 1))) (.sub (.pow (.var 0) 2) (.pow (.var 1) 2)) rfl
-  (양변을 E 로 적어 주면 `eval` 이 정의상 원래 식으로 펼쳐지므로 그대로 맞는다.)
-  상수 c 는 `.const c` (c : Int) 로, 해석은 castZ K c = 1+1+…(+부호).
-  거듭제곱은 `pw K a n` (a^n, pw a 0 = 1, pw a (n+1) = pw a n · a).
+  (When both sides are written as E, `eval` unfolds definitionally to the original expression, so it matches as it is.)
+  A constant c is `.const c` (c : Int), interpreted as castZ K c = 1+1+… (with sign).
+  Powers are `pw K a n` (a^n, pw a 0 = 1, pw a (n+1) = pw a n · a).
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W3.DetChain
 
@@ -27,27 +27,27 @@ open DetChain
 section Defs
 variable {R : Type} (K : CRing R)
 
-/-- 뺄셈 a − b. -/
+/-- Subtraction a − b. -/
 def sub (a b : R) : R := K.add a (K.neg b)
 
-/-- 거듭제곱 a^n (Nat.pow, Int.pow 와 같은 모양: a^(n+1) = a^n · a, 그래서 `x ^ 3` 과 정의상 같다). -/
+/-- Power a^n (the same shape as Nat.pow, Int.pow: a^(n+1) = a^n · a, so definitionally equal to `x ^ 3`). -/
 def pw (a : R) : Nat → R
   | 0 => K.one
   | n + 1 => K.mul (pw a n) a
 
-/-- 자연수 n 의 상. -/
+/-- The image of a natural number n. -/
 def castN : Nat → R
   | 0 => K.zero
   | n + 1 => K.add K.one (castN n)
 
-/-- 정수 n 의 상. -/
+/-- The image of an integer n. -/
 def castZ : Int → R
   | .ofNat n => castN K n
   | .negSucc n => K.neg (castN K (n + 1))
 
 end Defs
 
-/-- 환 식. -/
+/-- Ring expressions. -/
 inductive E where
   | var : Nat → E
   | zero : E
@@ -75,9 +75,9 @@ def eval (ρ : Nat → R) : E → R
 
 end Eval
 
-/-! ## 정규형 -/
+/-! ## Normal form -/
 
-/-- 항: (음수인가, 단항식). -/
+/-- A term: (is it negative, monomial). -/
 abbrev T := Bool × List Nat
 abbrev P := List T
 
@@ -94,7 +94,7 @@ def leL : List Nat → List Nat → Bool
   | _ :: _, [] => false
   | x :: l, y :: m => Nat.blt x y || (Nat.beq x y && leL l m)
 
-/-- 단항식 순서 우선, 같으면 부호 (false < true). -/
+/-- Monomial order first, then sign (false < true). -/
 def leT (x y : T) : Bool :=
   (leL x.2 y.2 && !(leL y.2 x.2)) || (leL x.2 y.2 && (!x.1 || y.1))
 
@@ -107,7 +107,7 @@ def sortP : P → P
   | x :: l => insT x (sortP l)
 
 
-/-! ### 병합 정렬 (주기 44: 삽입 정렬 O(n²) 대신; 연료로 구조 재귀) -/
+/-! ### Merge sort (cycle 44: instead of insertion sort O(n²); structural recursion with fuel) -/
 
 def splitP : P → P × P
   | [] => ([], [])
@@ -140,7 +140,7 @@ def eqL : List Nat → List Nat → Bool
   | _ :: _, [] => false
   | x :: l, y :: m => Nat.beq x y && eqL l m
 
-/-- 스택 상쇄: 쌓인 맨 위가 같은 단항식의 반대 부호면 둘 다 지운다. -/
+/-- Stack cancellation: if the top of the stack is the same monomial with the opposite sign, both are removed. -/
 def push (x : T) : P → P
   | [] => [x]
   | y :: l => cond (eqL x.2 y.2 && (x.1 != y.1)) l (x :: y :: l)
@@ -180,10 +180,10 @@ def nf0 : E → P
   | .sub a b => nf0 a ++ negP (nf0 b)
   | .pow a n => powP (nf0 a) n
 
-/-- 정규형 (정렬 → 상쇄; 상쇄는 역순 목록을 내므로 한 번 더 정렬). -/
+/-- Normal form (sort → cancel; cancellation returns the list reversed, so sort once more). -/
 def nf (e : E) : P := msort (cancel [] (msort (nf0 e)))
 
-/-! ## 기본 환 보조정리 -/
+/-! ## Basic ring lemmas -/
 
 section Lemmas
 variable {R : Type} (K : CRing R)
@@ -210,7 +210,7 @@ theorem mul_neg' (a b : R) : K.mul a (K.neg b) = K.neg (K.mul a b) := by
 theorem neg_mul_neg' (a b : R) : K.mul (K.neg a) (K.neg b) = K.mul a b := by
   rw [neg_mul_left, mul_neg', neg_neg']
 
-/-- 부호를 적용: s = true 면 neg. -/
+/-- Apply the sign: neg when s = true. -/
 def sgn (s : Bool) (a : R) : R := cond s (K.neg a) a
 
 theorem sgn_mul (s t : Bool) (a b : R) : K.mul (sgn K s a) (sgn K t b) = sgn K (s != t) (K.mul a b) := by
@@ -234,7 +234,7 @@ theorem sgn_cancel (s t : Bool) (a : R) (h : (s != t) = true) : K.add (sgn K s a
 
 end Lemmas
 
-/-! ## 건전성 -/
+/-! ## Soundness -/
 
 section Sound
 variable {R : Type} (K : CRing R)
@@ -442,15 +442,15 @@ theorem eval_nf (ρ : Nat → R) (e : E) : eval K ρ e = evalP K ρ (nf e) := by
   rw [evalP_msort, evalP_cancel, evalP_msort, ← eval_nf0]
   exact (K.zero_add _).symm
 
-/-- **건전성.** 정규형이 같으면 모든 가환환에서 값이 같다. -/
+/-- **Soundness.** Equal normal forms give equal values in every commutative ring. -/
 theorem sound (ρ : Nat → R) (a b : E) (h : nf a = nf b) : eval K ρ a = eval K ρ b := by
   rw [eval_nf, eval_nf, h]
 
-/-- 영 판정: 정규형이 빈 목록이면 값은 0. -/
+/-- Zero test: if the normal form is the empty list, the value is 0. -/
 theorem sound_zero (ρ : Nat → R) (a : E) (h : nf a = []) : eval K ρ a = K.zero := by
   rw [eval_nf, h]; rfl
 
-/-- 변수 목록으로 할당 만들기: ρ i = l[i] (없으면 0). -/
+/-- An assignment from a list of variables: ρ i = l[i] (0 if missing). -/
 def asg : List R → Nat → R
   | [], _ => K.zero
   | a :: _, 0 => a
@@ -458,7 +458,7 @@ def asg : List R → Nat → R
 
 end Sound
 
-/-! ## 시험 -/
+/-! ## Tests -/
 
 section Tests
 variable {R : Type} (K : CRing R)
@@ -477,7 +477,7 @@ theorem ex2 (x y : R) :
     (.add (.add (.add (.pow (.var 0) 3) (.mul (.const 3) (.mul (.pow (.var 0) 2) (.var 1))))
       (.mul (.const 3) (.mul (.var 0) (.pow (.var 1) 2)))) (.pow (.var 1) 3)) rfl
 
-/-- 브라마굽타–피보나치: (a²+b²)(c²+d²) = (ac − bd)² + (ad + bc)². -/
+/-- Brahmagupta–Fibonacci: (a²+b²)(c²+d²) = (ac − bd)² + (ad + bc)². -/
 theorem ex3 (a b c d : R) :
     K.mul (K.add (pw K a 2) (pw K b 2)) (K.add (pw K c 2) (pw K d 2))
       = K.add (pw K (sub K (K.mul a c) (K.mul b d)) 2) (pw K (K.add (K.mul a d) (K.mul b c)) 2) :=
@@ -486,7 +486,7 @@ theorem ex3 (a b c d : R) :
     (.add (.pow (.sub (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 3))) 2)
       (.pow (.add (.mul (.var 0) (.var 3)) (.mul (.var 1) (.var 2))) 2)) rfl
 
-/-- 상수 상쇄: 2x − 5x + 3x = 0. -/
+/-- Constant cancellation: 2x − 5x + 3x = 0. -/
 theorem ex4 (x : R) :
     K.add (sub K (K.mul (castZ K 2) x) (K.mul (castZ K 5) x)) (K.mul (castZ K 3) x) = K.zero :=
   sound_zero K (asg K [x])

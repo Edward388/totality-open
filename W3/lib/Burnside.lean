@@ -1,14 +1,14 @@
 /-
-  lib/Burnside.lean — T46 공용 라이브러리, 주기 25: 번사이드 보조정리.
+  lib/Burnside.lean — T46 shared library, cycle 25: Burnside's lemma.
 
-  궤도들을 목록 orbs = [O₁, …, O_t] 로 주고 X 를 그 이어붙임 join orbs 로 나열한다. 각 Oᵢ 는 IsOrbit:
-    비어 있지 않음, 원소마다 "g x 가 Oᵢ 에 정확히 한 번" (Σ_{y∈O}[g x = y] = 1), 그리고 이행성 (∀ x y ∈ O, ∃ g, y = g x).
+  The orbits are given as a list orbs = [O₁, …, O_t] and X is listed as their concatenation join orbs. Each Oᵢ is IsOrbit:
+    nonempty, for every element "g x lies in Oᵢ exactly once" (Σ_{y∈O}[g x = y] = 1), and transitive (∀ x y ∈ O, ∃ g, y = g x).
     nat_cancel           a·n = b·n, n > 0 ⇒ a = b
     sum_stab_orbit       Σ_{x∈O} |Stab x| = |G|
-    burnside             Σ_{g∈G} |Fix g| = t · |G|        (궤도 수 × 군의 크기)
-  lib/GroupSum (이중 세기, 궤도–안정자) 위에.
+    burnside             Σ_{g∈G} |Fix g| = t · |G|        (number of orbits × order of the group)
+  On top of lib/GroupSum (double counting, orbit–stabilizer).
 
-  Lean 4 코어, 손증명, 공리 없음.
+  Lean 4 core, hand proofs, no axioms.
 -/
 import W3.lib.GroupSum
 import W3.lib.IntRing
@@ -55,7 +55,7 @@ theorem len_pos {B : Type} : ∀ {l : List B}, l ≠ [] → 0 < l.length
   | [], h => absurd rfl h
   | _ :: _, _ => Nat.succ_le_succ (Nat.zero_le _)
 
-/-- 한 궤도 위의 안정자 크기의 합은 |G|. -/
+/-- The sum of the stabilizer sizes over one orbit is |G|. -/
 theorem sum_stab_orbit (els : List G) (hG : ∀ z, OneHot els z) (O : List X) (hO : IsOrbit K A O) :
     S (stabN K A els) O = els.length := by
   have hpos := len_pos hO.1
@@ -70,7 +70,7 @@ theorem sum_stab_orbit (els : List G) (hG : ∀ z, OneHot els z) (O : List X) (h
     S_const]
   lib_nat
 
-/-- **번사이드.** Σ_g |Fix g| = (궤도 수) · |G|. -/
+/-- **Burnside.** Σ_g |Fix g| = (number of orbits) · |G|. -/
 theorem burnside (els : List G) (hG : ∀ z, OneHot els z) (orbs : List (List X))
     (h : ∀ O, O ∈ orbs → IsOrbit K A O) :
     S (fixN K A (join orbs)) els = orbs.length * els.length := by
