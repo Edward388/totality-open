@@ -1,5 +1,8 @@
 name: check
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -9,7 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
+      - name: push to main, no pull request to classify; check Open/ and build
+        if: github.event_name == 'push'
+        run: echo "DIR=Open" >> "$GITHUB_ENV"
       - name: kind of pull request (proof in Contrib/, or correction of Open/)
+        if: github.event_name == 'pull_request'
         run: |
           git diff --name-only origin/${{ github.base_ref }}...HEAD > changed.txt
           if ! grep -Ev '^Contrib/' changed.txt; then echo "DIR=Contrib" >> "$GITHUB_ENV"
