@@ -86,7 +86,7 @@ new one.
 ## 7. Next: a contribution in `Contrib/`
 
 Real contributions go in your own folder and may be partial: one lemma toward an entry of
-[OPEN.md](OPEN.md) or a step of a map in [maps/](maps/) is merged as well, and everyone can build on it.
+[OPEN.md](OPEN.md) or a step of a map in [maps/](maps/) (where to see what is open) is merged as well, and everyone can build on it.
 First say in one line which statement or step you take, in
 [Working on](https://github.com/Edward388/totality-open/discussions/categories/working-on) (so that work
 does not overlap); questions go to [Q&A](https://github.com/Edward388/totality-open/discussions/categories/q-a).

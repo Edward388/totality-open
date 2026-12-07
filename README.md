@@ -2,7 +2,7 @@
 
 New here? [GETTING_STARTED.md](GETTING_STARTED.md) walks through a first pull request on a practice file in a few minutes.
 
-**Contributions so far: [yoonsulee.org/contributions.html](https://yoonsulee.org/contributions.html)** ([CONTRIBUTIONS.md](CONTRIBUTIONS.md), [Contributions.pdf](https://github.com/Edward388/totality-open/releases/download/contributions/Contributions.pdf)) · Discussions: [Q&A](https://github.com/Edward388/totality-open/discussions/categories/q-a), [Working on](https://github.com/Edward388/totality-open/discussions/categories/working-on), [Ideas](https://github.com/Edward388/totality-open/discussions/categories/ideas)
+**Contributions so far: [yoonsulee.org/contributions.html](https://yoonsulee.org/contributions.html)** ([CONTRIBUTIONS.md](CONTRIBUTIONS.md), [Contributions.pdf](https://github.com/Edward388/totality-open/releases/download/contributions/Contributions.pdf)) · Where it is open: [maps/](maps/) · Discussions: [Q&A](https://github.com/Edward388/totality-open/discussions/categories/q-a), [Working on](https://github.com/Edward388/totality-open/discussions/categories/working-on), [Ideas](https://github.com/Edward388/totality-open/discussions/categories/ideas)
 
 Contributions are built up step by step, in parallel to the main chain: each contributor has a folder `Contrib/<GitHub name>/`, a single lemma toward an open statement is merged as well, and merged results can be imported by everyone. Merged contributions do not enter the main chain automatically; the author may bring one in, under the contributor's name.
 
@@ -23,5 +23,5 @@ Rules. Contributions come only as pull requests. Discussions: [Q&A](https://gith
 - License: Apache License 2.0 ([LICENSE](LICENSE)); sources: [NOTICE](NOTICE); rights of contributors: [CONTRIBUTING.md](CONTRIBUTING.md#rights), [PRIZE.md](PRIZE.md)
 - Main text: https://yoonsulee.org
 - Contributions: [CONTRIBUTIONS.md](CONTRIBUTIONS.md), [Contributions.pdf](https://github.com/Edward388/totality-open/releases/download/contributions/Contributions.pdf), https://yoonsulee.org/contributions.html
-- Maps (open steps of each part, read-only): [maps/](maps/)
+- Where it is open: [maps/](maps/) (open steps of each part, read-only, updated from the main chain)
 - Layout: `Open/` statements, `Contrib/<GitHub name>/` contributions (one folder per contributor), `maps/` open steps, `found/`, `lib/`, `FTAChain.lean` (and `W1/`, `W2/`, `W3/` for the statements of the other parts of the chain) read-only copies of the main chain (Lean 4 core, no Mathlib).

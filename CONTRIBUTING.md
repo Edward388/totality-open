@@ -42,7 +42,7 @@ A theorem named `<Id>_proof`, for an entry of `OPEN.md` with a statement file, m
 
 ## Maps
 
-`maps/` holds, read-only, the open steps of the maps of the parts of the work (P versus NP, Langlands, standard conjectures, Yang–Mills, ...), kept up to date from the main chain. They show which lemmas are missing; they are not statements, and work in `Contrib/` does not change them. The steps are not split into statement files: name the step in your `Target:` line.
+[`maps/`](maps/) is where to see what is open: it holds, read-only, the open steps of the maps of the parts of the work (P versus NP, Langlands, standard conjectures, Yang–Mills, ...), kept up to date from the main chain. They show which lemmas are missing; they are not statements, and work in `Contrib/` does not change them. The steps are not split into statement files: name the step in your `Target:` line.
 
 ## Corrections of statements
 
