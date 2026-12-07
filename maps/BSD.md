@@ -1,14 +1,23 @@
-<!-- Read-only copy of the open steps of the map BSD_MAP.md of the main chain, kept up to date by its publishing script. Do not edit: pull requests that change maps/ are closed. Work toward a step goes in Contrib/<your GitHub name>/ with a line `Target: maps/BSD.md, <step>`. -->
+<!-- Read-only: the section 'Open steps (English, exported to the annex)' of the map BSD_MAP.md of the main chain, updated automatically. Pull requests that change maps/ are closed. Work toward a step goes in Contrib/<your GitHub name>/ with a line `Target: maps/BSD.md, <step>`. -->
 
 # Birch–Swinnerton-Dyer: open steps
 
-Source: BSD_MAP.md of the main chain (open-steps section, partly not yet in English), updated automatically.
+Objects of the chain: the congruent number curves E_n : y^2 = x^3 - n^2 x with Tunnell's counts (`bsd/Tunnell`) and
+the fixed statements `stmt/T39` (T39a: a point with y ≠ 0 forces A = 2B; T39b: the converse) and `stmt/T39FullR`
+(T39fullR and T39fullOrdR, the full conjecture for every E/Q on the concrete definitions of `stmt/bsdf/`; replaces
+`stmt/T39Full`). Proved along the way (no axioms): rank 3 for n = 42486 at point level (`bsd/Rank3Lower`,
+`bsd/Rank3Final`), certified rank-2 lower bounds for thousands of n (`bsd/Rank2Heeg*`, `bsd/Rank2Big*`), no point
+with y ≠ 0 on E_1 (`bsd/Sel1`, `bsd/Sel1Cop`, `bsd/BoxN`, `bsd/NoPoint3`), a minimal model for y^2 = x^3 - x
+(`bsd/MinE1`).
 
-## Smallest missing lemma per branch (stated in work/open/OPEN_LEMMAS_BSD.lean)
-
-- P3': Hasse for every p (Lean side; the mathematics is classical).
-- R1: the p-part of G2 at the remaining primes for rank ≤ 1.
-- R2: analytic rank r ≥ 2 ⇒ rank ≥ r, and Ш finite.
-
-- 2026-11-30: n = 42486 의 계수 = 3 (점 수준, 공리 0): 하한 bsd/Rank3Lower.rank_eq3 (세 정수점의 류 + 64 경우 Bool 검사), 상한 bsd/Rank3Final.rank_le3 (2-강하 류의 덧셈성 PtCls2 + V/δ(E[2]) 위수 8 의 종속 VLin + 내림 Kernel2). Ш[2] (Selmer 5) 를 4-강하 없이 피함.
-- 2026-12-04: rank ≥ 2 second generators via 2-isogenous curves (G854c): ellrank on E′: Y² = X³ + 4n²X (route i) and on F_s: Y² = X³ − 6snX² + n²X (route j), images by the dual isogeny — generators there have about half the canonical height, so a one-point search on E_n becomes a two-point search. 383 + 7 (i) and 244 + 5 (j) curves, Lean Rank2Heeg39–55, Rank2Big1–2 (certified non-squares beyond 2^256). The remaining 492 n: route (k) at effort 4.
+| Step | What it shows | Where it is blocked | Material needed | Modules |
+|------|---------------|---------------------|-----------------|---------|
+| T39fullR | for every E/Q with nonzero discriminant: a minimal model exists, L(E, s) is entire, ord_{s=1} L = rank, Sha is finite and the leading coefficient equals Omega · Reg · #Sha · prod c_p / #tors^2 (`Open.BSD.T39fullR`, rank part `T39fullOrdR`) | the chain has no modularity, so no analytic continuation of L(E, s) to s = 1 | modularity of E/Q (or another continuation), Gross–Zagier and Kolyvagin type bounds, the p-parts of the formula | `stmt/T39FullR`, `stmt/bsdf/` |
+| T39 | for every squarefree n ≥ 1: n is congruent exactly when A = 2B (`Open.BSD.T39`) | T39a needs the rank part of the conjecture for E_n; T39b needs points from the analytic side | the rank part for E_n, or a descent argument that reaches every n | `stmt/T39`, `bsd/Tunnell` |
+| G906a4-3d2f-5c | E_2 has no rational point with y ≠ 0 (case n = 2 of T39, both directions) | Selmer step drafts under check: coprime factors and sign cases (`Sel2Cop`), the three cases caseA2, caseB1, caseB2 (`Sel2`), then the finite box (allU 2 40 1619) which is heavy | the case analysis mod 8 and a split box check | `bsd/Sel2Mod8`, `bsd/Sel2Cop`, `bsd/Sel2` (drafts), `bsd/BoxN`, `bsd/NoPoint3` |
+| T39-n1 | connect `bsd/Sel1` (no point on E_1 with y ≠ 0) to the n = 1 cell of `stmt/T39` | not yet written | Tunnell's counts at n = 1 by rfl and the link lemma | `bsd/Sel1`, `stmt/T39` |
+| T39F-E1 | the curve itself is a torsor that is locally trivial, so the Sha count in T39fullR is not forced to 0 | waits on T39F-E3 | T39F-E3 | `stmt/bsdf/Sha` |
+| T39F-E3 | a number field exists in the sense of the chain: t^2 - 2 is an irreducible monic polynomial (NF) | not yet written | a hand proof of irreducibility over Q (no rational root of t^2 - 2) | `stmt/bsdf/Sha` |
+| T39F-E4 | every E/Q with nonzero discriminant is isomorphic over Z to a minimal model | only y^2 = x^3 - x is done | a reduction of the discriminant valuation at each prime (Tate's algorithm in the chain) | `bsd/MinE1`, `stmt/bsdf/Curve` |
+| G854c | a second independent point for the remaining 474 n of root number +1 where only one generator is known | searches on the 2-isogenous curves at effort 4 find no second point | a 4-cover search (two quadrics from a 2-cover quartic) with point search on Kamiak; points then checked in Lean | `bsd/Rank2Heeg*`, `bsd/Rank2Big*` |
+| R1-gap, R2-gap, P3' | the formula at every p for rank at most 1 (R1); analytic rank r ≥ 2 implies rank ≥ r and Sha finite (R2); the Hasse bound for every p (P3') | R1 and R2 are open in general; P3' is classical but not yet in the chain | for P3': a hand proof of the Hasse bound over F_p | `open/OPEN_LEMMAS_BSD` |

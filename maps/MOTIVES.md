@@ -1,23 +1,19 @@
-<!-- Read-only copy of the open steps of the map MOTIVES_MAP.md of the main chain, kept up to date by its publishing script. Do not edit: pull requests that change maps/ are closed. Work toward a step goes in Contrib/<your GitHub name>/ with a line `Target: maps/MOTIVES.md, <step>`. -->
+<!-- Read-only: the section 'Open steps (English, exported to the annex)' of the map MOTIVES_MAP.md of the main chain, updated automatically. Pull requests that change maps/ are closed. Work toward a step goes in Contrib/<your GitHub name>/ with a line `Target: maps/MOTIVES.md, <step>`. -->
 
 # Motives ladder: open steps
 
-Source: MOTIVES_MAP.md of the main chain (open-steps block), updated automatically.
+Material proved in the chain (`work/lang/Mot*`, no axioms): elimination in one and several variables and over P^1
+(`Mot53`–`Mot84`), the weak and the full Hilbert Nullstellensatz (`Mot105`, `Mot106`), Weil cohomology data with
+Poincaré and cycle-class axioms and hom ⇒ num in characteristic 0 (`Mot107`), smoothness by the Jacobian criterion and
+codimension (`Mot108`, `Mot111`), the Künneth axiom in dimensions (`Mot109`), the Lefschetz operator and hard
+Lefschetz consequences for Betti numbers (`Mot110`). The statements SC and MOT are written by another part of the
+work (`Open/StandardConj.lean`, `Open/Motives.lean`, in progress); this map supplies material.
 
-## Motives ladder: open steps (copied read-only to the open repository as maps/MOTIVES.md)
-
-Material proved in the chain (`work/lang/Mot*`, no axioms): one- and several-variable elimination and the projective
-elimination over P^1 (`Mot53`–`Mot84`), the weak and the full Hilbert Nullstellensatz (`Mot105`, `Mot106`), Weil
-cohomology data with Poincaré and cycle-class axioms and hom ⇒ num in characteristic 0 (`Mot107`), smoothness by the
-Jacobian criterion and codimension (`Mot108`, `Mot111`), the Künneth axiom in dimensions (`Mot109`), the Lefschetz
-operator and hard Lefschetz consequences for Betti numbers (`Mot110`). The statements SC and MOT themselves are
-written by another part of the work (`Open/StandardConj.lean`, `Open/Motives.lean`, in progress).
-
-| Step | Statement | Status | Next lemma |
-|------|-----------|--------|------------|
-| SC-B | Lefschetz type: the inverse Λ of the Lefschetz operator is algebraic | open | the Lefschetz operator on a concrete Weil cohomology (Fermat hypersurfaces first) |
-| SC-C | Künneth type: the Künneth projectors are algebraic | open | Künneth components as correspondences on X × X |
-| SC-D | homological equivalence = numerical equivalence | open (hom ⇒ num proved, `Mot107`) | numerical ⇒ homological for middle-dimensional cycles of Fermat hypersurfaces |
-| SC-I | Hodge type: the intersection form on primitive algebraic classes is definite | open | the Hodge index on a surface |
-| MOT | the category of pure numerical motives is semisimple abelian with a Betti realization | open | correspondences with composition (intersection product on X × Y × Z) |
-| Nullstellensatz' | I(V(J)) = √J and the correspondence between algebraic sets and radical ideals | open (postponed) | from `Mot106.hilbert_null` |
+| Step | What it shows | Where it is blocked | Material needed | Modules |
+|------|---------------|---------------------|-----------------|---------|
+| SC-B | Lefschetz type: the inverse Λ of the Lefschetz operator is algebraic | no concrete Weil cohomology with its Lefschetz operator yet | the Lefschetz operator on Fermat hypersurfaces | `lang/Mot107`, `lang/Mot110` |
+| SC-C | Künneth type: the Künneth projectors are algebraic | correspondences on X × X are not built | product varieties, Künneth components as correspondences | `lang/Mot109` |
+| SC-D | homological = numerical equivalence | only hom ⇒ num is proved | num ⇒ hom for middle-dimensional cycles of Fermat hypersurfaces | `lang/Mot107` |
+| SC-I | Hodge type: the intersection form on primitive algebraic classes is definite | no Hodge structure on the concrete cohomology yet | the Hodge index theorem for surfaces | `lang/Mot110` |
+| MOT | pure numerical motives form a semisimple abelian category with a Betti realization | composition of correspondences is not built | intersection product on X × Y × Z, Karoubi completion | `lang/Mot107`–`Mot111` |
+| NS' | I(V(J)) = √J, algebraic sets ↔ radical ideals | postponed (not needed by SC now) | radical membership from the Nullstellensatz | `lang/Mot106` |

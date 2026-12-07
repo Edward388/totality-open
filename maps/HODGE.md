@@ -1,14 +1,25 @@
-<!-- Read-only copy of the open steps of the map HODGE_MAP.md of the main chain, kept up to date by its publishing script. Do not edit: pull requests that change maps/ are closed. Work toward a step goes in Contrib/<your GitHub name>/ with a line `Target: maps/HODGE.md, <step>`. -->
+<!-- Read-only: the section 'Open steps (English, exported to the annex)' of the map HODGE_MAP.md of the main chain, updated automatically. Pull requests that change maps/ are closed. Work toward a step goes in Contrib/<your GitHub name>/ with a line `Target: maps/HODGE.md, <step>`. -->
 
 # Hodge: open steps
 
-Source: HODGE_MAP.md of the main chain (open-steps section), updated automatically.
+Objects of the chain: Fermat varieties through Hodge characters and the algebraicity predicate `hodge/AlgStd` (pairs,
+Hasse–Davenport standard cycles, the Aoki element xi_12; closed under sums, permutations, cancellation, Galois twist
+and lifting), and the fixed statements `stmt/Hodge` (G758, G510b, G479c), `stmt/HodgeQ` (G479cQ) and
+`stmt/HodgeConjR2` (HodgeConjR2, the general conjecture on smooth projective varieties with C^1 triangulations
+and integrals of closed basic forms; replaces `stmt/HodgeConjR`). Proved along the way (no axioms): G758 and G510b
+(`hodge/G758Proof`), G479cQ, the lattice of balanced characters of length at most 6 for many m (`hodge/AlgLat*`),
+per-prime nonvanishing certificates of B_{1,chi} for p < 10000 (`hodge/B1ModL*`), the empty-variety case of
+the triangulation step (`hodge/TriangNil`).
 
-## Smallest missing lemma per branch (stated in work/open/OPEN_LEMMAS_HODGE.lean)
-
-- R1 (Fermat): for every m and every even n, every Hodge character is in the span of the
-  characters of explicit cycles (lines, Aoki–Shioda standard cycles, products) — the EXC
-  characters of NUMERIC_HODGE.txt are where new cycles are needed.
-- R2: absolute Hodge for all X; the variational Hodge conjecture.
-- R4: for E^n the computation is complete in the range done; the next case of interest is an
-  abelian sixfold of Weil type with discriminant ≠ −1.
+| Step | What it shows | Where it is blocked | Material needed | Modules |
+|------|---------------|---------------------|-----------------|---------|
+| HodgeConjR2 | for every smooth projective X: not-not a C^1 triangulation exists, and every rational Hodge cycle has the same periods as a rational combination of algebraic cycles (`Open.Hodge.HodgeConjR2`) | the general conjecture; the existence parts HC-T1 and HC-T3 come first | HC-T1, HC-T2, HC-T3, HC-R2a, then the conjecture itself | `stmt/HodgeConjR2`, `stmt/hodgef/` |
+| HC-T1 | not-not existence of a C^1 triangulation of every smooth projective X (TriangNN; the plain existence implies WLPO) | point case: the draft for P^0 with a point still pulls propext | a propext-free proof of the P^0 case, then P^1, P^N and smooth subvarieties (local graphs and subdivision) | `hodge/TriangNil`, `hodge/TriangPt0` (draft), `stmt/hodgef/Triang` |
+| HC-T1o | TriangulationExists implies WLPO over the chain's complex numbers (why the not-not form is used) | not yet written | the P^0 example {c = 0} with c a Cauchy sequence | `stmt/hodgef/Triang` |
+| HC-T2 | independence of the triangulation: Hodge cycles and same-class conditions transfer between two triangulations | not yet written | de Rham route (periods of closed basic forms) or a common subdivision | `stmt/hodgef/` |
+| HC-T3 | the integral of a continuous basic 2m-form over a smooth simplex exists (Riemann sums are Cauchy) | not yet written | uniform continuity on the simplex and a refinement comparison of Riemann sums | `stmt/hodgef/` |
+| HC-R2a | a nonzero closed basic form exists (the Fubini–Study power omega^m), so the empty cycle list cannot prove the statement for free | not yet written | the Fubini–Study form as a BasicForm2 and its closedness | `stmt/hodgef/` |
+| G479c | every listed orbit representative for m = 140, 144 is in AlgStd (`Open.Hodge.G479c`) | 16 representatives for m = 144 lie in the class of [72] (only twice them is generated); one representative for m = 140 lies in no known class | one algebraic element in the class of [72] for m = 144, and a new generator for the class of m = 140 #3 | `stmt/Hodge`, `hodge/G479cCert140`, `hodge/G479cCert144` |
+| G758a | every balanced Hodge character of length at most 6 is in AlgStd, for every m | done for many m by lattice certificates; m = 30, 40, 42 are in Kamiak checks; no argument for all m | a reduction of the general m to finitely many shapes (weight method of `hodge/Xi44Bal6`) plus finite rfl checks | `hodge/AlgLat*`, `hodge/AlgStd`, `hodge/Xi12`, `hodge/Xi44Bal6` |
+| G529b-d2 | B_{1,chi} ≠ 0 for every odd character chi of every prime conductor p | certificates stop at a finite range of p | nonvanishing of L(1, chi) in the chain, or the Maillet determinant as ± relative class number times a power of p | `hodge/B1ModL*`, `hodge/MailletNeg` |
+| R1, R2, R4 | Fermat: every Hodge character is spanned by characters of explicit cycles (R1); absolute Hodge for all X and the variational conjecture (R2); an abelian sixfold of Weil type with discriminant ≠ -1 (R4) | open in general | new cycles at the exceptional characters; for R2 a new method | `open/OPEN_LEMMAS_HODGE` |
