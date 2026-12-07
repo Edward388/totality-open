@@ -19,6 +19,6 @@ Classical proofs, using only Lean's three standard axioms, qualify for the prize
 
 Rights. Contributors retain full authorship and copyright of their own proofs, and are free to publish or reuse them anywhere. Two conditions apply: (1) by submitting a pull request, the contributor licenses the submission under the Apache License 2.0 and permits the proof to be included in this work and distributed with it, with attribution; (2) when the proof is published or presented elsewhere, this work and the repository must be cited as the source of the statement and the surrounding chain.
 
-License: Apache License 2.0 (`LICENSE`); sources and attribution: `NOTICE`.
+License: Apache License 2.0 (`LICENSE`); sources and attribution: `NOTICE`; how to cite this work and the repository (condition 2): `CITATION.cff`.
 
 The category of pure motives (MOT) is an open entry in `OPEN.md`, not a prize statement: once SC is proved it follows inside the chain.
