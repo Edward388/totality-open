@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these statements or proofs, cite The Totality Theorem and this repository as the source of the statement and the surrounding chain."
-title: "totality-open: open entries of The Totality Theorem as Lean statements"
+title: "Totality-open: Open Problems in Lean"
 authors:
   - family-names: Lee
     given-names: Yoonsu
