@@ -26,14 +26,24 @@ def axiomsOf (env : Environment) (n : Name) : Array Name := Id.run do
       | some (.axiomInfo _) => out := out.push c
       | some (.inductInfo v) =>
         stack := stack ++ v.type.getUsedConstants ++ v.ctors.toArray
-      | some ci => stack := stack ++ ci.getUsedConstants
+      | some ci =>
+        let v : Array Name := match ci with
+          | .defnInfo d => d.value.getUsedConstants
+          | .thmInfo d => d.value.getUsedConstants
+          | .opaqueInfo d => d.value.getUsedConstants
+          | _ => #[]
+        stack := stack ++ ci.type.getUsedConstants ++ v
       | none => pure ()
   return out.qsort (fun a b => a.toString < b.toString)
 
-/-- Equation lemmas and other generated names are not listed. -/
-def generated (n : Name) : Bool :=
-  n.isInternalDetail || match n with
-    | .str _ s => s == "eq_def" || (s.startsWith "eq_" && (s.drop 3).all Char.isDigit)
+/-- Lemmas the system generates (equation lemmas, constructor injectivity, sizeOf, structure projections) are not
+listed: they are not the contributor's theorems (and injEq uses propext by construction). -/
+def generated (env : Environment) (n : Name) : Bool :=
+  n.isInternalDetail || env.isProjectionFn n || match n with
+    | .str p s =>
+      s == "eq_def" || (s.startsWith "eq_" && (s.drop 3).all Char.isDigit) ||
+      s == "inj" || s == "injEq" || s == "sizeOf_spec" ||
+      (s == "eq" && match p with | .str _ "brecOn" => true | _ => false)
     | _ => false
 
 def main (args : List String) : IO UInt32 := do
@@ -45,7 +55,7 @@ def main (args : List String) : IO UInt32 := do
       | IO.eprintln s!"no module {m}"; return 1
     let mut names : Array Name := #[]
     for (n, ci) in env.constants.map₁.toList do
-      if env.getModuleIdxFor? n == some idx && !generated n then
+      if env.getModuleIdxFor? n == some idx && !generated env n then
         if let .thmInfo _ := ci then names := names.push n
     for n in names.qsort (fun a b => a.toString < b.toString) do
       let ax := (axiomsOf env n).toList.map toString
