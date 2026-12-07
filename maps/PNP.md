@@ -8,7 +8,7 @@ way: Cook–Levin (`found/Pnp60`), search to decision (`found/Pnp86`), OWF ⇔ P
 (`found/Owf443`), one-way function ⇒ NP_RM ⊄ P_RM (`found/Owf447`), time hierarchies of the register machine
 (`found/Pnp260`, `Pnp268`), resolution, cutting-planes and bounded-depth Frege lower bounds (`found/Pnp101`,
 `Pnp131`, `Pnp175`), formula lower bounds up to Andreev's n^{2.5−o(1)} (`found/Pnp227`), the switching lemma
-(`found/Pnp374`).
+(`found/Pnp374`), parity is not in AC0 (`found/Pnp419`; exponent n^(1/(2d+2)), weaker than Hastad's).
 
 | Step | What it shows | Where it is blocked | Material needed | Modules |
 |------|---------------|---------------------|-----------------|---------|
@@ -16,5 +16,4 @@ way: Cook–Levin (`found/Pnp60`), search to decision (`found/Pnp86`), OWF ⇔ P
 | O7 | average-case hardness of time-bounded description with bounded advice (`Open.PNP.O7`); equivalent to one-way functions, implies O0 | worst-case Kt hardness is itself of the strength of NP ⊄ P; counting arguments relativize | a non-black-box worst-case to average-case reduction on the register machine | `found/Owf343`, `found/Owf443`, `found/Owf447` |
 | O1 | an NP language without polynomial-size formulas | the chain's shrinkage exponent is 1.5; exponent 2 (Håstad) is not proved here | shrinkage exponent 2, then a composition (KRW) step | `found/Pnp211`–`Pnp227` |
 | O6 | a superpolynomial Frege lower bound for some unsatisfiable family | the pigeonhole family has polynomial Frege refutations, so a new family is needed | a candidate family and a lower-bound technique for unbounded depth | `found/Pnp132`, `found/Pnp168`, `found/Pnp173`, `found/Pnp175` |
-| AC0 | parity is not in AC0 | circuits: depth d + 1, fan-in m with (m+1)^(d+1) <= 2^(r+1) do not compute parity of any n >= N, N <= (16(r+1)+2)^(2d+2)(q+r+1) (`found/Pnp418.circuit_parity`) | only the asymptotic restatement (size >= 2^(n^(1/(2d+2))/c)) as one theorem; the exponent is weaker than Hastad's n^(1/(d-1)) | `found/Pnp360`–`Pnp418` |
 | W | the algorithmic method: a fast satisfiability algorithm for a circuit class gives a lower bound against it (auxiliary: it relativizes) | the conditional framework on the register machine is not yet written | satisfiability algorithms beating 2^n (k-SAT branching is proved), the time hierarchies | `found/Pnp237`–`Pnp268`, `found/Pnp327`–`Pnp334` |
