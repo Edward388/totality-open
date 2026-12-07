@@ -18,5 +18,5 @@ Rules. Contributions come only as pull requests; there is no discussion space. A
 - Rules and checks: [CONTRIBUTING.md](CONTRIBUTING.md)
 - License: Apache License 2.0 ([LICENSE](LICENSE)); sources: [NOTICE](NOTICE); rights of contributors: [CONTRIBUTING.md](CONTRIBUTING.md#rights), [PRIZE.md](PRIZE.md)
 - Main text: https://yoonsulee.org
-- Citation: Yoonsu Lee, *The Totality Theorem*, https://yoonsulee.org, doi:[10.5281/zenodo.18439957](https://doi.org/10.5281/zenodo.18439957), together with this repository; machine-readable in [CITATION.cff](CITATION.cff).
+- Citation: Yoonsu Lee, *The Totality Theorem: Resolution of the Closed Universe Paradox through Observer-Universe Equivalence*, https://yoonsulee.org, doi:[10.5281/zenodo.18439957](https://doi.org/10.5281/zenodo.18439957), together with this repository; machine-readable in [CITATION.cff](CITATION.cff).
 - Layout: `Open/` statements, `Contrib/` contributions, `found/`, `lib/`, `FTAChain.lean` (and `W1/`, `W2/`, `W3/` for the statements of the other parts of the chain) read-only copies of the main chain (Lean 4 core, no Mathlib).
