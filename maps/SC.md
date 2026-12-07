@@ -15,7 +15,7 @@ nondegenerate (`lang/SCDef`).
 
 | Step | Statement | Status | Blocked on | Material needed | Modules |
 |------|-----------|--------|------------|-----------------|---------|
-| ST-1 | the product variety X × X, its algebraic cycles and integrals | open | — (hodgef now in lib_shared) | bihomogeneous equations on a product of projective spaces | `stmt/hodgef/*` |
+| ST-1 | the product variety X × X, its algebraic cycles and integrals | open | — (hodgef copied to work/stmt and checked) | bihomogeneous equations on a product of projective spaces | `stmt/hodgef/*` |
 | ST-2 | pullbacks p_1*, p_2* and wedge products on X × X; powers of the hyperplane form | open | ST-1 | — | — |
 | ST-3 | the Poincaré-dual form η_Z (existence predicate) and intersection numbers Z·W | open | ST-2 | — | — |
 | ST-4 | B, C, D, I and the combined statement as Props; checklist; statement file in work/stmt | open | ST-3 | rational coefficients of cycles; a rational hyperplane class | — |
