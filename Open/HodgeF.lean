@@ -1,46 +1,35 @@
 /-
-  stmt/HodgeConjR.lean — the Hodge conjecture (HodgeConjR) as a fixed open statement, for every smooth projective
-  complex variety; replaces stmt/HodgeConj.lean (HodgeConj).
-  Why it replaces it: HodgeConj quantified "∀ T, IsTriang N eqs T → …" and compared classes by
-  "∀ v, ChainInt T γ ω v → …". Neither the existence of a triangulation nor the existence of the simplex integrals
-  (limits of Riemann sums) is proved in the chain, so HodgeConj could hold vacuously (with Zs = [] when no integral
-  exists). HodgeConjR asks for both existences:
-    (existence)  X has a C¹ triangulation T (IsTriang, stmt/hodgef/Triang);
-    (Hodge)      for every triangulation T of X, every 0 ≤ m ≤ n and every rational Hodge cycle γ of degree 2m on T
-                 (stmt/hodgef/Hdg2), there are algebraic subvarieties Zᵢ ⊂ X of dimension m with rational
-                 coefficients qᵢ (stmt/hodgef/Alg) such that for every closed basic 2m-form ω the integral of ω over γ
-                 EXISTS, the integrals over the Zᵢ EXIST, and ∫_γ ω = Σ qᵢ ∫_{Zᵢ} ω.
-  With Zs = [] the conclusion says that every closed 2m-form has integral 0 over γ, which is false for a
-  nonzero class; so the statement is not met by an empty list.
-  Definitions only; HodgeConjR is left open. Lean 4 core plus stmt/HodgeConj (its layers stmt/hodgef/).
+  stmt/HodgeConjR2.lean — the Hodge conjecture (HodgeConjR2) as a fixed open statement, for every smooth projective
+  complex variety; replaces stmt/HodgeConjR.lean (HodgeConjR).
+  Why it replaces it: HodgeConjR asked for "∃ T, IsTriang N eqs T" for every X. The coefficients of the equations are
+  complex numbers given as Cauchy sequences, and a triangulation decides whether X(ℂ) is empty (T has no simplex
+  exactly when X(ℂ) is empty, hodge/TriangNil.nil_empty). For X = {c = 0} ⊂ ℙ⁰ this decides lim c = 0, so
+  HodgeConjR implies the weak limited principle of omniscience and has no proof without axioms, whatever the truth of
+  the Hodge conjecture. HodgeConjR2 asks for the existence in double-negation form (¬¬∃ T), which is what rules out
+  the vacuous reading (no triangulation at all), and keeps the Hodge part of HodgeConjR unchanged:
+    (existence)  it is not the case that X has no C¹ triangulation (IsTriang, stmt/hodgef/Triang);
+    (Hodge)      for every triangulation T of X, every 0 ≤ m ≤ n and every rational Hodge cycle γ of degree 2m on T,
+                 there are algebraic subvarieties Zᵢ ⊂ X of dimension m with rational coefficients qᵢ such that the
+                 integrals of every closed basic 2m-form over γ and over the Zᵢ exist and ∫_γ ω = Σ qᵢ ∫_{Zᵢ} ω
+                 (SameClassR, stmt/HodgeConjR).
+  Definitions only; HodgeConjR2 is left open. Lean 4 core plus stmt/HodgeConjR (its layers stmt/hodgef/).
   Area: Hodge
   Main text: https://yoonsulee.org/v1se81.html (Section 81)
 -/
-import W2.stmt.HodgeConj
+import W2.stmt.HodgeConjR
 
 namespace Open.HodgeF
 open LibRat Open.RQ
 
-/-- The integral of ω over the chain γ of T exists (value v), the integrals over the Zᵢ exist (values ws), and
-    v = Σ qᵢ wsᵢ, for every closed basic 2m-form ω on X. -/
-def SameClassR (N : Nat) (eqs : List CPoly) (T : Triang) (m : Nat) (γ : Chain) (Zs : List (ZData × Q)) : Prop :=
-  ∀ ω : Form, BasicForm2 N ω → Deg2 m ω → ClosedOn N eqs (2 * m) ω →
-    ∃ v, ChainInt T γ ω v ∧ ∃ ws : List CR, ws.length = Zs.length ∧
-      (∀ i, i < Zs.length → AlgInt (nthD Zs i (zDef2, zeroQ)).1 ω (nthD ws i zeroC)) ∧
-      EqC v (fun n => (List.range Zs.length).foldl (fun s i =>
-        gadd s (gmul ((nthD Zs i (zDef2, zeroQ)).2, zeroQ)
-          (nthD ws i zeroC n))) gzero)
-
-/-- HodgeConjR: every smooth projective complex variety has a triangulation, and for every triangulation every
+/-- HodgeConjR2: no smooth projective complex variety is without a triangulation, and for every triangulation every
     rational Hodge class is a rational linear combination of classes of algebraic cycles, with all the integrals
     that compare them existing. -/
-def HodgeConjR : Prop :=
+def HodgeConjR2 : Prop :=
   ∀ (N n : Nat) (eqs : List CPoly), SmoothProj N n eqs →
-    (∃ T : Triang, IsTriang N eqs T) ∧
+    ¬ ¬ (∃ T : Triang, IsTriang N eqs T) ∧
     ∀ T : Triang, IsTriang N eqs T → ∀ m, m ≤ n → ∀ γ : Chain, HodgeCycle2 N eqs T m γ →
       ∃ Zs : List (ZData × Q), (∀ z, z ∈ Zs → AlgCycle N eqs m z.1) ∧ SameClassR N eqs T m γ Zs
 
 end Open.HodgeF
 
-#print axioms Open.HodgeF.SameClassR
-#print axioms Open.HodgeF.HodgeConjR
+#print axioms Open.HodgeF.HodgeConjR2
