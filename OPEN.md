@@ -31,6 +31,7 @@ https://yoonsulee.org (page names follow the current build of the text).
 | T21 | statement ready | Langlands | `Open.Langlands.T21` | At every prime π of prime norm in O_d (d = 1, 2, 7, 11) the relation matrix of Γ₀(π) loses rank only along the cuspidal and Eisenstein directions. | [Section 92, the determinant condition](https://yoonsulee.org/v15se1.html) |
 | G4b2 | statement ready | Langlands | `Open.Langlands.G4b2` | For every n ≥ 1 the n-th coefficient of η(z)²η(11z)² equals the n-th L-series coefficient of 11a. | [Section 92, the determinant condition](https://yoonsulee.org/v15se1.html) |
 | HodgeConjR | statement ready | Hodge | `Open.HodgeF.HodgeConjR` | Every smooth projective complex variety has a triangulation, and for every triangulation every rational Hodge class is a rational linear combination of classes of algebraic cycles, with all the integrals that compare them existing. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
+| G795cnR | statement ready | Navier–Stokes | `Open.NS.G795cnR` | Approximate CN runs exist, and every one has a truncation- and step-uniform enstrophy bound. | [Section 79, Navier–Stokes](https://yoonsulee.org/v1se79.html) |
 
 ## Entries whose Lean statement is in progress
 
