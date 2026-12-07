@@ -8,13 +8,13 @@ and lifting), and the fixed statements `stmt/Hodge` (G758, G510b, G479c), `stmt/
 `stmt/HodgeConjR2` (HodgeConjR2, the general conjecture on smooth projective varieties with C^1 triangulations
 and integrals of closed basic forms; replaces `stmt/HodgeConjR`). Proved along the way (no axioms): G758 and G510b
 (`hodge/G758Proof`), G479cQ, the lattice of balanced characters of length at most 6 for many m (`hodge/AlgLat*`),
-per-prime nonvanishing certificates of B_{1,chi} for p < 10000 (`hodge/B1ModL*`), the empty-variety case of
-the triangulation step (`hodge/TriangNil`).
+per-prime nonvanishing certificates of B_{1,chi} for p < 10000 (`hodge/B1ModL*`), the empty-variety case and the case N = 0 of
+the triangulation step (`hodge/TriangNil`, `hodge/TriangPt0`).
 
 | Step | What it shows | Where it is blocked | Material needed | Modules |
 |------|---------------|---------------------|-----------------|---------|
 | HodgeConjR2 | for every smooth projective X: not-not a C^1 triangulation exists, and every rational Hodge cycle has the same periods as a rational combination of algebraic cycles (`Open.Hodge.HodgeConjR2`) | the general conjecture; the existence parts HC-T1 and HC-T3 come first | HC-T1, HC-T2, HC-T3, HC-R2a, then the conjecture itself | `stmt/HodgeConjR2`, `stmt/hodgef/` |
-| HC-T1 | not-not existence of a C^1 triangulation of every smooth projective X (TriangNN; the plain existence implies WLPO) | point case: the draft for P^0 with a point still pulls propext | a propext-free proof of the P^0 case, then P^1, P^N and smooth subvarieties (local graphs and subdivision) | `hodge/TriangNil`, `hodge/TriangPt0` (draft), `stmt/hodgef/Triang` |
+| HC-T1 | not-not existence of a C^1 triangulation of every smooth projective X (TriangNN; the plain existence implies WLPO) | the case N = 0 is proved (`hodge/TriangPt0.triang_nn0`); open: P^1 (explicit C^1 triangulation of the Riemann sphere), P^N and smooth subvarieties | an explicit triangulation of P^1 with C^1 simplex maps and the angle and closeness clauses, then local graphs and subdivision | `hodge/TriangNil`, `hodge/TriangPt0`, `stmt/hodgef/Triang` |
 | HC-T1o | TriangulationExists implies WLPO over the chain's complex numbers (why the not-not form is used) | not yet written | the P^0 example {c = 0} with c a Cauchy sequence | `stmt/hodgef/Triang` |
 | HC-T2 | independence of the triangulation: Hodge cycles and same-class conditions transfer between two triangulations | not yet written | de Rham route (periods of closed basic forms) or a common subdivision | `stmt/hodgef/` |
 | HC-T3 | the integral of a continuous basic 2m-form over a smooth simplex exists (Riemann sums are Cauchy) | not yet written | uniform continuity on the simplex and a refinement comparison of Riemann sums | `stmt/hodgef/` |
