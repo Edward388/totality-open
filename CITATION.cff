@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these statements or proofs, cite The Totality Theorem and this repository as the source of the statement and the surrounding chain."
+message: "If you use these statements or proofs, cite this repository as the source of the statement."
 title: "Totality-open: Open Problems in Lean"
 authors:
   - family-names: Lee
@@ -8,12 +8,3 @@ repository-code: "https://github.com/Edward388/totality-open"
 url: "https://yoonsulee.org"
 license: Apache-2.0
 type: software
-preferred-citation:
-  type: report
-  title: "The Totality Theorem: Resolution of the Closed Universe Paradox through Observer-Universe Equivalence"
-  authors:
-    - family-names: Lee
-      given-names: Yoonsu
-  year: 2026
-  doi: "10.5281/zenodo.18439957"
-  url: "https://yoonsulee.org"
