@@ -13,6 +13,8 @@ Nature of the two prize statements. SC asks whether each of the four forms (B, C
 
 A prize of USD 15,000 is offered for a Lean proof of Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology (entry SC), under the same conditions as the Langlands prize. Positive characteristic is not included. The prize also covers the category of motives (entry MOT), which follows from SC inside the chain — Grothendieck's unfinished programme included.
 
+Both prizes (LGL and SC): Partial results are welcome and count toward the prize. The prize is paid once the complete statement is proved, and it is then divided among all contributors whose merged work the final proof depends on, as recorded by its import graph. The shares are decided by an independent panel, not by the author. Work published elsewhere does not qualify. The list of contributors a proof depends on is produced by `ci/contrib_deps.py` from the import graph of the final theorem.
+
 Classical proofs, using only Lean's three standard axioms, qualify for the prize. A constructive proof with zero axioms is recorded as such; a later constructive proof of an entry already proved classically receives full credit but no second prize.
 
 ## Rights

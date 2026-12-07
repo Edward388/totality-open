@@ -2,3 +2,10 @@
 ci/_t.lean
 ci/_class.txt
 ci/_warmup.txt
+__pycache__/
+Contributions.tex
+Contributions.pdf
+Contributions.aux
+Contributions.log
+Contributions.toc
+Contributions.out

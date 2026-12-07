@@ -83,7 +83,58 @@ it passes, the pull request is closed with the comment "Workflow confirmed ... N
 problems in OPEN.md". If it fails, it is closed with a link to the log: fix the file and open a
 new one.
 
-## Next
+## 7. Next: a contribution in `Contrib/`
 
-Real contributions follow the same steps with a file `Contrib/<Id>_<handle>.lean` proving an
-entry of [OPEN.md](OPEN.md); the full rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Real contributions go in your own folder and may be partial: one lemma toward an entry of
+[OPEN.md](OPEN.md) or a step of a map in [maps/](maps/) is merged as well, and everyone can build on it.
+First say in one line which statement or step you take, in
+[Working on](https://github.com/Edward388/totality-open/discussions/categories/working-on) (so that work
+does not overlap); questions go to [Q&A](https://github.com/Edward388/totality-open/discussions/categories/q-a).
+
+1. Make the folder `Contrib/<your GitHub name>/` (`-` becomes `_`; for `jane-doe` it is `Contrib/jane_doe/`)
+   and a file in it, for example `Contrib/jane_doe/Swap.lean`. Start it from the example
+   `Warmup/ContribExample.lean`, which imports a natural number theorem of the chain and uses it in a
+   short lemma:
+
+   ```lean
+   /-
+     Target: Open.PNP.O7
+   -/
+   import FTAChain
+
+   namespace JaneDoe
+
+   theorem add_swap12 (a b c : Nat) : a + b + c = b + a + c :=
+     congrArg (fun x => x + c) (FTAChain.nadd_comm a b)
+
+   end JaneDoe
+   ```
+
+   The `Target:` line says what the file works toward (an `OPEN.md` statement or a map step).
+   You may import the chain (`found/`, `lib/`, `FTAChain`, `W1/`–`W3/`), the statements in `Open/`
+   and merged files of other contributors (`import Contrib.<name>.<File>`).
+2. Build it: `lake build Contrib.jane_doe.Swap` (every file under `Contrib/` is a build target; you do not
+   edit `lakefile.toml`). It must finish with `Build completed successfully`.
+3. Check the axioms:
+
+   ```bash
+   printf 'import Contrib.jane_doe.Swap\n#print axioms JaneDoe.add_swap12\n' > /tmp/ax.lean
+   lake env lean /tmp/ax.lean
+   ```
+
+   No axioms is recorded as constructive; only `propext`, `Classical.choice`, `Quot.sound` (classical)
+   are allowed besides.
+4. Push to your fork and open a pull request (with a line `Name: ...` in its description):
+
+   ```bash
+   git checkout main && git pull https://github.com/Edward388/totality-open main
+   git checkout -b jane-swap
+   git add Contrib/jane_doe/Swap.lean
+   git commit -m "Swap lemma"
+   git push -u origin jane-swap
+   ```
+
+When the check passes, the pull request is merged automatically and listed in
+[CONTRIBUTIONS.md](CONTRIBUTIONS.md), `Contributions.pdf` and https://yoonsulee.org/contributions.html.
+The full rules, the complete proofs of a statement (`theorem <Id>_proof : <Statement>`) and the prize
+conditions are in [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,0 +1,71 @@
+# The record of merged contributions, made from Contrib/ alone whenever main changes there:
+# CONTRIBUTIONS.md and contributions.json (committed to main; the web page /contributions reads the JSON),
+# Contributions.pdf (release "contributions": one chapter per contributor, theorem names, #print axioms), and the
+# OPEN.md status of an entry proved completely (ci/open_status.py). The contributed code is built and read in the
+# first job with a read-only token; the second job only commits the generated files and uploads the PDF.
+name: contributions
+on:
+  push:
+    branches: [main]
+    paths: ['Contrib/**', 'ci/contrib_*.py', 'ci/decls.lean', '.github/workflows/contributions.yml']
+  workflow_dispatch:
+concurrency: { group: contributions, cancel-in-progress: false }
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: leanprover/lean-action@v1
+        with: { build: false, test: false }
+      - name: build the contributions
+        run: lake build Contrib
+      - name: contributors, theorems and axioms
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: python3 ci/contrib_report.py
+      - name: XeLaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-xetex texlive-latex-recommended texlive-latex-extra fonts-dejavu-core > /dev/null
+      - name: Contributions.pdf
+        run: |
+          xelatex -interaction=nonstopmode -halt-on-error Contributions.tex > /dev/null || { tail -40 Contributions.log; exit 1; }
+          xelatex -interaction=nonstopmode -halt-on-error Contributions.tex > /dev/null || { tail -40 Contributions.log; exit 1; }
+          ls -l Contributions.pdf
+      - uses: actions/upload-artifact@v4
+        with: { name: contributions, path: "Contributions.pdf\ncontributions.json\nCONTRIBUTIONS.md", retention-days: 7 }
+  publish:
+    needs: record
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      # pinned to commits: this job holds a write token; it runs no contributed code
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: main }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: contributions, path: out }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cp out/CONTRIBUTIONS.md out/contributions.json .
+          python3 ci/open_status.py contributions.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CONTRIBUTIONS.md contributions.json OPEN.md
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Contributions record (CONTRIBUTIONS.md, contributions.json, OPEN.md status)"
+            for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+            # a push by this token starts no workflow: rebuild the contributor cache of main
+            gh workflow run check.yml -R "$REPO" --ref main || true
+          fi
+          gh release view contributions -R "$REPO" > /dev/null 2>&1 || \
+            gh release create contributions -R "$REPO" --target main --title "Contributions" \
+              --notes "Contributions.pdf: the merged contributions in Contrib/ (one chapter per contributor, theorem names, #print axioms), rebuilt whenever main changes there. Not part of the main text."
+          gh release upload contributions out/Contributions.pdf -R "$REPO" --clobber

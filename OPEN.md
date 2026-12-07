@@ -2,8 +2,10 @@
 
 New here? [GETTING_STARTED.md](GETTING_STARTED.md) walks through a first pull request on a practice file in a few minutes.
 
-Each entry with a statement file is a Lean `Prop` in `Open/`. A contribution proves it as a theorem in
-`Contrib/` (see `CONTRIBUTING.md`). We accept both constructive and classical proofs: a proof may use Lean's three standard axioms (propext, Classical.choice, Quot.sound), as Mathlib does, and a proof with zero axioms is recorded as a constructive result. Where each classical principle is derived in the chain: [AXIOM_SOURCES.md](AXIOM_SOURCES.md). The definitions and tools the statements use are read-only copies of
+Partial results are merged too: each contributor builds up results step by step in `Contrib/<GitHub name>/` (see [CONTRIBUTING.md](CONTRIBUTING.md)); the status below changes only when a statement is proved completely. Merged work: [CONTRIBUTIONS.md](CONTRIBUTIONS.md); open steps: [maps/](maps/); who works on what: [Working on](https://github.com/Edward388/totality-open/discussions/categories/working-on).
+
+Each entry with a statement file is a Lean `Prop` in `Open/`. A complete proof is a theorem `<Id>_proof` in
+`Contrib/<GitHub name>/` (see `CONTRIBUTING.md`). We accept both constructive and classical proofs: a proof may use Lean's three standard axioms (propext, Classical.choice, Quot.sound), as Mathlib does, and a proof with zero axioms is recorded as a constructive result. Where each classical principle is derived in the chain: [AXIOM_SOURCES.md](AXIOM_SOURCES.md). The definitions and tools the statements use are read-only copies of
 the main chain (`found/`, `lib/`, `FTAChain.lean`; `W1/`, `W2/`, `W3/` for the statements of the other parts of the chain). Links point to the sections of the main text at
 https://yoonsulee.org (page names follow the current build of the text).
 

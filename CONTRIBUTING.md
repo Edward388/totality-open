@@ -1,35 +1,52 @@
 # Contributing
 
-This repository accepts only Lean proofs, through pull requests, and keeps no discussion space; acceptance is decided by the automatic checks alone.
+This repository accepts only Lean files, through pull requests; acceptance is decided by the automatic checks alone. Discussions: [Q&A](https://github.com/Edward388/totality-open/discussions/categories/q-a) for questions, [Working on](https://github.com/Edward388/totality-open/discussions/categories/working-on) to say in one line which statement or map step you are doing (so that work does not overlap), [Ideas](https://github.com/Edward388/totality-open/discussions/categories/ideas) for suggestions.
 
-We accept both constructive and classical proofs. Proofs may use Lean's three standard axioms (propext, Classical.choice, Quot.sound), as Mathlib does; a proof with zero axioms is recorded as a constructive result. A pull request that passes the checks is labelled `constructive` (`#print axioms` reports no axioms) or `classical` (it uses some of the three; the label comment lists which).
+Contributions form a parallel world next to the main chain. Each contributor has a folder `Contrib/<your GitHub name>/`, and results are built up step by step: a pull request does not have to prove a whole statement of `OPEN.md` — a single lemma toward it is merged as well. Merged results can be imported by everyone, so contributors build on each other's work.
 
-1. Pick an entry of `OPEN.md` that has a statement file. Its statement is a `Prop` in `Open/` (for example `Open.PNP.O7`).
-2. Add one file `Contrib/<Id>_<your-handle>.lean` containing
-   `theorem <Id>_proof : <Statement> := ...`
-   where `<Statement>` is the name written in the Statement column of `OPEN.md`, exactly as it is there
-   (for example `Open.PNP.O7`, `Open.NS.NSFull`, `Open.NS.G795cn`; the namespace need not be the file name).
-   (see `ci/selftest/Example_selftest.lean` for a complete example).
-   You may add any lemmas you need in that file or in new files under `Contrib/`.
-3. A proof pull request changes nothing outside `Contrib/` (in particular `Open/`, `found/`, `lib/`, `W1/`–`W3/`, `ci/`, `.github/`). A pull request that does is closed.
-4. Rules checked automatically (a failing pull request is closed):
-   - `lake build` succeeds (Lean version pinned in `lean-toolchain`, Lean 4 core only, no Mathlib);
-   - `#print axioms <Id>_proof` lists no axiom beyond Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), as Mathlib does;
-   - the theorem's type is exactly the statement in `Open/` (checked by `example : <Statement> := <Id>_proof`, with `<Statement>` the name in the Statement column of `OPEN.md`, and by comparing `Open/` with the base branch);
-   - none of `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern` appears;
-   - comments, docstrings and names are in English (no Hangul or other non-Latin scripts).
-5. In the description of the pull request, write one line `Name: ...` with the name to be shown: your real name, your GitHub handle (`@handle`), or `anonymous`. Without this line your GitHub handle is used.
-6. After the checks pass, the author reviews the proof and may merge it.
+We accept both constructive and classical proofs. `#print axioms` of every theorem is recorded as it is: a theorem with no axioms is recorded as constructive, one that uses some of Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), as Mathlib does, as classical.
 
-## What happens after your PR is merged
+## Your folder
 
-- The merged Lean file is copied into the main chain, next to the entry it proves, with the name you chose added to the `Authors` line of its header (Mathlib style; `Anonymous contributor` if you chose `anonymous`).
-- The section of the main text that holds the entry gets a subsection with your name, a link to the pull request and the full Lean file; it appears both in the PDF and in the web edition (https://yoonsulee.org).
-- `CONTRIBUTORS.md` of the main chain gets a row: entry, contributor, pull request, date, track (`constructive`, or `classical (uses: ...)`); the subsection in the main text states the same track.
-- A later constructive proof of an entry already merged as classical is recorded as a separate constructive result, with full credit to its contributor; a prize is paid only once per entry.
-- Whether and when a merged proof is brought into the main chain is decided by the author.
+Your folder is `Contrib/<your GitHub name>/`, where a `-` of your GitHub name becomes `_` and a name that starts with a digit gets `u_` in front (Lean module names): for the account `jane-doe` it is `Contrib/jane_doe/`. Put any number of `.lean` files there, in subfolders if you like; folder and file names are Lean module names (letters, digits, `_`, a letter first). The build includes every file under `Contrib/` automatically: you never edit `lakefile.toml`.
 
-Errors in a definition or statement: open a pull request that corrects them. Such a pull request changes only files in `Open/` (and `OPEN.md`), and nothing in `Contrib/`. It is checked automatically: `lake build` succeeds, none of the forbidden words above appears in `Open/`, and comments and names are in English. A pull request that changes `Open/` together with `Contrib/`, or any other path, is closed.
+A file may import
+- the chain: `found/`, `lib/`, `FTAChain.lean` (and `W1/`–`W3/`), read-only copies of the main chain;
+- the statements in `Open/`;
+- merged files of any contributor, yours or others': `import Contrib.<name>.<File>`.
+
+At the top of each file, say what it works toward, in a comment with one or more lines `Target: ...`: an entry of `OPEN.md` (for example `Target: Open.PNP.O7`) or a step of a map in `maps/` (for example `Target: maps/PNP.md, O1`). The record shows it next to your theorems. An example file: `Warmup/ContribExample.lean` (see GETTING_STARTED.md, step 7).
+
+## Checks
+
+A pull request is checked automatically, and merged automatically when every check passes:
+- every changed path is a `.lean` file under your own folder `Contrib/<your GitHub name>/`: `Open/`, other contributors' folders and every other path stay as they are;
+- `lake build` succeeds for all of `Contrib/` (Lean version pinned in `lean-toolchain`, Lean 4 core only, no Mathlib);
+- none of `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern` appears;
+- `#print axioms` of each theorem lists nothing beyond Lean's three standard axioms; the result is recorded, and the pull request is labelled `constructive` (no theorem uses an axiom) or `classical`;
+- comments, docstrings and names are in English (no Hangul or other non-Latin scripts).
+
+A pull request that fails is closed with a link to the log: fix it and open a new one. A draft pull request is checked but not merged; mark it ready for review when you want it merged.
+
+In the description of the pull request, write one line `Name: ...` with the name to be shown: your real name, your GitHub handle (`@handle`), or `anonymous`. Without this line your GitHub handle is used.
+
+## Complete proofs of a statement
+
+A theorem named `<Id>_proof`, for an entry of `OPEN.md` with a statement file, must have exactly the type written in the Statement column (for example `theorem O7_proof : Open.PNP.O7 := ...`; checked by `example : <Statement> := <Id>_proof`). Only such a complete proof changes the status of the entry in `OPEN.md` (to `proved`). Partial results never change `OPEN.md`; do not name them `<Id>_proof`.
+
+## After the merge
+
+- The contribution is listed, with your name (linked to your GitHub account), the theorems, their `#print axioms`, the target, the date and a link to the source, in [CONTRIBUTIONS.md](CONTRIBUTIONS.md), in `Contributions.pdf` (release [contributions](https://github.com/Edward388/totality-open/releases/tag/contributions), one chapter per contributor) and on https://yoonsulee.org/contributions.html. All three are made from `Contrib/` alone and rebuilt whenever `main` changes there.
+- Merged contributions are not part of the main chain (the five parts of the work and the main text) and do not enter it automatically. The author may bring a merged result into the main chain; it then goes in separately, under the contributor's name (`Authors` line of the Lean header, a subsection of the main text with a link to the pull request, and a row of `CONTRIBUTORS.md` of the main chain with the track `constructive` or `classical (uses: ...)`).
+- Prize: the conditions are those of [PRIZE.md](PRIZE.md). Partial results are welcome and count toward the prize. The prize is paid once the complete statement is proved, and it is then divided among all contributors whose merged work the final proof depends on, as recorded by its import graph (`python3 ci/contrib_deps.py Contrib.<name>.<File>` lists them). The shares are decided by an independent panel, not by the author. Work published elsewhere does not qualify. A later constructive proof of an entry already proved classically is recorded as a separate constructive result, with full credit; a prize is paid only once per entry.
+
+## Maps
+
+`maps/` holds, read-only, the open steps of the maps of the parts of the work (P versus NP, Langlands, standard conjectures, Yang–Mills, ...), kept up to date from the main chain. They show which lemmas are missing; they are not statements, and work in `Contrib/` does not change them. The steps are not split into statement files: name the step in your `Target:` line.
+
+## Corrections of statements
+
+Errors in a definition or statement: open a pull request that corrects them. Such a pull request changes only files in `Open/` (and `OPEN.md`), and nothing in `Contrib/`. It is checked automatically (`lake build` succeeds, none of the forbidden words above appears in `Open/`, comments and names are in English) and is not merged automatically. A pull request that changes `Open/` together with `Contrib/`, or any other path, is closed.
 
 ## Rights
 

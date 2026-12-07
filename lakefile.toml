@@ -1,5 +1,5 @@
 name = "totality-open"
-defaultTargets = ["Chain", "Open"]
+defaultTargets = ["Chain", "Open", "Contrib"]
 
 [[lean_lib]]
 name = "Chain"

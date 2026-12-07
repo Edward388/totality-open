@@ -1,0 +1,42 @@
+# Merges a contribution pull request after its check passes (partial results included).
+# Runs in the base repository context but never checks out or runs pull request code: it reads the list of changed
+# paths from the API. It merges only an open, non-draft pull request whose head is the commit the check ran on and
+# whose changed paths are all .lean files under Contrib/<author's GitHub login>/ ('-' -> '_', u_ before a digit).
+# A merge by this workflow's token does not start push workflows, so it starts the contributions record itself.
+name: automerge
+on:
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+jobs:
+  merge:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '.[0].number')
+          [ -n "$pr" ] || pr=$(gh pr list -R "$REPO" --state open -L 200 --json number,headRefOid --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number" | head -n 1)
+          [ -n "$pr" ] || { echo "no open pull request for $HEAD_SHA"; exit 0; }
+          gh pr view "$pr" -R "$REPO" --json state,isDraft,headRefOid,author > pr.json
+          [ "$(jq -r .state pr.json)" = OPEN ] || { echo "pull request $pr is not open"; exit 0; }
+          [ "$(jq -r .isDraft pr.json)" = false ] || { echo "pull request $pr is a draft: not merged"; exit 0; }
+          [ "$(jq -r .headRefOid pr.json)" = "$HEAD_SHA" ] || { echo "pull request $pr has moved on since this check"; exit 0; }
+          login=$(jq -r .author.login pr.json)
+          folder=$(printf '%s' "$login" | tr '-' '_'); case "$folder" in [0-9]*) folder="u_$folder";; esac
+          gh api --paginate "repos/$REPO/pulls/$pr/files" --jq '.[] | .filename, (.previous_filename // empty)' > files.txt
+          [ -s files.txt ] || { echo "no files"; exit 0; }
+          if grep -Ev "^Contrib/$folder/[A-Za-z0-9_/]+\.lean$" files.txt; then
+            echo "pull request $pr changes paths outside Contrib/$folder/: not a contribution, not merged"; exit 0
+          fi
+          gh pr merge "$pr" -R "$REPO" --squash --match-head-commit "$HEAD_SHA" \
+            --subject "Contribution by @$login (#$pr)" --body "Merged automatically after the check passed (Contrib/$folder/)."
+          gh pr comment "$pr" -R "$REPO" -b "Merged into Contrib/$folder/. It is listed in CONTRIBUTIONS.md, Contributions.pdf (release 'contributions') and https://yoonsulee.org/contributions.html once the record is rebuilt (a few minutes). Merged contributions are not part of the main chain; the author may bring one in, with your name."
+          gh workflow run contributions.yml -R "$REPO" --ref main
