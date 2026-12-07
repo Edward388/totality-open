@@ -9,9 +9,13 @@ on:
     branches: [main]
     paths: ['Contrib/**', 'ci/contrib_*.py', 'ci/decls.lean', '.github/workflows/contributions.yml']
   workflow_dispatch:
+  workflow_run:
+    workflows: [automerge]
+    types: [completed]
 concurrency: { group: contributions, cancel-in-progress: false }
 jobs:
   record:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
@@ -19,7 +23,7 @@ jobs:
       pull-requests: read
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: 0, ref: main }
       - uses: leanprover/lean-action@v1
         with: { build: false, test: false }
       - name: build the contributions
@@ -43,7 +47,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: write
     steps:
       # pinned to commits: this job holds a write token; it runs no contributed code
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -62,8 +65,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "Contributions record (CONTRIBUTIONS.md, contributions.json, OPEN.md status)"
             for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
-            # a push by this token starts no workflow: rebuild the contributor cache of main
-            gh workflow run check.yml -R "$REPO" --ref main || true
           fi
           gh release view contributions -R "$REPO" > /dev/null 2>&1 || \
             gh release create contributions -R "$REPO" --target main --title "Contributions" \
