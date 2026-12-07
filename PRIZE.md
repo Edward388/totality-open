@@ -11,7 +11,7 @@ Nature of the two prize statements. SC asks whether each of the four forms (B, C
 | LGL | `Open/Langlands.lean` | general Langlands reciprocity for GL_n over every number field | statement in progress — pull requests cannot be checked yet |
 | SC | `Open/StandardConj.lean` | Grothendieck's standard conjectures B, C, I, D over ℂ for the classical (Betti) Weil cohomology | statement in progress — pull requests cannot be checked yet |
 
-A prize of USD 15,000 is offered for a Lean proof of Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology (entry SC); positive characteristic is not included, under the same conditions as the Langlands prize; it also covers the category of motives (entry MOT), which follows from SC inside the chain — Grothendieck's unfinished programme included.
+A prize of USD 15,000 is offered for a Lean proof of Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology (entry SC), under the same conditions as the Langlands prize. Positive characteristic is not included. The prize also covers the category of motives (entry MOT), which follows from SC inside the chain — Grothendieck's unfinished programme included.
 
 Classical proofs, using only Lean's three standard axioms, qualify for the prize. A constructive proof with zero axioms is recorded as such; a later constructive proof of an entry already proved classically receives full credit but no second prize.
 
