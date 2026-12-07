@@ -7,13 +7,15 @@
 2. `lake build Contrib` succeeds (every contribution, so nothing that imports the changed files breaks);
 3. the theorems of the changed modules and the axioms each one uses are listed (ci/decls.lean, the same set as
    `#print axioms`); only Lean's three standard axioms are allowed (propext, Classical.choice, Quot.sound);
-4. a theorem named <Id>_proof, for an Id of OPEN.md, must have exactly the type Open.<File>.<Id>
+4. every changed file names its map step in its first comment: `Map step: <MAP>/<step>` (maps/<MAP>.md) or
+   `Map step: none`;
+5. a theorem named <Id>_proof, for an Id of OPEN.md, must have exactly the type Open.<File>.<Id>
    (checked with `example : Open.<File>.<Id> := <name>`): it is then a complete proof of that statement.
 The track (constructive: no axioms at all; classical: the standard axioms used) goes to ci/_class.txt.
 Standard library only (the forbidden words and English checks are steps of .github/workflows/check.yml)."""
 import pathlib, re, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from contrib_lib import ROOT, STANDARD, folder_of, tables, module_of, decls, track
+from contrib_lib import ROOT, STANDARD, folder_of, tables, module_of, decls, track, map_step
 
 base, login = sys.argv[1], sys.argv[2]
 folder = folder_of(login)
@@ -41,6 +43,15 @@ print(b.stdout[-4000:] + b.stderr[-4000:])
 if b.returncode != 0 or "declaration uses 'sorry'" in b.stdout + b.stderr:
     print("FAIL lake build Contrib"); sys.exit(1)
 
+for p in changed:
+    ms = map_step((ROOT / p).read_text())
+    if ms is None:
+        bad.append(f"{p}: its first comment needs a line `Map step: <MAP>/<step>` (e.g. `Map step: PNP/O1`), or `Map step: none`")
+    elif ms != "none" and not (ROOT / "maps" / (ms[0] + ".md")).exists():
+        bad.append(f"{p}: Map step {ms[0]}/{ms[1]}: there is no maps/{ms[0]}.md (maps: "
+                   + ", ".join(sorted(q.stem for q in (ROOT / "maps").glob("*.md") if q.stem != "README")) + ")")
+if bad:
+    print("\n".join("FAIL " + b for b in bad)); sys.exit(1)
 mods = [module_of(p) for p in changed]
 try:
     res, _ = decls(mods)

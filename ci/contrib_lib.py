@@ -71,3 +71,19 @@ def targets(text):
 
 def imports(text):
     return re.findall(r"^\s*import\s+(\S+)", text, re.M)
+
+
+MAP_STEP = r"^\s*(?:/-[-!]?\s*)?Map step:\s*(none|([A-Z][A-Z0-9_]*)/([^\s/][^\s]*?))\s*(?:-/)?\s*$"
+
+
+def map_step(text):
+    """The line `Map step: <MAP>/<step>` (or `Map step: none`) of the first comments or docstring of a file:
+    None when missing, "none", or (MAP, step) where maps/<MAP>.md is a map of the annex."""
+    s = None
+    for m in re.findall(r"/-.*?-/", text, re.S)[:3]:      # the header comments (a copyright block may come first)
+        s = re.search(MAP_STEP, m, re.M)
+        if s:
+            break
+    if not s:
+        return None
+    return "none" if s.group(1) == "none" else (s.group(2), s.group(3))

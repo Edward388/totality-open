@@ -15,11 +15,14 @@ A file may import
 - the statements in `Open/`;
 - merged files of any contributor, yours or others': `import Contrib.<name>.<File>`.
 
-At the top of each file, say what it works toward, in a comment with one or more lines `Target: ...`: an entry of `OPEN.md` (for example `Target: Open.PNP.O7`) or a step of a map in `maps/` (for example `Target: maps/PNP.md, O1`). The record shows it next to your theorems. An example file: `Warmup/ContribExample.lean` (see GETTING_STARTED.md, step 7).
+Map step. The first comment of each file names the step of a map in [`maps/`](maps/) it works on, in one line `Map step: <MAP>/<step>` (for example `Map step: PNP/O1`, `Map step: LANGLANDS/T5`, `Map step: YM/W-pos`; `<MAP>` is the file name in `maps/`), or `Map step: none` when it belongs to no step; the check requires this line. The flow: pick an open step in `maps/`, post one line in [Working on](https://github.com/Edward388/totality-open/discussions/categories/working-on), write the file with its `Map step:` line, fill in the pull request template (`Map step`, `Working on`). After the merge the step shows your contribution: [CONTRIBUTIONS.md](CONTRIBUTIONS.md) and https://yoonsulee.org/contributions.html carry the step, and the table of `maps/<MAP>.md` gets your name and file in its Contributions column (the map files of the main chain themselves are not changed).
+
+Besides, at the top of each file you may say what it works toward, in a comment with one or more lines `Target: ...`: an entry of `OPEN.md` (for example `Target: Open.PNP.O7`) or a step of a map in `maps/` (for example `Target: maps/PNP.md, O1`). The record shows it next to your theorems. An example file: `Warmup/ContribExample.lean` (see GETTING_STARTED.md, step 7).
 
 ## Checks
 
 A pull request is checked automatically, and merged automatically when every check passes:
+- every changed file has a line `Map step: <MAP>/<step>` or `Map step: none` in its first comment;
 - every changed path is a `.lean` file under your own folder `Contrib/<your GitHub name>/`: `Open/`, other contributors' folders and every other path stay as they are;
 - `lake build` succeeds for all of `Contrib/` (Lean version pinned in `lean-toolchain`, Lean 4 core only, no Mathlib);
 - none of `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern` appears;

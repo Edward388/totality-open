@@ -15,7 +15,7 @@ whose files it imports (ci/contrib_deps.py). Pull request data come from the Git
 Standard library only."""
 import datetime, json, os, pathlib, re, subprocess, sys, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from contrib_lib import ROOT, STANDARD, tables, module_of, contrib_files, decls, track, targets
+from contrib_lib import ROOT, STANDARD, tables, module_of, contrib_files, decls, track, targets, map_step
 from contrib_deps import walk
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "Edward388/totality-open")
@@ -91,7 +91,9 @@ for p, m in zip(files, mods):
             complete.append({"id": mm.group(1), "statement": "Open." + IDS[mm.group(1)], "theorem": name,
                              "track": track(axs)})
     deps = [k for k in walk(m) if k != folder]
+    ms = map_step(text)
     who["files"].append({"path": p, "module": m, "url": BLOB + p, "targets": targets(text),
+                         "map_step": None if ms in (None, "none") else f"{ms[0]}/{ms[1]}",
                          "complete": complete, "pr": n, "pr_url": f"https://github.com/{REPO}/pull/{n}" if n else None,
                          "merged": date, "theorems": thms, "imports_from": deps})
 for who in people.values():
@@ -113,14 +115,15 @@ md = ["# Contributions", "",
 if not contributors:
     md += ["No contributions yet — see [GETTING_STARTED.md](GETTING_STARTED.md).", ""]
 else:
-    md += ["| Contributor | File | Target | Theorems (#print axioms) | Merged | Pull request |", "|---|---|---|---|---|---|"]
+    md += ["| Contributor | File | Map step | Target | Theorems (#print axioms) | Merged | Pull request |", "|---|---|---|---|---|---|---|"]
     for w in contributors:
         who = f"[{w['name']}]({w['url']})" if w["url"] else w["name"]
         for f in w["files"]:
             tg = "; ".join([f"**complete proof of `{c['statement']}`**" for c in f["complete"]] + [f"`{t}`" for t in f["targets"]]) or "—"
             th = "<br>".join(f"`{t['name']}` ({t['track']})" for t in f["theorems"]) or "—"
             pr = f"[#{f['pr']}]({f['pr_url']})" if f["pr"] else "—"
-            md.append(f"| {who} | [{f['path']}]({f['path']}) | {tg} | {th} | {f['merged']} | {pr} |")
+            stp = f"[{f['map_step']}](maps/{f['map_step'].split('/')[0]}.md)" if f["map_step"] else "—"
+            md.append(f"| {who} | [{f['path']}]({f['path']}) | {stp} | {tg} | {th} | {f['merged']} | {pr} |")
     md.append("")
 (ROOT / "CONTRIBUTIONS.md").write_text("\n".join(md))
 
@@ -157,6 +160,8 @@ for w in contributors:
         T.append("Merged " + f["merged"] + (", pull request " + url(f["pr_url"]) if f["pr_url"] else "") + r".\par")
         for c in f["complete"]:
             T.append(r"\textbf{Complete proof of \texttt{" + esc(c["statement"]) + r"}} (" + esc(c["track"]) + r").\par")
+        if f["map_step"]:
+            T.append(r"Map step: \texttt{" + esc(f["map_step"]) + r"}\par")
         for t in f["targets"]:
             T.append(r"Target: \texttt{" + esc(t) + r"}\par")
         if f["imports_from"]:

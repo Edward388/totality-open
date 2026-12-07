@@ -98,7 +98,7 @@ does not overlap); questions go to [Q&A](https://github.com/Edward388/totality-o
 
    ```lean
    /-
-     Target: Open.PNP.O7
+     Map step: PNP/O7
    -/
    import FTAChain
 
@@ -110,7 +110,9 @@ does not overlap); questions go to [Q&A](https://github.com/Edward388/totality-o
    end JaneDoe
    ```
 
-   The `Target:` line says what the file works toward (an `OPEN.md` statement or a map step).
+   The `Map step:` line names the step of a map in [maps/](maps/) the file works on (`<MAP>/<step>`,
+   or `none`); the check requires it. After the merge the step shows your name and file: in
+   `maps/<MAP>.md` (Contributions column), in CONTRIBUTIONS.md and on the contributions page.
    You may import the chain (`found/`, `lib/`, `FTAChain`, `W1/`–`W3/`), the statements in `Open/`
    and merged files of other contributors (`import Contrib.<name>.<File>`).
 2. Build it: `lake build Contrib.jane_doe.Swap` (every file under `Contrib/` is a build target; you do not
@@ -124,7 +126,7 @@ does not overlap); questions go to [Q&A](https://github.com/Edward388/totality-o
 
    No axioms is recorded as constructive; only `propext`, `Classical.choice`, `Quot.sound` (classical)
    are allowed besides.
-4. Push to your fork and open a pull request (with a line `Name: ...` in its description):
+4. Push to your fork and open a pull request; its template asks for `Name`, `Map step` and your `Working on` post:
 
    ```bash
    git checkout main && git pull https://github.com/Edward388/totality-open main

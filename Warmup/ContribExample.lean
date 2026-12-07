@@ -6,6 +6,7 @@ Authors: Yoonsu Lee
 /-
   Example of a contribution file (GETTING_STARTED.md, step 7). A real one lives in
   Contrib/<your GitHub name>/<File>.lean, with a `Target:` line saying what it works toward.
+  Map step: none
   Target: practice (an example, not an open entry)
   It imports a natural number theorem of the chain (FTAChain.nadd_comm, hand-proved, no axioms)
   and proves a short lemma with it.
