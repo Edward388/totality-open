@@ -1,85 +1,58 @@
 /-
-  stmt/T39Full.lean — the full Birch and Swinnerton-Dyer conjecture (T39full) as a fixed open statement, for every
-  elliptic curve over ℚ (given by a global minimal integral Weierstrass equation, which every E/ℚ has).
-  The congruent-number form of T39 (Tunnell's criterion and its converse) is stmt/T39.lean and stays as it is.
-
-  L(E, s) = Σ a_n n^{-s} (stmt/bsdf/Curve), absolutely convergent for Re s > 3/2. Its continuation and its behaviour
-  at s = 1 are read through Taylor coefficients:
-    at s = 2      b_k = (1/k!) Σ_{n ≥ 1} a_n (−log n)^k / n²   (the k-th derivative of the series at 2, over k!)
-    entire        Σ_k |b_k| R^k < ∞ for every R > 0: the Taylor series at 2 has infinite radius, i.e. L(E, s)
-                  continues to an entire function (it is then this series)
-    at s = 1      c_j = Σ_{k ≥ j} C(k, j) (−1)^{k−j} b_k, the Taylor coefficients of the continuation at s = 1
-  ord_{s=1} L(E, s) = r means c_0 = … = c_{r−1} = 0 ≠ c_r, and c_r = L^{(r)}(E, 1)/r!.
-
-  The statement:
-    T39full   for every E: L(E, s) is entire; E(ℚ) has a basis modulo torsion of some length r (rank E(ℚ) = r);
-              c_j = 0 for j < r; Ш(E/ℚ) is finite; and
-                  c_r = Ω_E · Reg(E) · #Ш(E/ℚ) · Π_p c_p / #E(ℚ)_tors²
-              (Ω_E = ∫_{E(ℝ)} |ω|, Reg the regulator of the basis, c_p the Tamagawa numbers; stmt/bsdf/Points,
-              stmt/bsdf/Local, stmt/bsdf/Sha).
-    T39fullOrd  the rank part: L(E, s) entire and ord_{s=1} L(E, s) = rank E(ℚ) (c_r ≠ 0).
-  Definitions only; both are left open. Lean 4 core plus stmt/bsdf/{RealQ, Curve, Points, Local, Sha}.
+  stmt/T39FullR.lean — the full Birch and Swinnerton-Dyer conjecture (T39fullR, and its rank part T39fullOrdR) as
+  fixed open statements for every elliptic curve over ℚ; replaces stmt/T39Full.lean (T39full, T39fullOrd).
+  Why it replaces it:
+    (1) T39full and T39fullOrd assumed "Minimal E" (stmt/bsdf/Curve). No curve is proved minimal in the chain, so
+        both could hold vacuously. Here the hypothesis is only that E is an integral Weierstrass equation with
+        Δ ≠ 0, and the minimal model is part of the conclusion: there is E′ with Minimal E′ and an integral change
+        of variables (u, r, s, t), u ≠ 0, from E′ to E (IsoZ), and the statement is made for E′.
+    (2) In T39full, if no torsor datum satisfied IsTorsor (stmt/bsdf/Sha), ShaCount forced #Ш = 0. Ш always
+        contains the trivial class, so T39fullR asks for #Ш = s with s ≥ 1.
+  The L-series, its continuation and the Taylor coefficients at s = 1 are those of stmt/T39Full (Entire, AtOne).
+    T39fullR     for every E: a minimal model E′ of E exists, L(E′, s) is entire, E′(ℚ) has a basis modulo torsion of
+                 length r, c_j = 0 for j < r, Ш(E′/ℚ) is finite with s ≥ 1 elements, and
+                     c_r = Ω · Reg · #Ш · Π_p c_p / #E′(ℚ)_tors².
+    T39fullOrdR  the rank part: a minimal model E′ exists, L(E′, s) is entire and ord_{s=1} L(E′, s) = rank E′(ℚ).
+  Definitions only; both are left open. Lean 4 core plus stmt/T39Full (stmt/bsdf/).
   Area: Birch–Swinnerton-Dyer
   Main text: https://yoonsulee.org/v1se80.html (Section 80)
 -/
-import W2.stmt.bsdf.Local
-import W2.stmt.bsdf.Sha
+import W2.stmt.T39Full
 
 namespace Open.BSDF
 open LibRat Open.RQ
 
-/-- The term a_n (−log n)^k / (n² k!) of b_k (index i = n − 1). -/
-def taylor2Term (E : WCurve) (k i : Nat) : RQ := fun K =>
-  divQ (mulQ (qI (an E (i + 1))) (powQ (negQ (logR (i + 1) K)) k)) (qN ((i + 1) * (i + 1) * fact k))
+/-- E′ is carried to E by the integral change of variables x = u²x′ + r, y = u³y′ + su²x′ + t (u ≠ 0). -/
+def IsoZ (E' E : WCurve) : Prop :=
+  ∃ u r s t : Int, u ≠ 0 ∧
+    u * E'.a1 = E.a1 + 2 * s ∧
+    u * u * E'.a2 = E.a2 - s * E.a1 + 3 * r - s * s ∧
+    u * u * u * E'.a3 = E.a3 + r * E.a1 + 2 * t ∧
+    u * u * u * u * E'.a4 = E.a4 - s * E.a3 + 2 * r * E.a2 - (t + r * s) * E.a1 + 3 * r * r - 2 * s * t ∧
+    u * u * u * u * u * u * E'.a6 =
+      E.a6 + r * E.a4 + r * r * E.a2 + r * r * r - t * E.a3 - t * t - r * t * E.a1
 
-/-- b is the sequence of Taylor coefficients of L(E, s) at s = 2, and the Taylor series has infinite radius. -/
-def Entire (E : WCurve) (b : Nat → RQ) : Prop :=
-  (∀ k, SeriesTo (taylor2Term E k) (b k)) ∧
-  ∀ R : Q, PosQ R → ∃ B : Q, ∀ K, LeR (partialR (fun k => scR (powQ R k) (absR (b k))) K) (cR B)
+/-- T39fullOrdR: every elliptic curve over ℚ has a minimal model E′, L(E′, s) is entire and
+    ord_{s=1} L(E′, s) = rank E′(ℚ). -/
+def T39fullOrdR : Prop :=
+  ∀ E : WCurve, disc E ≠ 0 →
+    ∃ E' : WCurve, Minimal E' ∧ IsoZ E' E ∧
+    ∃ b c : Nat → RQ, Entire E' b ∧ AtOne b c ∧
+    ∃ Ps : List Pt, Basis E' Ps ∧ (∀ j, j < Ps.length → EqR (c j) zeroR) ∧ NeZeroR (c Ps.length)
 
-/-- The term C(k, j) (−1)^{k−j} b_k of c_j (zero for k < j). -/
-def shift1Term (b : Nat → RQ) (j k : Nat) : RQ :=
-  if j ≤ k then scR (if (k - j) % 2 = 0 then qN (choose k j) else negQ (qN (choose k j))) (b k) else zeroR
-
-/-- c is the sequence of Taylor coefficients at s = 1 of the series with coefficients b at s = 2. -/
-def AtOne (b c : Nat → RQ) : Prop := ∀ j, SeriesTo (shift1Term b j) (c j)
-
-/-- T39fullOrd: L(E, s) is entire and ord_{s=1} L(E, s) = rank E(ℚ), for every elliptic curve E over ℚ. -/
-def T39fullOrd : Prop :=
-  ∀ E : WCurve, disc E ≠ 0 → Minimal E →
-    ∃ b c : Nat → RQ, Entire E b ∧ AtOne b c ∧
-    ∃ Ps : List Pt, Basis E Ps ∧ (∀ j, j < Ps.length → EqR (c j) zeroR) ∧ NeZeroR (c Ps.length)
-
-/-- T39full: the Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula, for every
-    elliptic curve E over ℚ:
-      L(E, s) is entire, ord_{s=1} L(E, s) = r = rank E(ℚ), Ш(E/ℚ) is finite, and
-      L^{(r)}(E, 1)/r! = Ω_E · Reg(E) · #Ш(E/ℚ) · Π_p c_p / #E(ℚ)_tors². -/
-def T39full : Prop :=
-  ∀ E : WCurve, disc E ≠ 0 → Minimal E →
-    ∃ b c : Nat → RQ, Entire E b ∧ AtOne b c ∧
-    ∃ Ps : List Pt, Basis E Ps ∧ (∀ j, j < Ps.length → EqR (c j) zeroR) ∧
-    ∃ (t s C : Nat) (Om reg : RQ), 0 < t ∧ TorsionCount E t ∧ ShaCount E s ∧ TamProd E C ∧
-      RealPeriod E Om ∧ Regulator E Ps reg ∧
+/-- T39fullR: the Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula, for a minimal model E′
+    of every elliptic curve E over ℚ, with #Ш ≥ 1. -/
+def T39fullR : Prop :=
+  ∀ E : WCurve, disc E ≠ 0 →
+    ∃ E' : WCurve, Minimal E' ∧ IsoZ E' E ∧
+    ∃ b c : Nat → RQ, Entire E' b ∧ AtOne b c ∧
+    ∃ Ps : List Pt, Basis E' Ps ∧ (∀ j, j < Ps.length → EqR (c j) zeroR) ∧
+    ∃ (t s C : Nat) (Om reg : RQ), 0 < t ∧ 0 < s ∧ TorsionCount E' t ∧ ShaCount E' s ∧ TamProd E' C ∧
+      RealPeriod E' Om ∧ Regulator E' Ps reg ∧
       EqR (c Ps.length) (fun K => mulQ (mulQ (Om K) (reg K)) (divQ (qN (s * C)) (qN (t * t))))
 
 end Open.BSDF
 
-#print axioms Open.BSDF.detQ
-#print axioms Open.BSDF.hn
-#print axioms Open.BSDF.pairN
-#print axioms Open.BSDF.pmod
-#print axioms Open.BSDF.NF
-#print axioms Open.BSDF.PropK
-#print axioms Open.BSDF.AddRelK
-#print axioms Open.BSDF.MapsTo
-#print axioms Open.BSDF.IsTorsor
-#print axioms Open.BSDF.IsoT
-#print axioms Open.BSDF.LocTriv
-#print axioms Open.BSDF.Entire
-#print axioms Open.BSDF.Basis
-#print axioms Open.BSDF.ShaCount
-#print axioms Open.BSDF.TamProd
-#print axioms Open.BSDF.RealPeriod
-#print axioms Open.BSDF.Regulator
-#print axioms Open.BSDF.T39fullOrd
-#print axioms Open.BSDF.T39full
+#print axioms Open.BSDF.IsoZ
+#print axioms Open.BSDF.T39fullOrdR
+#print axioms Open.BSDF.T39fullR

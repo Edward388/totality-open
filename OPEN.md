@@ -32,6 +32,8 @@ https://yoonsulee.org (page names follow the current build of the text).
 | G4b2 | statement ready | Langlands | `Open.Langlands.G4b2` | For every n ≥ 1 the n-th coefficient of η(z)²η(11z)² equals the n-th L-series coefficient of 11a. | [Section 92, the determinant condition](https://yoonsulee.org/v15se1.html) |
 | HodgeConjR | statement ready | Hodge | `Open.HodgeF.HodgeConjR` | Every smooth projective complex variety has a triangulation, and for every triangulation every rational Hodge class is a rational linear combination of classes of algebraic cycles, with all the integrals that compare them existing. | [Section 81, Hodge](https://yoonsulee.org/v1se81.html) |
 | G795cnR | statement ready | Navier–Stokes | `Open.NS.G795cnR` | Approximate CN runs exist, and every one has a truncation- and step-uniform enstrophy bound. | [Section 79, Navier–Stokes](https://yoonsulee.org/v1se79.html) |
+| T39fullOrdR | statement ready | BSD | `Open.BSDF.T39fullOrdR` | Every elliptic curve over ℚ has a minimal model E′, L(E′, s) is entire and ord_{s=1} L(E′, s) = rank E′(ℚ). | [Section 80, Birch–Swinnerton-Dyer](https://yoonsulee.org/v1se80.html) |
+| T39fullR | statement ready | BSD | `Open.BSDF.T39fullR` | The Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula, for a minimal model E′ of every elliptic curve E over ℚ, with #Ш ≥ 1. | [Section 80, Birch–Swinnerton-Dyer](https://yoonsulee.org/v1se80.html) |
 
 ## Entries whose Lean statement is in progress
 
