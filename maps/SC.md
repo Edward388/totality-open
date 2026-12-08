@@ -11,16 +11,12 @@ D: homological equivalence equals numerical equivalence; I: the intersection for
 algebraic classes. Hard Lefschetz, the existence of a triangulation, Poincaré duality and Künneth are proof steps,
 not part of the statement. Proved linear-algebra cores: primitive decomposition (`lang/SCPrim`), the sl_2 relation
 (`lang/SL2Comm`, `lang/SCLam`), the Künneth projectors as Lagrange polynomials (`lang/SCProj`), definite ⇒
-nondegenerate (`lang/SCDef`), graded commutativity of the simplicial cup product up to a coboundary via Steenrod's cup-1 (`lang/SimpCup1C`, `lang/SimpCup1G`).
+nondegenerate (`lang/SCDef`), graded commutativity of the simplicial cup product up to a coboundary via Steenrod's cup-1 (`lang/SimpCup1C`, `lang/SimpCup1G`). Statement layers defined: X × X by Segre equations, pullbacks, wedge, hyperplane forms (`stmt/scf/Prod`); rational cycles, Poincaré-dual forms, intersection numbers, numerical and homological triviality (`stmt/scf/Cyc`); B, C, D, I (`stmt/scf/Conj`). The fixed statement is `Open.SCF.StandardConj` (`stmt/Open/StandardConj`); the existence of a triangulation is in double-negation form, as in HodgeConjR2.
 
 | Step | Statement | Status | Blocked on | Material needed | Modules |
 |------|-----------|--------|------------|-----------------|---------|
-| ST-1 | the product variety X × X, its algebraic cycles and integrals | open | — (hodgef copied to work/stmt and checked) | bihomogeneous equations on a product of projective spaces | `stmt/hodgef/*`, `stmt/scf/Prod` (Segre equations and pullbacks defined) |
-| ST-2 | pullbacks p_1*, p_2* and wedge products on X × X; powers of the hyperplane form | open | ST-1 | — | — |
-| ST-3 | the Poincaré-dual form η_Z (existence predicate) and intersection numbers Z·W | open | ST-2 | — | — |
-| ST-4 | B, C, D, I and the combined statement as Props; checklist; statement file in work/stmt | open | ST-3 | rational coefficients of cycles; a rational hyperplane class | — |
 | S4a | existence of a triangulation of a smooth projective variety (proof side) | open | window 2 | semialgebraic triangulation | — |
 | S4d, S4e | Poincaré duality and Künneth for simplicial cohomology (proof side) | open | — | cap product, fundamental class (window 2: S4f) | lib_shared cohomology tools |
 | S4g | hard Lefschetz (proof side; follows from B) | open | Hodge theory | — | — |
-| S5 | B ⇒ C | open | ST-4 | the Lagrange projectors `lang/SCProj` applied to algebraic correspondences | `lang/SCProj` |
+| S5 | B ⇒ C | open | — | the Lagrange projectors `lang/SCProj` applied to algebraic correspondences | `lang/SCProj` |
 | S8–S11 | I ⇒ (hom = num), B for curves and abelian varieties, products | open | window 5 motives (Mot) | — | `lang/SCDef` |
