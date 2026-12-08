@@ -11,7 +11,7 @@ D: homological equivalence equals numerical equivalence; I: the intersection for
 algebraic classes. Hard Lefschetz, the existence of a triangulation, Poincaré duality and Künneth are proof steps,
 not part of the statement. Proved linear-algebra cores: primitive decomposition (`lang/SCPrim`), the sl_2 relation
 (`lang/SL2Comm`, `lang/SCLam`), the Künneth projectors as Lagrange polynomials (`lang/SCProj`), definite ⇒
-nondegenerate (`lang/SCDef`), graded commutativity of the simplicial cup product up to a coboundary via Steenrod's cup-1 (`lang/SimpCup1C`, `lang/SimpCup1G`). Statement layers defined: X × X by Segre equations, pullbacks, wedge, hyperplane forms (`stmt/scf/Prod`); rational cycles, Poincaré-dual forms, intersection numbers, numerical and homological triviality (`stmt/scf/Cyc`); B, C, D, I (`stmt/scf/Conj`). The fixed statement is `Open.SCF.StandardConj` (`stmt/Open/StandardConj`); the existence of a triangulation is in double-negation form, as in HodgeConjR2.
+nondegenerate (`lang/SCDef`), graded commutativity of the simplicial cup product up to a coboundary via Steenrod's cup-1 (`lang/SimpCup1C`, `lang/SimpCup1G`). Statement layers defined: X × X by Segre equations, pullbacks, wedge, hyperplane forms (`stmt/scf/Prod`); rational cycles, Poincaré-dual forms, intersection numbers, numerical and homological triviality (`stmt/scf/Cyc`); B, C, D, I (`stmt/scf/Conj`). The fixed statement is `Open.SCF.SC` (entry SC) (`stmt/Open/StandardConj`); the existence of a triangulation is in double-negation form, as in HodgeConjR2.
 
 | Step | Statement | Status | Blocked on | Material needed | Modules |
 |------|-----------|--------|------------|-----------------|---------|
