@@ -1,6 +1,8 @@
 # Open Problems
 
-New here? [GETTING_STARTED.md](GETTING_STARTED.md) walks through a first pull request on a practice file in a few minutes.
+After cloning: run `scripts/get_cache.sh`, then `lake build` (about 20 seconds). Then open [Warmup/OnePlusOne.lean](Warmup/OnePlusOne.lean).
+
+New here? [GETTING_STARTED.md](GETTING_STARTED.md) walks through a first pull request on a practice file in a few minutes. AI agents: read [AGENTS.md](AGENTS.md) (also as [CLAUDE.md](CLAUDE.md)).
 
 **Contributions so far: [yoonsulee.org/contributions.html](https://yoonsulee.org/contributions.html)** ([CONTRIBUTIONS.md](CONTRIBUTIONS.md), [Contributions.pdf](https://github.com/Edward388/totality-open/releases/download/contributions/Contributions.pdf)) · Where it is open: [maps/](maps/) · Discussions: [Q&A](https://github.com/Edward388/totality-open/discussions/categories/q-a), [Working on](https://github.com/Edward388/totality-open/discussions/categories/working-on), [Ideas](https://github.com/Edward388/totality-open/discussions/categories/ideas)
 
