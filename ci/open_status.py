@@ -26,7 +26,7 @@ for k, l in enumerate(L):
     if not l.startswith("| "):
         continue
     c = [x.strip() for x in l.strip().strip("|").split("|")]
-    if len(c) > 3 and c[0] in done and (c[1] == "statement ready" or c[1].startswith("proved")):
+    if len(c) > 3 and c[0] in done and (c[1].startswith("statement ready") or c[1].startswith("proved")):
         tr, path = done[c[0]]
         c[1] = f"proved ({tr}) — [{path}]({path})"
         L[k] = "| " + " | ".join(c) + " |"

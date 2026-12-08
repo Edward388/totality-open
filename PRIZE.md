@@ -1,17 +1,17 @@
 # Prize
 
-Prize statements: LGL and SC (each is fixed as a Lean statement in `Open/` on the definitions of the chain; until then its status is "statement in progress — pull requests cannot be checked yet"):
+Prize statements: LGL and SC (each is fixed as a Lean statement in `Open/` on the definitions of the chain; until then its status is "statement in progress — pull requests cannot be checked yet"). SC is fixed: its prize statement is `Open.SCF.SC` in [Open/SCF.lean](Open/SCF.lean) (statement ready). LGL is still in progress:
 
-The prize statement will be fixed as a Lean proposition in Open/ before any claim can be made. Until then no submission for the prize can be checked.
+The LGL prize statement will be fixed as a Lean proposition in Open/ before any claim can be made. Until then no submission for the LGL prize can be checked.
 
 Nature of the two prize statements. SC asks whether each of the four forms (B, C, I, D) holds, so, like the Millennium Prize Problems, it is settled as true or false; the definitions it speaks of (Weil cohomology, algebraic cycles, homological and numerical equivalence) must first be built in the chain. LGL asserts that a correspondence exists, so formally it too is true or false, but a proof has to construct the correspondence, and its range is every number field F and every n, so no single case suffices. The check is the same for both: a submission is a Lean term whose type is the proposition fixed in `Open/`. The automatic checks do not distinguish between deciding and constructing; they check only that the proposition is proved.
 
 | Id | File | Statement | Status |
 |----|------|-----------|--------|
 | LGL | `Open/Langlands.lean` | general Langlands reciprocity for GL_n over every number field | statement in progress — pull requests cannot be checked yet |
-| SC | `Open/StandardConj.lean` | Grothendieck's standard conjectures B, C, I, D over ℂ for the classical (Betti) Weil cohomology | statement in progress — pull requests cannot be checked yet |
+| SC | `Open/SCF.lean` (`Open.SCF.SC`) | Grothendieck's standard conjectures B, C, I, D over ℂ for the classical (Betti) Weil cohomology | statement ready |
 
-A prize of USD 15,000 is offered for a Lean proof of Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology (entry SC), under the same conditions as the Langlands prize. Positive characteristic is not included. The prize also covers the category of motives (entry MOT), which follows from SC inside the chain — Grothendieck's unfinished programme included.
+A prize of USD 15,000 is offered for a Lean proof of Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology (entry SC), under the same conditions as the Langlands prize. The prize is for a proof of exactly the Lean statement `Open.SCF.SC` in [Open/SCF.lean](Open/SCF.lean): a submission is a Lean term of that type that passes the automated check. Positive characteristic is not included. The prize also covers the category of motives (entry MOT), which follows from SC inside the chain — Grothendieck's unfinished programme included.
 
 Both prizes (LGL and SC): Partial results are welcome and count toward the prize. The prize is paid once the complete statement is proved, and it is then divided among all contributors whose merged work the final proof depends on, as recorded by its import graph. The shares are decided by an independent panel, not by the author. Work published elsewhere does not qualify. The list of contributors a proof depends on is produced by `ci/contrib_deps.py` from the import graph of the final theorem. The author's own merged work counts in the import graph like anyone else's; the author's share is simply not paid out. The more of the ladder others build, the larger their share — and if the author's chain completes the proof alone, no prize is paid.
 
