@@ -8,7 +8,8 @@ way: Cook–Levin (`found/Pnp60`), search to decision (`found/Pnp86`), OWF ⇔ P
 (`found/Owf443`), one-way function ⇒ NP_RM ⊄ P_RM (`found/Owf447`), time hierarchies of the register machine
 (`found/Pnp260`, `Pnp268`), resolution, cutting-planes and bounded-depth Frege lower bounds (`found/Pnp101`,
 `Pnp131`, `Pnp175`), formula lower bounds up to Andreev's n^{2.5−o(1)} (`found/Pnp227`), the switching lemma
-(`found/Pnp374`), parity is not in AC0 (`found/Pnp419`; exponent n^(1/(2d+2)), weaker than Hastad's).
+(`found/Pnp374`), parity is not in AC0 (`found/Pnp419`; exponent n^(1/(2d+2)), weaker than Hastad's), majority is not in AC0
+(`found/Pnp421`, through the reduction `found/Pnp420`).
 
 | Step | What it shows | Where it is blocked | Material needed | Modules |
 |------|---------------|---------------------|-----------------|---------|
