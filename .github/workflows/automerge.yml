@@ -1,7 +1,11 @@
 # Merges a contribution pull request after its check passes (partial results included).
-# Runs in the base repository context but never checks out or runs pull request code: it reads the list of changed
-# paths from the API. It merges only an open, non-draft pull request whose head is the commit the check ran on and
-# whose changed paths are all .lean files under Contrib/<author's GitHub login>/ ('-' -> '_', u_ before a digit).
+# Safety rule: a pull request is merged automatically only when every path it changes (renames: old and new
+# path) is a .lean file under Contrib/<author's GitHub login>/ ('-' -> '_', u_ before a digit). A pull request
+# that changes anything else -- ci/, .github/, Open/, lakefile.toml, lake-manifest.json, lean-toolchain, scripts/,
+# documentation, another contributor's folder -- is never merged here: it is labelled "needs review" instead.
+# The path rule runs on the default branch, not in the pull request: workflow_run always runs this file as it is
+# on main, so a pull request that edits this file, the check workflow or ci/ cannot change the rule. It never
+# checks out or runs pull request code; it reads the list of changed paths from the API. No cache is read.
 # A merge by this workflow's token does not start push workflows: the contributions record listens for this
 # workflow's completion instead (contributions.yml, workflow_run).
 name: automerge
@@ -11,6 +15,7 @@ on:
     types: [completed]
 permissions:
   contents: write
+  issues: write
   pull-requests: write
 jobs:
   merge:
@@ -25,17 +30,31 @@ jobs:
           pr=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '.[0].number')
           [ -n "$pr" ] || pr=$(gh pr list -R "$REPO" --state open -L 200 --json number,headRefOid --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number" | head -n 1)
           [ -n "$pr" ] || { echo "no open pull request for $HEAD_SHA"; exit 0; }
-          gh pr view "$pr" -R "$REPO" --json state,isDraft,headRefOid,author > pr.json
-          [ "$(jq -r .state pr.json)" = OPEN ] || { echo "pull request $pr is not open"; exit 0; }
-          [ "$(jq -r .isDraft pr.json)" = false ] || { echo "pull request $pr is a draft: not merged"; exit 0; }
-          [ "$(jq -r .headRefOid pr.json)" = "$HEAD_SHA" ] || { echo "pull request $pr has moved on since this check"; exit 0; }
-          login=$(jq -r .author.login pr.json)
+          gh api "repos/$REPO/pulls/$pr" > pr.json
+          [ "$(jq -r .state pr.json)" = open ] || { echo "pull request $pr is not open"; exit 0; }
+          [ "$(jq -r .head.sha pr.json)" = "$HEAD_SHA" ] || { echo "pull request $pr has moved on since this check"; exit 0; }
+          login=$(jq -r .user.login pr.json)
+          nfiles=$(jq -r .changed_files pr.json)
           folder=$(printf '%s' "$login" | tr '-' '_'); case "$folder" in [0-9]*) folder="u_$folder";; esac
+          review() {
+            echo "pull request $pr: $1 -- needs review, not merged"
+            gh label create "needs review" -R "$REPO" --color fbca04 --description "not merged automatically: changes paths outside the author's Contrib folder" 2>/dev/null || true
+            gh pr edit "$pr" -R "$REPO" --add-label "needs review"
+            if ! gh api --paginate "repos/$REPO/issues/$pr/comments" --jq '.[].body' | grep -q '^Needs review:'; then
+              gh pr comment "$pr" -R "$REPO" -b "Needs review: not merged automatically. Only a pull request whose changed paths are all \`.lean\` files under \`Contrib/$folder/\` is merged automatically. $1"
+            fi
+            exit 0
+          }
           gh api --paginate "repos/$REPO/pulls/$pr/files" --jq '.[] | .filename, (.previous_filename // empty)' > files.txt
-          [ -s files.txt ] || { echo "no files"; exit 0; }
-          if grep -Ev "^Contrib/$folder/[A-Za-z0-9_/]+\.lean$" files.txt; then
-            echo "pull request $pr changes paths outside Contrib/$folder/: not a contribution, not merged"; exit 0
+          [ -s files.txt ] || review "The list of changed paths is empty."
+          # the files API lists at most 3000 entries: a list that does not account for every changed file is refused
+          listed=$(gh api --paginate "repos/$REPO/pulls/$pr/files" --jq '.[].filename' | wc -l | tr -d ' ')
+          [ "$listed" = "$nfiles" ] || review "The API listed $listed of $nfiles changed files."
+          if grep -Ev "^Contrib/$folder/[A-Za-z0-9_/]+\.lean$" files.txt > outside.txt; then
+            review "Paths outside \`Contrib/$folder/\`: $(head -n 20 outside.txt | paste -sd, -)."
           fi
+          [ "$(jq -r .draft pr.json)" = false ] || { echo "pull request $pr is a draft: not merged"; exit 0; }
+          gh pr edit "$pr" -R "$REPO" --remove-label "needs review" 2>/dev/null || true
           gh pr merge "$pr" -R "$REPO" --squash --match-head-commit "$HEAD_SHA" \
             --subject "Contribution by @$login (#$pr)" --body "Merged automatically after the check passed (Contrib/$folder/)."
           gh pr comment "$pr" -R "$REPO" -b "Merged into Contrib/$folder/. It is listed in CONTRIBUTIONS.md, Contributions.pdf (release 'contributions') and https://yoonsulee.org/contributions.html once the record is rebuilt (a few minutes). Merged contributions are not part of the main chain; the author may bring one in, with your name."

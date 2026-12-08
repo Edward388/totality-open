@@ -29,7 +29,7 @@ A pull request is checked automatically, and merged automatically when every che
 - `#print axioms` of each theorem lists nothing beyond Lean's three standard axioms; the result is recorded, and the pull request is labelled `constructive` (no theorem uses an axiom) or `classical`;
 - comments, docstrings and names are in English (no Hangul or other non-Latin scripts).
 
-A pull request that fails is closed with a link to the log: fix it and open a new one. A draft pull request is checked but not merged; mark it ready for review when you want it merged.
+A pull request that fails is closed with a link to the log: fix it and open a new one. A draft pull request is checked but not merged; mark it ready for review when you want it merged. A pull request that passes the check but changes any path other than `.lean` files under your own `Contrib/<your GitHub name>/` (for example `ci/`, `.github/`, `Open/`, `lakefile.toml`, `scripts/`, documentation or another contributor's folder) is never merged automatically: it is labelled `needs review`. This rule is applied by the workflow on `main`, which a pull request cannot change.
 
 In the description of the pull request, write one line `Name: ...` with the name to be shown: your real name, your GitHub handle (`@handle`), or `anonymous`. Without this line your GitHub handle is used.
 
