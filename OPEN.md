@@ -33,6 +33,7 @@ https://yoonsulee.org (page names follow the current build of the text).
 | T45 | statement ready | Yang–Mills | `Open.YangMills.T45` | Four-dimensional SU(2) Yang–Mills: along couplings beta_k → ∞ (lattice spacing 2^(-k), physical box side 2^(m_k + 1) with m_k ≥ k), the lattice Wilson theory has a continuum limit S of the renormalised action-density field which satisfies the Osterwalder–Schrader axioms, is non-trivial, and has a mass gap. (the SU(2) case; the Clay statement is T45C) | [Section 92, Yang–Mills](https://yoonsulee.org/v2se2.html) |
 | T21 | statement ready | Langlands | `Open.Langlands.T21` | At every prime π of prime norm in O_d (d = 1, 2, 7, 11) the relation matrix of Γ₀(π) loses rank only along the cuspidal and Eisenstein directions. | [Section 94, the determinant condition](https://yoonsulee.org/v15se1.html) |
 | G4b2 | statement ready | Langlands | `Open.Langlands.G4b2` | For every n ≥ 1 the n-th coefficient of η(z)²η(11z)² equals the n-th L-series coefficient of 11a. | [Section 94, the determinant condition](https://yoonsulee.org/v15se1.html) |
+| StandardConj | statement ready | Standard conjectures | `Open.SCF.StandardConj` | Every smooth projective complex variety is not without a triangulation, and for every triangulation the standard conjectures B (Lefschetz type), C (Künneth type), D (homological = numerical equivalence) and I (Hodge index type) hold, with all the cycles, Poincaré-dual forms and integrals used existing. | [SCF](https://yoonsulee.org) |
 
 ## Entries whose Lean statement is in progress
 
