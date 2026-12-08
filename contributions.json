@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08 03:52 UTC",
- "commit": "64326b1d2e101d352a89bbabec02249def79c0fd",
+ "generated": "2026-12-08 15:48 UTC",
+ "commit": "812ba6d54713b0284927f88b31f8a61831f72e28",
  "repository": "Edward388/totality-open",
  "contributors": [
   {
@@ -268,7 +268,8 @@
        "track": "constructive"
       }
      ],
-     "imports_from": []
+     "imports_from": [],
+     "share": "counted"
     }
    ]
   }
