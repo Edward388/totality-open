@@ -14,6 +14,7 @@ Use the Lean version pinned in `lean-toolchain` as it is; do not change it.
 - Add new `.lean` files only under `Contrib/<your GitHub name>/` (a `-` in the name becomes `_`).
 - The first docstring or comment of each file has the line `Map step: <MAP>/<step>` (for example `Map step: PNP/O1`), or `Map step: none`.
 - No `sorry`, `admit` or new `axiom`.
+- Contributions must be new. Work that redoes, restates, renames or rearranges something already proved — in the main chain (see "Proved along the way" in maps/) or in an earlier merged contribution — may still be merged, but it is excluded when prize shares are computed. If two contributors prove the same step independently, the earlier merged one counts. The panel decides disputed cases.
 - Do not edit `Open/`, `ci/`, `.github/`, `lakefile.toml`, or any other folder (including other contributors' folders). A pull request that changes anything outside your own `Contrib/` folder is not merged automatically.
 
 ## Check before opening a pull request

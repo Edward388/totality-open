@@ -7,7 +7,7 @@ name: contributions
 on:
   push:
     branches: [main]
-    paths: ['Contrib/**', 'ci/contrib_*.py', 'ci/decls.lean', '.github/workflows/contributions.yml']
+    paths: ['Contrib/**', 'maps/**', 'ci/contrib_*.py', 'ci/decls.lean', '.github/workflows/contributions.yml']
   workflow_dispatch:
   workflow_run:
     workflows: [automerge]

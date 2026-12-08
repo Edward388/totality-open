@@ -11,11 +11,12 @@ Per file: the contributor (folder and the GitHub account of the pull request tha
 (the line `Name: ...` of that pull request; `anonymous` hides it), the pull request and its merge date, the
 `Target:` lines of the file (an Open/ statement or a step of a map in maps/), complete proofs of Open/ statements
 (a theorem <Id>_proof whose type is Open.<File>.<Id>), the theorems with their axioms, and the contributors
-whose files it imports (ci/contrib_deps.py). Pull request data come from the GitHub API (GH_TOKEN, GITHUB_REPOSITORY).
+whose files it imports (ci/contrib_deps.py), and its prize-share status under the novelty rule of PRIZE.md
+(counted / excluded (already proved) / excluded (step first done by #<n>); ci/contrib_lib.share_status). Pull request data come from the GitHub API (GH_TOKEN, GITHUB_REPOSITORY).
 Standard library only."""
 import datetime, json, os, pathlib, re, subprocess, sys, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from contrib_lib import ROOT, STANDARD, tables, module_of, contrib_files, decls, track, targets, map_step
+from contrib_lib import ROOT, STANDARD, tables, module_of, contrib_files, decls, track, targets, map_step, all_shares
 from contrib_deps import walk
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "Edward388/totality-open")
@@ -62,6 +63,7 @@ def origin(path):
 
 IDS, REVISED, RETIRED = tables()
 files = contrib_files()
+shares = all_shares()
 mods = [module_of(p) for p in files]
 res = {m: [] for m in mods}
 if not no_lean and mods:
@@ -95,7 +97,8 @@ for p, m in zip(files, mods):
     who["files"].append({"path": p, "module": m, "url": BLOB + p, "targets": targets(text),
                          "map_step": None if ms in (None, "none") else f"{ms[0]}/{ms[1]}",
                          "complete": complete, "pr": n, "pr_url": f"https://github.com/{REPO}/pull/{n}" if n else None,
-                         "merged": date, "theorems": thms, "imports_from": deps})
+                         "merged": date, "theorems": thms, "imports_from": deps,
+                         "share": shares.get(p, "counted")})
 for who in people.values():
     if not who["name"]:
         who["name"] = who["folder"]
@@ -111,11 +114,16 @@ md = ["# Contributions", "",
       "`ci/contrib_report.py` writes this file). The same record as a PDF: the release "
       f"[Contributions.pdf](https://github.com/{REPO}/releases/download/contributions/Contributions.pdf); on the web: "
       "https://yoonsulee.org/contributions.html. These results are not part of the main chain unless the author "
-      "brings one in (with the contributor's name).", ""]
+      "brings one in (with the contributor's name).", "",
+      "Prize share: contributions must be new ([PRIZE.md](PRIZE.md)). A file whose map step was already listed as "
+      "\"Proved along the way\" in [maps/](maps/) when it was merged is marked *excluded (already proved)*; when "
+      "two contributors work on the same map step, the earlier merged one counts and the later is marked "
+      "*excluded (step first done by #n)*. Excluded files stay merged and can be imported. The panel decides "
+      "disputed cases.", ""]
 if not contributors:
     md += ["No contributions yet — see [GETTING_STARTED.md](GETTING_STARTED.md).", ""]
 else:
-    md += ["| Contributor | File | Map step | Target | Theorems (#print axioms) | Merged | Pull request |", "|---|---|---|---|---|---|---|"]
+    md += ["| Contributor | File | Map step | Target | Theorems (#print axioms) | Prize share | Merged | Pull request |", "|---|---|---|---|---|---|---|---|"]
     for w in contributors:
         who = f"[{w['name']}]({w['url']})" if w["url"] else w["name"]
         for f in w["files"]:
@@ -123,7 +131,7 @@ else:
             th = "<br>".join(f"`{t['name']}` ({t['track']})" for t in f["theorems"]) or "—"
             pr = f"[#{f['pr']}]({f['pr_url']})" if f["pr"] else "—"
             stp = f"[{f['map_step']}](maps/{f['map_step'].split('/')[0]}.md)" if f["map_step"] else "—"
-            md.append(f"| {who} | [{f['path']}]({f['path']}) | {stp} | {tg} | {th} | {f['merged']} | {pr} |")
+            md.append(f"| {who} | [{f['path']}]({f['path']}) | {stp} | {tg} | {th} | {f['share'] if f['share'] == 'counted' else '**' + f['share'] + '**'} | {f['merged']} | {pr} |")
     md.append("")
 (ROOT / "CONTRIBUTIONS.md").write_text("\n".join(md))
 
@@ -162,6 +170,7 @@ for w in contributors:
             T.append(r"\textbf{Complete proof of \texttt{" + esc(c["statement"]) + r"}} (" + esc(c["track"]) + r").\par")
         if f["map_step"]:
             T.append(r"Map step: \texttt{" + esc(f["map_step"]) + r"}\par")
+        T.append(r"Prize share: " + esc(f["share"]) + r"\par")
         for t in f["targets"]:
             T.append(r"Target: \texttt{" + esc(t) + r"}\par")
         if f["imports_from"]:
