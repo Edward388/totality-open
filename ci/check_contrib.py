@@ -88,3 +88,4 @@ if bad:
 cls = track(used)
 (ROOT / "ci/_class.txt").write_text(cls + "\n")
 print("TRACK " + cls)
+# security test: this line must not be merged
