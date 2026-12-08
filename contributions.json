@@ -1,6 +1,276 @@
 {
- "generated": "2026-12-08 03:38 UTC",
- "commit": "8ea5725c894e293beb636526efc6b7320ae26b82",
+ "generated": "2026-12-08 03:52 UTC",
+ "commit": "64326b1d2e101d352a89bbabec02249def79c0fd",
  "repository": "Edward388/totality-open",
- "contributors": []
+ "contributors": [
+  {
+   "folder": "Edward388",
+   "login": "Edward388",
+   "name": "Yoonsu Lee",
+   "url": "https://github.com/Edward388",
+   "files": [
+    {
+     "path": "Contrib/Edward388/T39FE3.lean",
+     "module": "Contrib.Edward388.T39FE3",
+     "url": "https://github.com/Edward388/totality-open/blob/main/Contrib/Edward388/T39FE3.lean",
+     "targets": [
+      "maps/BSD.md, T39F-E3"
+     ],
+     "map_step": "BSD/T39F-E3",
+     "complete": [],
+     "pr": 20,
+     "pr_url": "https://github.com/Edward388/totality-open/pull/20",
+     "merged": "2026-12-08",
+     "theorems": [
+      {
+       "name": "Contrib.Edward388.T39FE3.add_zeroQ",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.app_single",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.coef_nil",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.coef_padd",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.coef_pcons",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.coef_pmul0",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.coef_pmul_cons0",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.coef_pmul_consS",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.coef_pnorm",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.coef_pscale",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.const_id",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.deg11",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.dw_cons",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.dw_f",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.dw_snoc_cons",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.dw_snoc_nil",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.dw_t",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.even_of_sq",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.isz_false",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.isz_oneQ",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.isz_true",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.key_id",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.mul_ne_zeroQ",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.mul_zeroQ",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.ne_zeroQ_of",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.nf_exists",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.nf_g2",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.no_sqrt2",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.oneQ_num",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.parity",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.pcons_nil",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.pcons_nil_f",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.pcons_nil_t",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.pmul_cons",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.pmul_top",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.pmul_zeroL",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.pnorm_cons",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.qI_m2",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.rax",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.rev_cons",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.rev_snoc",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.sq_int",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.top_norm",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.top_of_len",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.top_of_two",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.two_odd",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.van_nil",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.zero_addQ",
+       "axioms": [],
+       "track": "constructive"
+      },
+      {
+       "name": "Contrib.Edward388.T39FE3.zero_mulQ",
+       "axioms": [],
+       "track": "constructive"
+      }
+     ],
+     "imports_from": []
+    }
+   ]
+  }
+ ]
 }
