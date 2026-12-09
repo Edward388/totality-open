@@ -22,7 +22,12 @@ L^a ε L^s span all endomorphisms (`lang/SCProjSp`). Simplicial cochains: Alexan
 associativity and unit (`lang/SimpCup`), coboundary and Leibniz rule (`lang/SimpCob`), Steenrod's cup-1 and graded
 commutativity up to a coboundary (`lang/SimpCup1`, `lang/SimpCup1S`, `lang/SimpCup1D`, `lang/SimpCup1E`,
 `lang/SimpCup1F`, `lang/SimpCup1P`, `lang/SimpCup1T`, `lang/SimpCup1C`, `lang/SimpCup1G`), vertex reversal
-(`lang/SimpRev`, `lang/SimpRevCob`).
+(`lang/SimpRev`, `lang/SimpRevCob`). Simplicial (co)homology tools by agent4 (lib_shared copies): cap product and its
+boundary formula, cap on classes and with fundamental cycles (`lib/SimpCap`, `lib/CapCohom`, `lib/CapFund`), cup on classes
+(`lib/CupCohom`), dd = 0 (`lib/SimpCobCob`), fundamental cycles of simplex boundaries and pseudomanifolds
+(`lib/SphereFund`, `lib/PseudoFund`), simplicial maps and functoriality (`lib/SimpCochainMap`, `lib/PullCohom`), cones and
+relative cochains (`lib/ConeVertex`, `lib/ConeRel`, `lib/RelCochain`), cross product (`lib/CrossProd`, `lib/CrossAssoc`),
+prism homotopy invariance (`lib/PrismSum`, `lib/Prism`, `lib/PrismCohom`).
 
 | Step | Statement | Status | Blocked on | Material needed | Modules |
 |------|-----------|--------|------------|-----------------|---------|
