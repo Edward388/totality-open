@@ -26,8 +26,8 @@ commutativity up to a coboundary (`lang/SimpCup1`, `lang/SimpCup1S`, `lang/SimpC
 boundary formula, cap on classes and with fundamental cycles (`lib/SimpCap`, `lib/CapCohom`, `lib/CapFund`), cup on classes
 (`lib/CupCohom`), dd = 0 (`lib/SimpCobCob`), fundamental cycles of simplex boundaries and pseudomanifolds
 (`lib/SphereFund`, `lib/PseudoFund`), simplicial maps and functoriality (`lib/SimpCochainMap`, `lib/PullCohom`), cones and
-relative cochains (`lib/ConeVertex`, `lib/ConeRel`, `lib/RelCochain`), cross product (`lib/CrossProd`, `lib/CrossAssoc`),
-prism homotopy invariance (`lib/PrismSum`, `lib/Prism`, `lib/PrismCohom`).
+relative cochains (`lib/ConeVertex`, `lib/ConeRel`, `lib/RelCochain`), cross product (`lib/CrossProd`, `lib/CrossAssoc`, `lib/CrossDiag`, `lib/CrossAdd`, `lib/CrossClass`),
+prism homotopy invariance (`lib/PrismSum`, `lib/Prism`, `lib/PrismCohom`, `lib/PrismNat`).
 
 | Step | Statement | Status | Blocked on | Material needed | Modules |
 |------|-----------|--------|------------|-----------------|---------|
