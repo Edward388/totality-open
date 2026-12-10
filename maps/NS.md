@@ -11,7 +11,8 @@ residual at most h^4; replaces `stmt/NSCN`). Proved along the way (no axioms): e
 the window chain (`ns/WindowClosed`, `ns/WindowClosedP`, `ns/GlobalCauchyP`), shell locality of triads
 (`ns/ShellCouple`), the high-shell run (`ns/HighRun`, `ns/CondHigh`), and the window closeness with hypotheses only
 on the window (`ns/CloseFourN` and the bounded-time chain `ns/GoodGronN` ... `ns/CloseAssembleN`), and the window
-closeness for every tolerance with the cutoffs chosen (G795-C3L-3d-5: `ns/CloseWindowA`, `ns/C2Choose`, `ns/CloseArch`).
+closeness for every tolerance with the cutoffs chosen (G795-C3L-3d-5: `ns/CloseWindowA`, `ns/C2Choose`, `ns/CloseArch`), with R_c chosen first (G795-C3L-3e:
+`ns/CloseArchC`).
 
 | Step | What it shows | Where it is blocked | Material needed | Modules |
 |------|---------------|---------------------|-----------------|---------|
@@ -19,7 +20,6 @@ closeness for every tolerance with the cutoffs chosen (G795-C3L-3d-5: `ns/CloseW
 | G795 | for every datum and viscosity there is B with enstrophy of the explicit Galerkin run at most B, uniformly in the truncation | same as G852e2: the local window length shrinks with the enstrophy level, so the windows need not reach the time after which the data are small | a truncation-uniform a priori bound of the enstrophy level Zb on [0, t2] | `stmt/NS`, `ns/GlobalCauchyP`, `ns/WindowClosedP`, `ns/LocalCauchyP` |
 | G795cnR | the same bound for Crank–Nicolson runs with residual at most h^4, together with the existence of such a run | existence part is NS-CN1; the bound part is G795 | NS-CN1, G795 | `stmt/NSCNR` |
 | NS-CN1 | for every truncation and datum a Crank–Nicolson run with residual at most h^4 exists | the implicit midpoint step is quadratic, its exact solution is in general irrational | a contraction (or Newton) iteration over the rationals with explicit bounds for small h, stopped at residual h^4 | `ns/CNUnique3`, `ns/CNSmall`, `stmt/NSCNR` |
-| G795-C3L-3e | the window closeness with R_c and t_0 also chosen: there are R_c, t_0 such that for every window length n allowed by the level of the datum and every Y > 0 some cutoff R_b gives Q_n(a - b) at most 4Y | the pieces are proved (`ns/CloseArch` with R_c, t_0 given, `ns/C2Choose` for the beta inputs); open: the assembly and the nonnegativity of alphaBar and of the level abLevel from the data | the nonnegativity lemmas and the combined statement | `ns/CloseArch`, `ns/C2Choose`, `ns/AlphaBar`, `ns/WindowClose` |
 | bad_step_palin (G795-P) | a truncation-uniform bound M for Z + A/(K+2)^2 on bad steps (an L^2_t H^2 bound on bad steps) | absorption and the optimal Agmon cut both reduce back to it; measured cutoff-convergent on Taylor–Green, no bad steps on Kerr | an H^2 time-sum estimate on bad steps that does not depend on the truncation | `ns/CondHigh`, `ns/HighRun`, `ns/BadSplit`, `open/OPEN_LEMMAS_NS` |
 | G852e2 | the same Zb, E_A, E_B at every window start on [0, t4] | this is the main problem in window form | as for G795 | `ns/WindowClosed`, `ns/WindowClosedP` |
 | 2½D-H1 | an H^1 bound for theta = u_z in the 2½D class (horizontal part planar) | the production term is a gradient-growth term and needs a Gronwall bound | a Gronwall inequality with the planar enstrophy budget as the rate | `ns/PassiveZ`, `ns/Decouple25` |
