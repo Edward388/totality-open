@@ -4,7 +4,7 @@ The open steps of each part of the work, copied read-only from the main chain (t
 
 | Part | Map | State |
 |---|---|---|
-| P versus NP | [PNP.md](PNP.md) | published |
+| P versus NP | [PNP.md](PNP.md) | being written |
 | Motives ladder | [MOTIVES.md](MOTIVES.md) | published |
 | Langlands | [LANGLANDS.md](LANGLANDS.md) | published |
 | Standard conjectures | [SC.md](SC.md) | published |
