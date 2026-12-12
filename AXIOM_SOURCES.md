@@ -27,7 +27,8 @@ else, Lean or not) and **Lean hypothesis names** (how a theorem receives it).
   Gödel–Gentzen, T66); found/FOClassical.lean (2-valued first-order completeness, T208).
 - Lean hypothesis names: `(lem : ∀ p : Prop, p ∨ ¬ p)` (ZF, HOL, Epsilon, Markov, Plural,
   MetaFrameworks); `K : CP.Classical'` field `K.lem` (found/ClassicalPoint.lean; used by 178 files);
-  `Prp.Boolean OmegaHA` (HOIL, ETCS `boolean_of`).
+  `Prp.Boolean OmegaHA` (HOIL, ETCS `boolean_of`); a single instance `(lem : A ∨ ¬A)` or `(lem : A ∨ ∃ L, …)` for one
+  case split (found/Pnp794.lean `kannan`, found/Pnp1080.lean `kannan_rm2`: "NP has small circuits or not").
 
 ## AS-AC — choice (choice function / choice operator, dependent choice, König, Zorn)
 - Derived at: found/Epsilon.lean `Epsilon.choice` (ε-operator ⇒ choice functions, T214);
