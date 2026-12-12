@@ -9,6 +9,8 @@ Each entry with a statement file is a Lean `Prop` in `Open/`. A complete proof i
 the main chain (`found/`, `lib/`, `FTAChain.lean`; `W1/`, `W2/`, `W3/` for the statements of the other parts of the chain). Links point to the sections of the main text at
 https://yoonsulee.org (page names follow the current build of the text).
 
+Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/totality-chain) holds every committed Lean file of the main chain (one Lake project per working copy, the same version as the paper's Lean appendix); clone it and run `lake build` to check any proof and `#print axioms` to see its axioms.
+
 ## Entries with a Lean statement (pull requests accepted)
 
 | Id | Status | Area | Statement | One line | Main text |

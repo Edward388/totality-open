@@ -1,5 +1,7 @@
 # Contributing
 
+Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/totality-chain) holds every committed Lean file of the main chain (one Lake project per working copy, the same version as the paper's Lean appendix); clone it and run `lake build` to check any proof and `#print axioms` to see its axioms.
+
 This repository accepts only Lean files, through pull requests; acceptance is decided by the automatic checks alone. Discussions: [Q&A](https://github.com/Edward388/totality-open/discussions/categories/q-a) for questions, [Working on](https://github.com/Edward388/totality-open/discussions/categories/working-on) to say in one line which statement or map step you are doing (so that work does not overlap), [Ideas](https://github.com/Edward388/totality-open/discussions/categories/ideas) for suggestions.
 
 Contributions form a parallel world next to the main chain. Each contributor has a folder `Contrib/<your GitHub name>/`, and results are built up step by step: a pull request does not have to prove a whole statement of `OPEN.md` — a single lemma toward it is merged as well. Merged results can be imported by everyone, so contributors build on each other's work.

@@ -1,5 +1,7 @@
 # Guide for AI agents (and people) working in this repository
 
+Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/totality-chain) holds every committed Lean file of the main chain (one Lake project per working copy, the same version as the paper's Lean appendix); clone it and run `lake build` to check any proof and `#print axioms` to see its axioms.
+
 ## Build
 1. `scripts/get_cache.sh` (downloads the build of main for your checkout, if one exists)
 2. `lake build` (about 20 seconds with the cache)
