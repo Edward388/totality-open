@@ -40,7 +40,7 @@ Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/t
 
 ## Entries whose Lean statement is in progress
 
-The objects these problems speak about (number fields, adeles, automorphic representations, l-adic Galois representations, Weil cohomology theories, motives) are
+The objects these problems speak about (number fields, adeles, automorphic representations, l-adic Galois representations, Weil cohomology theories, l-adic étale cohomology, motives) are
 being defined inside the chain (Lean 4 core, no axioms). Each entry gets a fixed statement file in `Open/`
 on the concrete definitions of the chain; until then pull requests for it cannot be checked.
 
@@ -48,5 +48,6 @@ on the concrete definitions of the chain; until then pull requests for it cannot
 |----|--------|------|----------|-----------|
 | LGL | statement in progress — pull requests cannot be checked yet (prize) | Langlands | General reciprocity: for every number field F and every n, regular algebraic cuspidal automorphic representations of GL_n over F correspond to irreducible geometric l-adic Galois representations of F, with matching Frobenius and Satake polynomials at almost all places. The definitions (number fields, adeles, automorphic forms, absolute Galois groups, l-adic representations) are being built in the chain. | [Section 79, General Reciprocity](https://yoonsulee.org/ref/sec-general-reciprocity.html) |
 | MOT | statement in progress — pull requests cannot be checked yet (prize, together with SC) | Motives | The category of pure motives over ℂ (characteristic 0), for the classical (Betti) Weil cohomology: a semisimple abelian rigid tensor category of motives with morphisms the numerical correspondences, through which the Betti cohomology factors by an exact faithful tensor realization; once the standard conjectures (SC) are proved, this follows inside the chain; the prize requires a proof of this entry as well as of SC. | [Section 83, Motives Ladder](https://yoonsulee.org/ref/sec-mot.html) |
+| SCp | statement in progress — pull requests cannot be checked yet | Motives | Grothendieck's standard conjectures over every field, for ℓ-adic étale cohomology: Lefschetz type (B), Künneth type (C), Hodge type (I), and homological = numerical equivalence (D). Together with SC (over ℂ) this gives the standard conjectures over all fields; in positive characteristic they imply the Riemann hypothesis for varieties over finite fields (Weil), Grothendieck's original route. Requires ℓ-adic étale cohomology in the chain (shared with the Shimura-variety stage of LGL). | [Section 84, Standard Conjectures](https://yoonsulee.org/ref/sec-sc.html) |
 
 Problems in the main chain: if you find a problem in a proof, a definition or the text of the main chain (not a statement in Open/), write to yoonlee9302@gmail.com with the file or section and a short description. Corrections to statements in Open/ are still made by pull request.
