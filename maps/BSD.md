@@ -21,6 +21,7 @@ directions (`bsd/T39n1`), no point with y ≠ 0 on E_2 and the case n = 2 of T39
 | T39F-E4 | every E/Q with nonzero discriminant is isomorphic over Z to a minimal model | only y^2 = x^3 - x is done | a reduction of the discriminant valuation at each prime (Tate's algorithm in the chain) | `bsd/MinE1`, `stmt/bsdf/Curve` |  |
 | G854c | a second independent point for the remaining 474 n of root number +1 where only one generator is known | searches on the 2-isogenous curves at effort 4 find no second point | a 4-cover search (two quadrics from a 2-cover quartic) with point search on Kamiak; points then checked in Lean | `bsd/Rank2Heeg*`, `bsd/Rank2Big*` |  |
 | R1-gap, R2-gap, P3' | the formula at every p for rank at most 1 (R1); analytic rank r ≥ 2 implies rank ≥ r and Sha finite (R2); the Hasse bound for every p (P3') | R1 and R2 are open in general; P3' is classical but not yet in the chain | for P3': a hand proof of the Hasse bound over F_p | `open/OPEN_LEMMAS_BSD` |  |
+| T39F-E1c-4-13opp | The cover cov E = [L9, L6] sends the pair (P, -P) to O when s' = 2y + a1 x + a3 is nonzero (six-term value [0 : s'^3 : 0], nine-term value with X = Z = 0) | Proved (bsd/MapsOpp.maps_opp) | -- | bsd/MapsOpp |  |
 
 Contributions to steps not in the tables above:
 
