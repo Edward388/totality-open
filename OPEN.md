@@ -38,6 +38,7 @@ Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/t
 | T21 | statement ready | Langlands | `Open.Langlands.T21` | At every prime π of prime norm in O_d (d = 1, 2, 7, 11) the relation matrix of Γ₀(π) loses rank only along the cuspidal and Eisenstein directions. | [Section 95, the determinant condition](https://yoonsulee.org/ref/sec-det.html) |
 | G4b2 | statement ready | Langlands | `Open.Langlands.G4b2` | For every n ≥ 1 the n-th coefficient of η(z)²η(11z)² equals the n-th L-series coefficient of 11a. | [Section 95, the determinant condition](https://yoonsulee.org/ref/sec-det.html) |
 | SC | statement ready (prize, together with MOT) | Motives | `Open.SCF.SC` | Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology: Lefschetz type (B), Künneth type (C), Hodge type (I), and homological = numerical equivalence (D); positive characteristic (ℓ-adic) is out of scope. | [Section 84, Standard Conjectures](https://yoonsulee.org/ref/sec-sc.html) |
+| HodgeConjR4 | statement ready | Hodge | `Open.HodgeF.HodgeConjR4` | No smooth projective complex variety is without a triangulation staying away from 0, and for every such triangulation every rational Hodge class is a rational linear combination of classes of algebraic cycles, integrals as Riemann nets. | [Section 82, Hodge](https://yoonsulee.org/ref/sec-hodge.html) |
 
 ## Entries whose Lean statement is in progress
 
