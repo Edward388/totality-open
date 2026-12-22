@@ -1,0 +1,41 @@
+/-
+  stmt/hodgef/CycleN.lean — cycles without the augmentation.
+  stmt/hodgef/Chains.bd sends a vertex [v] to the empty simplex [] (the augmented boundary), so IsCycle K 0 γ asks
+  Σ q_v = 0 and a single point is never a 0-cycle. Homology classes of algebraic cycles use the plain boundary,
+  in which every 0-chain is a cycle. Here the boundary condition is read only on nonempty simplices:
+    IsCycleN K d γ      γ is a d-chain of K whose boundary has coefficient 0 on every nonempty simplex
+    HodgeCycle4         HodgeCycle3 with IsCycleN
+    AlgCycle5           AlgCycle4 with IsCycleN for the signed top simplices
+  For d ≥ 1 IsCycleN and IsCycle agree (the boundary of a d-simplex has no empty face); they differ only for d = 0.
+  Definitions only. Lean 4 core plus stmt/HodgeConjR4.
+-/
+import W2.stmt.HodgeConjR4
+
+namespace Open.HodgeF
+open LibRat Open.RQ
+
+/-- γ is a d-cycle of K for the plain (non-augmented) boundary. -/
+def IsCycleN (K : List Simp) (d : Nat) (γ : Chain) : Prop :=
+  ChainOf K d γ ∧ ∀ s, s ≠ [] → coeffOf (bd γ) s = zeroQ
+
+/-- γ is a rational Hodge cycle of degree 2m (plain boundary, integrals as nets). -/
+def HodgeCycle4 (N : Nat) (eqs : List CPoly) (T : Triang) (m : Nat) (γ : Chain) : Prop :=
+  IsCycleN T.K (2 * m) γ ∧
+  ∀ ω : Form, BasicForm2 N ω → InFm1 m ω → ClosedOnN N eqs (2 * m) ω → NetEq (chainNet T γ ω) zeroNet
+
+/-- Z is an algebraic cycle as in AlgCycle4, its signed top simplices a cycle for the plain boundary. -/
+def AlgCycle5 (N : Nat) (eqs : List CPoly) (m : Nat) (Z : ZData) : Prop :=
+  (∀ f, f ∈ eqs → f ∈ Z.eqsZ) ∧ (∀ f, f ∈ Z.eqsZ → (∀ c, c ∈ f → CauchyC c.1) ∧ ∃ d, HomogC f d) ∧
+  IsTriangS N Z.eqsZ Z.TZ ∧
+  (∀ e, e ∈ Z.top → e.1 ∈ Z.TZ.K ∧ e.1.length = 2 * m + 1) ∧
+  (∀ s, s ∈ Z.TZ.K → s.length = 2 * m + 1 → ∃ b, (s, b) ∈ Z.top) ∧
+  (∀ s, s ∈ Z.TZ.K → ∃ e, e ∈ Z.top ∧ ∀ v, v ∈ s → v ∈ e.1) ∧
+  (∀ e, e ∈ Z.top → ∃ c, PosQ c ∧ ∃ K0, ∀ k, K0 ≤ k → ∃ K, ∀ n, K ≤ n →
+      leQ c (let w := (gmul (uM m) (intNet (Z.TZ.sig e.1) (volForm N m) k n)).1; if e.2 then w else negQ w)) ∧
+  IsCycleN Z.TZ.K (2 * m) (Z.top.map (fun e => (e.1, if e.2 then oneQ else negQ oneQ)))
+
+end Open.HodgeF
+
+#print axioms Open.HodgeF.IsCycleN
+#print axioms Open.HodgeF.HodgeCycle4
+#print axioms Open.HodgeF.AlgCycle5
