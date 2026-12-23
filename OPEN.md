@@ -30,6 +30,7 @@ Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/t
 | NSFull | statement ready | Navier–Stokes | `Open.NS.NSFull` | Clay form (B), period 2π, ν = 1: every smooth real divergence-free datum on the three-dimensional torus has a global smooth solution of the Navier–Stokes equations. | [Section 80, Navier–Stokes](https://yoonsulee.org/ref/sec-ns.html) |
 | G795 | statement ready | Navier–Stokes | `Open.NS.G795` | Truncation- and step-uniform enstrophy bound for the concrete Galerkin scheme. | [Section 80, Navier–Stokes](https://yoonsulee.org/ref/sec-ns.html) |
 | G795cnR | statement ready | Navier–Stokes | `Open.NS.G795cnR` | Approximate CN runs exist, and every one has a truncation- and step-uniform enstrophy bound. | [Section 80, Navier–Stokes](https://yoonsulee.org/ref/sec-ns.html) |
+| G795cnR2 | statement ready | Navier–Stokes | `Open.NS.G795cnR2` | Good approximate CN runs exist, and every one has a truncation- and step-uniform enstrophy bound. | [Section 80, Navier–Stokes](https://yoonsulee.org/ref/sec-ns.html) |
 | T39a | statement ready | BSD | `Open.BSD.T39a` | Tunnell's criterion: a rational point with y ≠ 0 forces A = 2B. | [Section 81, Birch–Swinnerton-Dyer](https://yoonsulee.org/ref/sec-bsd.html) |
 | T39b | statement ready | BSD | `Open.BSD.T39b` | The converse, the BSD direction for E_n: A = 2B gives a rational point with y ≠ 0. | [Section 81, Birch–Swinnerton-Dyer](https://yoonsulee.org/ref/sec-bsd.html) |
 | T39 | statement ready | BSD | `Open.BSD.T39` | N squarefree is congruent (E_n has a point with y ≠ 0) exactly when A = 2B. | [Section 81, Birch–Swinnerton-Dyer](https://yoonsulee.org/ref/sec-bsd.html) |
@@ -40,7 +41,6 @@ Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/t
 | T21 | statement ready | Langlands | `Open.Langlands.T21` | At every prime π of prime norm in O_d (d = 1, 2, 7, 11) the relation matrix of Γ₀(π) loses rank only along the cuspidal and Eisenstein directions. | [Section 95, the determinant condition](https://yoonsulee.org/ref/sec-det.html) |
 | G4b2 | statement ready | Langlands | `Open.Langlands.G4b2` | For every n ≥ 1 the n-th coefficient of η(z)²η(11z)² equals the n-th L-series coefficient of 11a. | [Section 95, the determinant condition](https://yoonsulee.org/ref/sec-det.html) |
 | SC | statement ready (prize, together with MOT) | Motives | `Open.SCF.SC` | Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology: Lefschetz type (B), Künneth type (C), Hodge type (I), and homological = numerical equivalence (D); positive characteristic (ℓ-adic) is out of scope. | [Section 84, Standard Conjectures](https://yoonsulee.org/ref/sec-sc.html) |
-| G795cnR2 | statement ready | Navier–Stokes | `Open.NS.G795cnR2` | Good approximate CN runs exist, and every one has a truncation- and step-uniform enstrophy bound. | [Section 80, Navier–Stokes](https://yoonsulee.org/ref/sec-ns.html) |
 
 ## Entries whose Lean statement is in progress
 
