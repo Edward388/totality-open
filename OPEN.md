@@ -42,6 +42,8 @@ Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/t
 | G4b2 | statement ready | Langlands | `Open.Langlands.G4b2` | For every n ≥ 1 the n-th coefficient of η(z)²η(11z)² equals the n-th L-series coefficient of 11a. | [Section 95, the determinant condition](https://yoonsulee.org/ref/sec-det.html) |
 | SC | statement ready (prize, together with MOT) | Motives | `Open.SCF.SC` | Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology: Lefschetz type (B), Künneth type (C), Hodge type (I), and homological = numerical equivalence (D); positive characteristic (ℓ-adic) is out of scope. | [Section 84, Standard Conjectures](https://yoonsulee.org/ref/sec-sc.html) |
 | G795cnR3 | statement ready | Navier–Stokes | `Open.NS.G795cnR3` | For every truncation and step count past N0 some good approximate CN run keeps the enstrophy below a bound B that depends only on the datum, nu and T. | [Section 80, Navier–Stokes](https://yoonsulee.org/ref/sec-ns.html) |
+| T39fullOrdR2 | statement ready | BSD | `Open.BSDF.T39fullOrdR2` | Every elliptic curve over ℚ has a minimal model E′, L(E′, s) is entire and ord_{s=1} L(E′, s) = rank E′(ℚ) (the same statement as T39fullOrdR). | [Section 81, Birch–Swinnerton-Dyer](https://yoonsulee.org/ref/sec-bsd.html) |
+| T39fullR2 | statement ready | BSD | `Open.BSDF.T39fullR2` | The Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula, for a minimal model E′ of every elliptic curve E over ℚ, with #Ш ≥ 1 counted by ShaCountR. | [Section 81, Birch–Swinnerton-Dyer](https://yoonsulee.org/ref/sec-bsd.html) |
 
 ## Entries whose Lean statement is in progress
 

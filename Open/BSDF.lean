@@ -1,58 +1,41 @@
 /-
-  stmt/T39FullR.lean — the full Birch and Swinnerton-Dyer conjecture (T39fullR, and its rank part T39fullOrdR) as
-  fixed open statements for every elliptic curve over ℚ; replaces stmt/T39Full.lean (T39full, T39fullOrd).
-  Why it replaces it:
-    (1) T39full and T39fullOrd assumed "Minimal E" (stmt/bsdf/Curve). No curve is proved minimal in the chain, so
-        both could hold vacuously. Here the hypothesis is only that E is an integral Weierstrass equation with
-        Δ ≠ 0, and the minimal model is part of the conclusion: there is E′ with Minimal E′ and an integral change
-        of variables (u, r, s, t), u ≠ 0, from E′ to E (IsoZ), and the statement is made for E′.
-    (2) In T39full, if no torsor datum satisfied IsTorsor (stmt/bsdf/Sha), ShaCount forced #Ш = 0. Ш always
-        contains the trivial class, so T39fullR asks for #Ш = s with s ≥ 1.
-  The L-series, its continuation and the Taylor coefficients at s = 1 are those of stmt/T39Full (Entire, AtOne).
-    T39fullR     for every E: a minimal model E′ of E exists, L(E′, s) is entire, E′(ℚ) has a basis modulo torsion of
-                 length r, c_j = 0 for j < r, Ш(E′/ℚ) is finite with s ≥ 1 elements, and
-                     c_r = Ω · Reg · #Ш · Π_p c_p / #E′(ℚ)_tors².
-    T39fullOrdR  the rank part: a minimal model E′ exists, L(E′, s) is entire and ord_{s=1} L(E′, s) = rank E′(ℚ).
-  Definitions only; both are left open. Lean 4 core plus stmt/T39Full (stmt/bsdf/).
+  stmt/T39FullR2.lean — the full Birch and Swinnerton-Dyer conjecture (T39fullR2, and its rank part T39fullOrdR2) as
+  fixed open statements for every elliptic curve over ℚ; replaces stmt/T39FullR.lean (T39fullR, T39fullOrdR).
+  Why it replaces it: T39fullR counts Ш with ShaCount of stmt/bsdf/Sha, whose image points may have entries that are
+  nonzero lists but zero in K (for example [0]); then no torsor datum satisfies IsTorsor (clause 5 fails as soon as
+  some E(K) has two points), ShaCount E′ s forces s = 0, and T39fullR, which asks 0 < s, is false for every E. Here Ш
+  is counted with ShaCountR of stmt/bsdf/ShaR (image entries are canonical elements of K). The rank part does not
+  involve Ш and is unchanged (T39fullOrdR2 is T39fullOrdR).
+    T39fullR2     for every E: a minimal model E′ of E exists, L(E′, s) is entire, E′(ℚ) has a basis modulo torsion of
+                  length r, c_j = 0 for j < r, Ш(E′/ℚ) is finite with s ≥ 1 elements, and
+                      c_r = Ω · Reg · #Ш · Π_p c_p / #E′(ℚ)_tors².
+    T39fullOrdR2  the rank part: a minimal model E′ exists, L(E′, s) is entire and ord_{s=1} L(E′, s) = rank E′(ℚ).
+  Definitions only; both are left open. Lean 4 core plus stmt/T39FullR, stmt/bsdf/ShaR.
   Area: Birch–Swinnerton-Dyer
   Main text: https://yoonsulee.org/v1se80.html (Section 80)
 -/
-import W2.stmt.T39Full
+import W2.stmt.T39FullR
+import W2.stmt.bsdf.ShaR
 
 namespace Open.BSDF
 open LibRat Open.RQ
 
-/-- E′ is carried to E by the integral change of variables x = u²x′ + r, y = u³y′ + su²x′ + t (u ≠ 0). -/
-def IsoZ (E' E : WCurve) : Prop :=
-  ∃ u r s t : Int, u ≠ 0 ∧
-    u * E'.a1 = E.a1 + 2 * s ∧
-    u * u * E'.a2 = E.a2 - s * E.a1 + 3 * r - s * s ∧
-    u * u * u * E'.a3 = E.a3 + r * E.a1 + 2 * t ∧
-    u * u * u * u * E'.a4 = E.a4 - s * E.a3 + 2 * r * E.a2 - (t + r * s) * E.a1 + 3 * r * r - 2 * s * t ∧
-    u * u * u * u * u * u * E'.a6 =
-      E.a6 + r * E.a4 + r * r * E.a2 + r * r * r - t * E.a3 - t * t - r * t * E.a1
+/-- T39fullOrdR2: every elliptic curve over ℚ has a minimal model E′, L(E′, s) is entire and
+    ord_{s=1} L(E′, s) = rank E′(ℚ) (the same statement as T39fullOrdR). -/
+def T39fullOrdR2 : Prop := T39fullOrdR
 
-/-- T39fullOrdR: every elliptic curve over ℚ has a minimal model E′, L(E′, s) is entire and
-    ord_{s=1} L(E′, s) = rank E′(ℚ). -/
-def T39fullOrdR : Prop :=
-  ∀ E : WCurve, disc E ≠ 0 →
-    ∃ E' : WCurve, Minimal E' ∧ IsoZ E' E ∧
-    ∃ b c : Nat → RQ, Entire E' b ∧ AtOne b c ∧
-    ∃ Ps : List Pt, Basis E' Ps ∧ (∀ j, j < Ps.length → EqR (c j) zeroR) ∧ NeZeroR (c Ps.length)
-
-/-- T39fullR: the Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula, for a minimal model E′
-    of every elliptic curve E over ℚ, with #Ш ≥ 1. -/
-def T39fullR : Prop :=
+/-- T39fullR2: the Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula, for a minimal model E′
+    of every elliptic curve E over ℚ, with #Ш ≥ 1 counted by ShaCountR. -/
+def T39fullR2 : Prop :=
   ∀ E : WCurve, disc E ≠ 0 →
     ∃ E' : WCurve, Minimal E' ∧ IsoZ E' E ∧
     ∃ b c : Nat → RQ, Entire E' b ∧ AtOne b c ∧
     ∃ Ps : List Pt, Basis E' Ps ∧ (∀ j, j < Ps.length → EqR (c j) zeroR) ∧
-    ∃ (t s C : Nat) (Om reg : RQ), 0 < t ∧ 0 < s ∧ TorsionCount E' t ∧ ShaCount E' s ∧ TamProd E' C ∧
+    ∃ (t s C : Nat) (Om reg : RQ), 0 < t ∧ 0 < s ∧ TorsionCount E' t ∧ ShaCountR E' s ∧ TamProd E' C ∧
       RealPeriod E' Om ∧ Regulator E' Ps reg ∧
       EqR (c Ps.length) (fun K => mulQ (mulQ (Om K) (reg K)) (divQ (qN (s * C)) (qN (t * t))))
 
 end Open.BSDF
 
-#print axioms Open.BSDF.IsoZ
-#print axioms Open.BSDF.T39fullOrdR
-#print axioms Open.BSDF.T39fullR
+#print axioms Open.BSDF.T39fullOrdR2
+#print axioms Open.BSDF.T39fullR2
