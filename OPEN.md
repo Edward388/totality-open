@@ -41,6 +41,7 @@ Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/t
 | T21 | statement ready | Langlands | `Open.Langlands.T21` | At every prime π of prime norm in O_d (d = 1, 2, 7, 11) the relation matrix of Γ₀(π) loses rank only along the cuspidal and Eisenstein directions. | [Section 95, the determinant condition](https://yoonsulee.org/ref/sec-det.html) |
 | G4b2 | statement ready | Langlands | `Open.Langlands.G4b2` | For every n ≥ 1 the n-th coefficient of η(z)²η(11z)² equals the n-th L-series coefficient of 11a. | [Section 95, the determinant condition](https://yoonsulee.org/ref/sec-det.html) |
 | SC | statement ready (prize, together with MOT) | Motives | `Open.SCF.SC` | Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology: Lefschetz type (B), Künneth type (C), Hodge type (I), and homological = numerical equivalence (D); positive characteristic (ℓ-adic) is out of scope. | [Section 84, Standard Conjectures](https://yoonsulee.org/ref/sec-sc.html) |
+| G795cnR3 | statement ready | Navier–Stokes | `Open.NS.G795cnR3` | For every truncation and step count past N0 some good approximate CN run keeps the enstrophy below a bound B that depends only on the datum, nu and T. | [Section 80, Navier–Stokes](https://yoonsulee.org/ref/sec-ns.html) |
 
 ## Entries whose Lean statement is in progress
 
