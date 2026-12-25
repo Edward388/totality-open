@@ -30,6 +30,7 @@ directions (`bsd/T39n1`), no point with y ≠ 0 on E_2 and the case n = 2 of T39
 
 | BB-1 | analytic continuation of L(E, s), path (3) CM curves: for y^2 = x^3 - x, a_p = 0 at every prime p = 3 mod 4 is proved (Ap32Inert: `bsd/BB1c.ap32_inert`, from the F_p count `bsd/CMLegSum.cm_count` through `bsd/CntFold`, `bsd/DvdBMd`, `bsd/CntZN`) | the split primes: a_p = pi + conj(pi) for p = pi conj(pi) in Z[i] (Jacobi sums), then the Hecke L-function and its continuation | Jacobi sums of the quartic character mod p, the Hecke character of Q(i), its L-function | `bsd/BB1Stmt`, `bsd/CMLegSum`, `bsd/BB1c` |
 | BB-1d | a_p(E32) modulo p at every odd prime p = 2m + 3: a_p = (-1)^h H_p(-1) in Z/p with h = (p - 1)/2 and the Hasse polynomial H_p(lambda) = sum C(h, i)^2 lambda^i (`bsd/ApHasse32.ap_hasse`, proved); this fixes a_p modulo p at the split primes | to fix a_p itself: the Hasse bound |a_p| <= 2 sqrt p (cell P3'), then a_p is the unique integer of absolute value < p/2 in its class for p > 16 | P3' (Hasse bound over F_p), or the Jacobi-sum route a_p = pi + conj(pi) | `bsd/ApHasse32`, `lib/LegHasse`, `lib/CastZ` |
+| BB-1e | Gauss's congruence: a_p(E32) = (-1)^j C(2j, j) mod p at every prime p = 4j + 1 (`bsd/ApGauss32.ap_gauss`, proved) | a_p itself needs the Hasse bound (P3') | P3' | `bsd/ApGauss32` |
 
 Contributions to steps not in the tables above:
 
