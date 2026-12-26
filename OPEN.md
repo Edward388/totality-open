@@ -44,6 +44,8 @@ Full chain: [github.com/Edward388/totality-chain](https://github.com/Edward388/t
 | T21 | statement ready | Langlands | `Open.Langlands.T21` | At every prime π of prime norm in O_d (d = 1, 2, 7, 11) the relation matrix of Γ₀(π) loses rank only along the cuspidal and Eisenstein directions. | [Section 95, the determinant condition](https://yoonsulee.org/ref/sec-det.html) |
 | G4b2 | statement ready | Langlands | `Open.Langlands.G4b2` | For every n ≥ 1 the n-th coefficient of η(z)²η(11z)² equals the n-th L-series coefficient of 11a. | [Section 95, the determinant condition](https://yoonsulee.org/ref/sec-det.html) |
 | SC | statement ready (prize, together with MOT) | Motives | `Open.SCF.SC` | Grothendieck's standard conjectures over ℂ for the classical (Betti) Weil cohomology: Lefschetz type (B), Künneth type (C), Hodge type (I), and homological = numerical equivalence (D); positive characteristic (ℓ-adic) is out of scope. | [Section 84, Standard Conjectures](https://yoonsulee.org/ref/sec-sc.html) |
+| T39fullOrdR3 | statement ready | BSD | `Open.BSDF.T39fullOrdR3` | The rank part (the same statement as T39fullOrdR2). | [Section 81, Birch–Swinnerton-Dyer](https://yoonsulee.org/ref/sec-bsd.html) |
+| T39fullR3 | statement ready | BSD | `Open.BSDF.T39fullR3` | The Birch and Swinnerton-Dyer conjecture with the leading-coefficient formula, for a minimal model E' of every elliptic curve E over Q, with #Sha >= 1 counted by ShaCountR2. | [Section 81, Birch–Swinnerton-Dyer](https://yoonsulee.org/ref/sec-bsd.html) |
 
 ## Entries whose Lean statement is in progress
 
