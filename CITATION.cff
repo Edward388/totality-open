@@ -1,26 +1,25 @@
 cff-version: 1.2.0
 message: "If you use these statements or proofs, cite this repository as the source of the statement."
-title: "The Totality Theorem: totality-open"
+type: software
+title: "The Totality Theorem: Lean 4 open problems"
 authors:
   - family-names: Lee
     given-names: Yoonsu
     email: yoonlee9302@gmail.com
 version: "v2026.12.25"
 date-released: "2026-12-25"
-doi: "10.5281/zenodo.18439957"
-url: "https://yoonsulee.org"
+url: "https://github.com/Edward388/totality-open"
 repository-code: "https://github.com/Edward388/totality-open"
 license: Apache-2.0
-type: software
-preferred-citation:
-  type: generic
-  title: "The Totality Theorem: Resolution of the Closed Universe Paradox through Observer-Universe Equivalence"
-  authors:
-    - family-names: Lee
-      given-names: Yoonsu
-      email: yoonlee9302@gmail.com
-  doi: "10.5281/zenodo.18439957"
-  url: "https://doi.org/10.5281/zenodo.18439957"
-  year: 2026
-  publisher:
-    name: Zenodo
+references:
+  - type: generic
+    title: "The Totality Theorem: Resolution of the Closed Universe Paradox through Observer-Universe Equivalence"
+    authors:
+      - family-names: Lee
+        given-names: Yoonsu
+        email: yoonlee9302@gmail.com
+    doi: "10.5281/zenodo.18439957"
+    url: "https://doi.org/10.5281/zenodo.18439957"
+    year: 2026
+    publisher:
+      name: Zenodo

@@ -31,18 +31,17 @@ Rules. Contributions come only as pull requests. Discussions: [Q&A](https://gith
 <!-- ttcite -->
 ## How to cite
 
-Cite the paper (also offered by GitHub's "Cite this repository", from [CITATION.cff](CITATION.cff); this repository is
-version v2026.12.25 of `totality-open`):
+Cite this repository (GitHub's "Cite this repository" gives the same, from [CITATION.cff](CITATION.cff)); the paper
+it belongs to is on Zenodo, doi:10.5281/zenodo.18439957.
 
 ```bibtex
-@misc{lee_totality_theorem,
-  author    = {Lee, Yoonsu},
-  title     = {The Totality Theorem: Resolution of the Closed Universe Paradox through Observer-Universe Equivalence},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.18439957},
-  url       = {https://doi.org/10.5281/zenodo.18439957},
-  note      = {Lean proofs: https://github.com/Edward388/totality-open, version v2026.12.25}
+@software{lee_totality_open,
+  author  = {Lee, Yoonsu},
+  title   = {The Totality Theorem: Lean 4 open problems},
+  version = {v2026.12.25},
+  date    = {2026-12-25},
+  url     = {https://github.com/Edward388/totality-open},
+  license = {Apache-2.0}
 }
 ```
 <!-- /ttcite -->
