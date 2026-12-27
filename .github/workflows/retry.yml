@@ -1,0 +1,17 @@
+# Rerun the failed jobs of a "check" run once, for pushes only (a transient error such as curl 503 while installing
+# Lean). Pull requests are not rerun here. (2026-12-26 user)
+name: retry once
+on:
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+permissions:
+  actions: write
+jobs:
+  rerun:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'push' && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh run rerun ${{ github.event.workflow_run.id }} --failed -R ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
