@@ -27,3 +27,22 @@ Rules. Contributions come only as pull requests. Discussions: [Q&A](https://gith
 - Contributions: [CONTRIBUTIONS.md](CONTRIBUTIONS.md), [Contributions.pdf](https://github.com/Edward388/totality-open/releases/download/contributions/Contributions.pdf), https://yoonsulee.org/contributions.html
 - Where it is open: [maps/](maps/) (open steps of each part, read-only, updated from the main chain)
 - Layout: `Open/` statements, `Contrib/<GitHub name>/` contributions (one folder per contributor), `maps/` open steps, `found/`, `lib/`, `FTAChain.lean` (and `W1/`, `W2/`, `W3/` for the statements of the other parts of the chain) read-only copies of the main chain (the whole chain: [totality-chain](https://github.com/Edward388/totality-chain)) (Lean 4 core, no Mathlib).
+
+<!-- ttcite -->
+## How to cite
+
+Cite the paper (also offered by GitHub's "Cite this repository", from [CITATION.cff](CITATION.cff); this repository is
+version v2026.12.25 of `totality-open`):
+
+```bibtex
+@misc{lee_totality_theorem,
+  author    = {Lee, Yoonsu},
+  title     = {The Totality Theorem: Resolution of the Closed Universe Paradox through Observer-Universe Equivalence},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.18439957},
+  url       = {https://doi.org/10.5281/zenodo.18439957},
+  note      = {Lean proofs: https://github.com/Edward388/totality-open, version v2026.12.25}
+}
+```
+<!-- /ttcite -->
