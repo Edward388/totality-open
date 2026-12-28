@@ -28,6 +28,12 @@ Rules. Contributions come only as pull requests. Discussions: [Q&A](https://gith
 - Where it is open: [maps/](maps/) (open steps of each part, read-only, updated from the main chain)
 - Layout: `Open/` statements, `Contrib/<GitHub name>/` contributions (one folder per contributor), `maps/` open steps, `found/`, `lib/`, `FTAChain.lean` (and `W1/`, `W2/`, `W3/` for the statements of the other parts of the chain) read-only copies of the main chain (the whole chain: [totality-chain](https://github.com/Edward388/totality-chain)) (Lean 4 core, no Mathlib).
 
+<!-- ttcorr -->
+## Corrections
+
+- v2026.12.25: the Lean appendix (and this repository) listed totality5/work/imported/NoSelfVerify.lean, the original version whose cantor_inj uses Classical.em, as checked with no axioms; the checked axiom-free version is totality5/work/found/NoSelfVerify.lean (the only one any module imports). Corrected in the next release.
+<!-- /ttcorr -->
+
 <!-- ttcite -->
 ## How to cite
 
