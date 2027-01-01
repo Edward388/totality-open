@@ -6,8 +6,8 @@ authors:
   - family-names: Lee
     given-names: Yoonsu
     email: yoonlee9302@gmail.com
-version: "v2026.12.31"
-date-released: "2026-12-31"
+version: "v2027.01.01"
+date-released: "2027-01-01"
 url: "https://github.com/Edward388/totality-open"
 repository-code: "https://github.com/Edward388/totality-open"
 license: Apache-2.0
@@ -20,6 +20,6 @@ references:
         email: yoonlee9302@gmail.com
     doi: "10.5281/zenodo.18439957"
     url: "https://doi.org/10.5281/zenodo.18439957"
-    year: 2026
+    year: 2027
     publisher:
       name: Zenodo

@@ -44,8 +44,8 @@ it belongs to is on Zenodo, doi:10.5281/zenodo.18439957.
 @software{lee_totality_open,
   author  = {Lee, Yoonsu},
   title   = {The Totality Theorem: Lean 4 open problems},
-  version = {v2026.12.31},
-  date    = {2026-12-31},
+  version = {v2027.01.01},
+  date    = {2027-01-01},
   url     = {https://github.com/Edward388/totality-open},
   license = {Apache-2.0}
 }
