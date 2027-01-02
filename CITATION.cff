@@ -6,8 +6,8 @@ authors:
   - family-names: Lee
     given-names: Yoonsu
     email: yoonlee9302@gmail.com
-version: "v2027.01.01"
-date-released: "2027-01-01"
+version: "v2027.01.02"
+date-released: "2027-01-02"
 url: "https://github.com/Edward388/totality-open"
 repository-code: "https://github.com/Edward388/totality-open"
 license: Apache-2.0
